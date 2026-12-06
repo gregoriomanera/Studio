@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Archivio clienti</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: strumento di studio, sobrio e preciso
+   IDEA una cassetta di sicurezza per cliente con il registro di chi la apre
+   PICTURE la stanza del cliente con i suoi file e, sotto, il registro attività
+   COLOUR bianco, verde profondo #00463c, lime #e6f5c8, corallo #ff6f59 per gli allarmi
+   TYPE Inter Tight + Inter
+   LAYOUT stanze a sinistra, contenuto a destra, registro a tutta larghezza; su telefono in colonna */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1512);--ink:light-dark(#0e1a17,#e8efec);--mute:light-dark(#566863,#9fb1ab);--line:light-dark(#dde5e2,#23332e);--panel:light-dark(#f4f8f6,#111f1b);--green:#00463c;--good:light-dark(#00634f,#7fd6b4);--lime:#e6f5c8;--coral:#ff6f59;--blue:light-dark(#0a5cff,#7fa6ff)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
+h2{font-size:clamp(22px,2.6vw,30px)}
+.band{padding:clamp(20px,3vw,36px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--green);color:#fff;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
+.top h1{font-size:clamp(30px,4vw,44px)}
+.top p{margin:4px 0 0;color:var(--lime)}
+.who{display:flex;gap:12px;align-items:center;flex-wrap:wrap;color:var(--lime)}
+button{font:600 15px Inter,system-ui,sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--green);background:var(--green);color:#fff;cursor:pointer}
+button:hover{filter:brightness(1.15)}
+button.ghost{background:transparent;color:var(--ink);border-color:var(--mute)}
+button.small{min-height:36px;padding:0 10px;font-size:14px}
+button.danger{background:transparent;color:var(--coral);border-color:var(--coral)}
+.top button{background:transparent;border-color:var(--lime);color:var(--lime)}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+input,select{font:16px Inter,system-ui,sans-serif;min-height:44px;padding:0 12px;border:1px solid var(--mute);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
+label{display:grid;gap:4px;font-weight:500;font-size:15px}
+.grid{display:grid;grid-template-columns:260px minmax(0,1fr);gap:24px}
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+.rooms{display:grid;gap:8px;align-content:start}
+.room{text-align:left;background:var(--panel);color:var(--ink);border:1px solid var(--line);display:grid;padding:10px 14px;min-height:56px}
+.room small{color:var(--mute);font-weight:400}
+.room.on{background:var(--lime);color:#0e1a17;border-color:var(--green)}
+.room.on small{color:#2c3d38}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:clamp(16px,2.5vw,28px)}
+.head{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}
+.drop{display:block;border:2px dashed var(--mute);border-radius:10px;padding:20px;text-align:center;color:var(--mute);margin:16px 0;cursor:pointer;font-weight:400}
+.drop.over{border-color:var(--green);background:var(--lime);color:#0e1a17}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:600;color:var(--mute);font-size:13px;border-bottom:1px solid var(--line);padding:8px 6px}
+td{border-bottom:1px solid var(--line);padding:8px 6px;vertical-align:top;overflow-wrap:anywhere}
+td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+td.nw{white-space:nowrap}
+.acts{display:flex;flex-wrap:wrap;gap:6px}
+.tag{display:inline-block;padding:2px 8px;border-radius:99px;font-size:13px;font-weight:600;white-space:nowrap}
+.t-acc{background:color-mix(in srgb,var(--good) 20%,transparent)}
+.t-up{background:color-mix(in srgb,var(--blue) 20%,transparent)}
+.t-mod{background:color-mix(in srgb,#ffb400 32%,transparent)}
+.t-del{background:color-mix(in srgb,var(--coral) 30%,transparent)}
+.t-sec{background:var(--coral);color:#fff}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px;margin:16px 0}
+.stat{border-top:2px solid var(--line);padding-top:8px}
+.stat b{display:block;font:700 clamp(28px,4vw,40px)/1 "Inter Tight",system-ui,sans-serif}
+.stat span{color:var(--mute);font-size:14px}
+.stat.alarm b{color:var(--coral)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.row label{flex:1 1 12em}
+.note{color:var(--mute);font-size:14px;margin:8px 0 0}
+.ok{color:var(--good);font-weight:600}
+.bad{color:var(--coral);font-weight:600}
+dialog{border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);padding:24px;width:min(460px,92vw)}
+dialog::backdrop{background:rgb(0 0 0/.45)}
+#dlgF{display:grid;gap:12px;margin:16px 0}
+.end{display:flex;gap:10px;justify-content:flex-end}
+.login{max-width:440px;margin:0 auto;display:grid;gap:14px}
+.lock{display:grid;gap:12px;max-width:440px;margin-top:12px}
+.logs{border-top:1px solid var(--line)}
+details{margin-top:20px}
+summary{cursor:pointer;font-weight:600;min-height:32px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;display:none;max-width:90vw}
+footer{color:var(--mute);font-size:14px}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mute);font-size:13px;text-align:left}.stack td.full{display:block;text-align:left}.stack td.full::before{display:none}}
+</style>
+</head>
+<body>
+<header class="top band"><div><h1>Archivio clienti</h1><p>Studio Manèra · file cifrati nel browser, ogni accesso registrato</p></div><div class="who" id="who"></div></header>
+<main id="app"><div class="band wrap"><p>Caricamento…</p></div></main>
+<footer class="band wrap">Prototipo: i dati restano nel browser di questo dispositivo. Utenti, stanze e file iniziali sono di esempio. <button class="small ghost" data-act="reset">Azzera archivio di prova</button></footer>
+<input type="file" id="fv" hidden>
+<dialog id="dlg"><form id="dlgForm"><h3 id="dlgT"></h3><div id="dlgF"></div><div class="end"><button type="button" id="dlgNo" class="ghost">Annulla</button><button id="dlgOk">Conferma</button></div></form></dialog>
+<div id="toast" role="status"></div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const enc=new TextEncoder(),dec=new TextDecoder();
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+const rnd=n=>crypto.getRandomValues(new Uint8Array(n));
+const uid=()=>hex(rnd(8));
+const sha=async t=>hex(await crypto.subtle.digest('SHA-256',enc.encode(t)));
+const fmtDate=iso=>new Date(iso).toLocaleString('it-IT',{dateStyle:'short',timeStyle:'medium'});
+const fmtSize=n=>n<1024?n+' B':n<1048576?(n/1024).toFixed(1)+' KB':(n/1048576).toFixed(1)+' MB';
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const ZERO='0'.repeat(64);
+const IDLE_MIN=15;
+
+/* ---------- archivio locale (IndexedDB) ---------- */
+let db;
+const openDB=()=>new Promise((res,rej)=>{const r=indexedDB.open('archivio-clienti',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
+const tx=(mode,fn)=>new Promise((res,rej)=>{const t=db.transaction('kv',mode);const r=fn(t.objectStore('kv'));t.oncomplete=()=>res(r.result);t.onerror=()=>rej(t.error)});
+const get=k=>tx('readonly',s=>s.get(k));
+const put=(k,v)=>tx('readwrite',s=>s.put(v,k));
+const del=k=>tx('readwrite',s=>s.delete(k));
+
+/* ---------- crittografia (WebCrypto) ---------- */
+async function pwHash(pw,salt){const b=await crypto.subtle.importKey('raw',enc.encode(pw),'PBKDF2',false,['deriveBits']);return hex(await crypto.subtle.deriveBits({name:'PBKDF2',salt,iterations:150000,hash:'SHA-256'},b,256))}
+async function roomKey(pass,salt){const b=await crypto.subtle.importKey('raw',enc.encode(pass),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:250000,hash:'SHA-256'},b,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+async function seal(key,buf){const iv=rnd(12);return {iv,ct:await crypto.subtle.encrypt({name:'AES-GCM',iv},key,buf)}}
+const unseal=(key,x)=>crypto.subtle.decrypt({name:'AES-GCM',iv:x.iv},key,x.ct);
+
+/* ---------- stato ---------- */
+let S={users:[],rooms:[],files:[],log:[]},me=null,cur=null,openHist=null,pendingVer=null,integ=null,tmr=null;
+const keys=new Map(),flt={room:'',act:'',q:''};
+const rn=id=>S.rooms.find(r=>r.id===id)?.name||'';
+const CAT={'accesso':'t-acc','uscita':'t-acc','disconnessione automatica':'t-acc','apertura stanza':'t-acc','download':'t-acc','esportazione registro':'t-acc','caricamento':'t-up','creazione stanza':'t-up','nuova versione':'t-mod','rinomina':'t-mod','ripristino':'t-mod','riattivazione accesso':'t-mod','eliminazione':'t-del','eliminazione definitiva':'t-del','accesso negato':'t-sec','chiave errata':'t-sec','revoca accesso':'t-sec'};
+
+/* ---------- registro con catena di hash ---------- */
+let q=Promise.resolve();
+const log=(a,o)=>q=q.then(()=>writeLog(a,o||{}));
+async function writeLog(action,o){
+  const prev=S.log.length?S.log[S.log.length-1].hash:ZERO;
+  const e={n:S.log.length+1,ts:o.ts||new Date().toISOString(),user:o.user||(me?me.name:'—'),role:o.role||(me?(me.role==='pro'?'Studio':'Cliente'):'—'),action,rid:o.rid||'',room:o.rid?rn(o.rid):'',file:o.file||'',detail:o.detail||'',prev};
+  e.hash=await sha(prev+JSON.stringify(e));
+  S.log.push(e);await put('log',S.log);integ=null;
+}
+async function verify(){let prev=ZERO;for(const e of S.log){const {hash,...r}=e;if(r.prev!==prev||await sha(prev+JSON.stringify(r))!==hash)return e.n;prev=hash}return 0}
+
+/* ---------- utenti, stanze, file ---------- */
+async function makeUser(name,login,pw,role,room){const salt=rnd(16);const u={id:uid(),name,login:login.trim().toLowerCase(),salt,hash:await pwHash(pw,salt),role,room:room||null,active:true};S.users.push(u);await put('users',S.users);return u}
+async function makeRoom(name,pass){const salt=rnd(16),key=await roomKey(pass,salt);const r={id:uid(),name,salt,check:await seal(key,enc.encode('archivio-ok'))};S.rooms.push(r);await put('rooms',S.rooms);keys.set(r.id,key);return r}
+async function addVersion(f,buf,by,ts){const x=await seal(keys.get(f.room),buf);const bk='blob:'+uid();await put(bk,x);f.versions.push({v:f.versions.length+1,bk,size:buf.byteLength,ts:ts||new Date().toISOString(),by});await put('files',S.files)}
+async function newFile(rid,name,buf,by,ts){const f={id:uid(),room:rid,name,versions:[],deleted:null};S.files.push(f);await addVersion(f,buf,by,ts);return f}
+
+async function seed(){
+  const d=(n,h=0)=>new Date(Date.now()-n*864e5+h*36e5).toISOString();
+  const studio=await makeUser('Studio Manèra','studio','studio2026','pro');
+  const r1=await makeRoom('Rossi S.r.l.','stanza-rossi');
+  const r2=await makeRoom('Condominio Via Po 12','stanza-po');
+  const u1=await makeUser('Mario Rossi','rossi','rossi2026','cli',r1.id);
+  const u2=await makeUser('Amm. Condominio Via Po','viapo','viapo2026','cli',r2.id);
+  const W={user:studio.name,role:'Studio'},C1={user:u1.name,role:'Cliente'},C2={user:u2.name,role:'Cliente'};
+  const T=s=>enc.encode(s).buffer;
+  await log('creazione stanza',{...W,ts:d(9),rid:r1.id,detail:'cliente: rossi'});
+  await log('creazione stanza',{...W,ts:d(9,1),rid:r2.id,detail:'cliente: viapo'});
+  await newFile(r1.id,'Bilancio_2025_bozza.txt',T("BOZZA - Bilancio d'esercizio 2025\nRossi S.r.l.\n\nDocumento di esempio dell'archivio dimostrativo.\n"),studio.name,d(8));
+  await log('caricamento',{...W,ts:d(8),rid:r1.id,file:'Bilancio_2025_bozza.txt'});
+  await newFile(r2.id,'Riparto_spese_2026.csv',T('Unità;Millesimi;Quota €\nA1;120;1.440,00\nA2;95;1.140,00\nB1;110;1.320,00\n'),studio.name,d(5));
+  await log('caricamento',{...W,ts:d(5),rid:r2.id,file:'Riparto_spese_2026.csv'});
+  await log('accesso',{...C1,ts:d(3),detail:'accesso riuscito'});
+  await log('apertura stanza',{...C1,ts:d(3,.01),rid:r1.id});
+  await log('download',{...C1,ts:d(3,.02),rid:r1.id,file:'Bilancio_2025_bozza.txt',detail:'versione 1'});
+  const f=await newFile(r1.id,'Fatture_acquisto_nov.csv',T('Data;Fornitore;Imponibile\n04/11;Alfa Srl;1.200,00\n18/11;Beta SpA;860,00\n'),u1.name,d(3,.05));
+  await log('caricamento',{...C1,ts:d(3,.05),rid:r1.id,file:f.name});
+  await addVersion(f,T('Data;Fornitore;Imponibile\n04/11;Alfa Srl;1.200,00\n18/11;Beta SpA;860,00\n27/11;Gamma Snc;410,00\n'),u1.name,d(2));
+  await log('nuova versione',{...C1,ts:d(2),rid:r1.id,file:f.name,detail:'v2'});
+  await log('accesso negato',{user:'viapo',role:'—',ts:d(1),detail:'password errata'});
+  await log('accesso',{...C2,ts:d(1,.1),detail:'accesso riuscito'});
+  await log('apertura stanza',{...C2,ts:d(1,.11),rid:r2.id});
+  const g=await newFile(r2.id,'Verbale_assemblea_bozza.txt',T('Bozza verbale assemblea ordinaria.\n'),u2.name,d(1,.12));
+  await log('caricamento',{...C2,ts:d(1,.12),rid:r2.id,file:g.name});
+  g.deleted={ts:d(1,.2),by:u2.name};await put('files',S.files);
+  await log('eliminazione',{...C2,ts:d(1,.2),rid:r2.id,file:g.name,detail:'spostato nel cestino'});
+  await q;keys.clear();
+}
+
+/* ---------- sessione ---------- */
+async function login(l,p){
+  const u=S.users.find(x=>x.login===l.trim().toLowerCase());
+  const ok=u&&u.active&&await pwHash(p,u.salt)===u.hash;
+  if(!ok){await log('accesso negato',{user:l.trim()||'—',role:'—',detail:!u?'utente inesistente':!u.active?'accesso revocato':'password errata'});const m=$('#lmsg');m.textContent='Credenziali non valide o accesso revocato. Il tentativo è stato registrato.';m.className='note bad';return}
+  me=u;cur=u.role==='cli'?u.room:(S.rooms[0]?.id||null);
+  await log('accesso',{detail:'accesso riuscito'});touch();render();
+}
+async function logout(auto){if(!me)return;await log(auto?'disconnessione automatica':'uscita',{detail:auto?`inattività oltre ${IDLE_MIN} minuti`:''});me=null;cur=null;keys.clear();clearTimeout(tmr);render()}
+function touch(){clearTimeout(tmr);if(me)tmr=setTimeout(()=>logout(true),IDLE_MIN*60e3)}
+const visibleRooms=()=>me.role==='pro'?S.rooms:S.rooms.filter(r=>r.id===me.room);
+const visibleLog=()=>me.role==='pro'?S.log:S.log.filter(e=>e.rid===me.room||e.user===me.name);
+
+/* ---------- interfaccia ---------- */
+function render(){
+  $('#who').innerHTML=me?`<span>${esc(me.name)} · ${me.role==='pro'?'Studio':'Cliente'}</span><button data-act="logout">Esci</button>`:'';
+  $('#app').innerHTML=me?appHTML():loginHTML();
+}
+const loginHTML=()=>`<div class="band"><form class="login panel" id="loginF"><h2>Accedi</h2>
+<label>Nome utente<input id="lu" autocomplete="username" required></label>
+<label>Password<input id="lp" type="password" autocomplete="current-password" required></label>
+<button>Entra</button>
+<p class="note">Utenti di prova: studio / studio2026 · rossi / rossi2026 · viapo / viapo2026</p><p class="note" id="lmsg"></p></form></div>`;
+
+function appHTML(){
+  const r=S.rooms.find(x=>x.id===cur);
+  const rooms=visibleRooms().map(x=>{const n=S.files.filter(f=>f.room===x.id&&!f.deleted).length;const cl=S.users.find(u=>u.room===x.id);
+    return `<button class="room ${x.id===cur?'on':''}" data-act="room" data-id="${x.id}"><span>${esc(x.name)}</span><small>${n} file · ${keys.has(x.id)?'sbloccata':'bloccata'}${cl&&!cl.active?' · accesso revocato':''}</small></button>`}).join('');
+  return `<div class="band wrap grid"><aside class="rooms"><h2>Stanze</h2>${rooms}${me.role==='pro'?'<button class="ghost" data-act="newroom">+ Nuova stanza</button>':''}</aside>
+<div>${r?roomHTML(r):'<p>Nessuna stanza disponibile.</p>'}</div></div>${logHTML()}`;
+}
+
+function roomHTML(r){
+  const cl=S.users.find(u=>u.room===r.id);
+  const info=cl?`Cliente: ${esc(cl.name)} (${esc(cl.login)})${cl.active?'':' · <span class="bad">accesso revocato</span>'}`:'';
+  if(!keys.has(r.id))return `<section class="panel"><h2>${esc(r.name)}</h2><p class="note">${info}</p>
+<form id="unlockF" class="lock"><p>I file di questa stanza sono cifrati. Inserisci la chiave della stanza, condivisa solo tra studio e cliente.</p>
+<label>Chiave della stanza<input id="rk" type="password" autocomplete="off" required></label><button>Sblocca</button>
+<p class="note">Chiavi di prova: stanza-rossi · stanza-po</p><p class="note" id="umsg"></p></form></section>`;
+  const live=S.files.filter(f=>f.room===r.id&&!f.deleted),gone=S.files.filter(f=>f.room===r.id&&f.deleted);
+  const pro=me.role==='pro';
+  const rows=live.map(f=>{const l=f.versions[f.versions.length-1];
+    let h=`<tr><td data-l="File"><b>${esc(f.name)}</b></td><td class="num" data-l="Versione">v${l.v}</td><td class="num" data-l="Dimensione">${fmtSize(l.size)}</td><td data-l="Ultima modifica">${fmtDate(l.ts)} · ${esc(l.by)}</td>
+<td class="full"><div class="acts"><button class="small" data-act="dl" data-id="${f.id}">Scarica</button><button class="small ghost" data-act="ver" data-id="${f.id}">Nuova versione</button><button class="small ghost" data-act="ren" data-id="${f.id}">Rinomina</button><button class="small ghost" data-act="hist" data-id="${f.id}">Storico (${f.versions.length})</button><button class="small danger" data-act="del" data-id="${f.id}">Elimina</button></div></td></tr>`;
+    if(openHist===f.id)h+=f.versions.slice().reverse().map(v=>`<tr><td data-l="Versione precedente">↳ v${v.v}</td><td class="num" data-l="Dimensione">${fmtSize(v.size)}</td><td colspan="2" data-l="Caricata">${fmtDate(v.ts)} · ${esc(v.by)}</td><td class="full"><button class="small ghost" data-act="dlv" data-id="${f.id}" data-v="${v.v}">Scarica v${v.v}</button></td></tr>`).join('');
+    return h}).join('');
+  const trash=gone.map(f=>`<tr><td data-l="File">${esc(f.name)}</td><td data-l="Eliminato">${fmtDate(f.deleted.ts)} · ${esc(f.deleted.by)}</td><td class="full"><div class="acts"><button class="small ghost" data-act="restore" data-id="${f.id}">Ripristina</button>${pro?`<button class="small danger" data-act="purge" data-id="${f.id}">Elimina definitivamente</button>`:''}</div></td></tr>`).join('');
+  return `<section class="panel"><div class="head"><div><h2>${esc(r.name)}</h2><p class="note">${info}</p></div><div class="acts">
+${pro&&cl?`<button class="small ${cl.active?'danger':'ghost'}" data-act="revoke">${cl.active?'Revoca accesso cliente':'Riattiva accesso cliente'}</button>`:''}<button class="small ghost" data-act="lock">Blocca stanza</button></div></div>
+<label class="drop" id="drop">Trascina qui i file oppure <u>scegli dal computer</u>. Un file con lo stesso nome diventa una nuova versione.<input type="file" id="fi" multiple hidden></label>
+${live.length?`<div class="scroll"><table class="stack"><thead><tr><th>File</th><th>Versione</th><th>Dimensione</th><th>Ultima modifica</th><th>Azioni</th></tr></thead><tbody>${rows}</tbody></table></div>`:'<p class="note">Nessun file in questa stanza.</p>'}
+<details ${gone.length?'':'hidden'}><summary>Cestino (${gone.length})</summary><div class="scroll"><table class="stack"><thead><tr><th>File</th><th>Eliminato</th><th>Azioni</th></tr></thead><tbody>${trash}</tbody></table></div></details></section>`;
+}
+
+function filtered(){const qq=flt.q.trim().toLowerCase();return visibleLog().filter(e=>(!flt.room||e.rid===flt.room)&&(!flt.act||e.action===flt.act)&&(!qq||[e.user,e.file,e.detail,e.room].join(' ').toLowerCase().includes(qq)))}
+function logRows(){
+  const L=filtered(),show=L.slice().reverse().slice(0,300);
+  if(!L.length)return '<p class="note">Nessun evento con questi filtri.</p>';
+  return `<div class="scroll"><table class="stack"><thead><tr><th>N.</th><th>Data e ora</th><th>Utente</th><th>Azione</th><th>Stanza</th><th>File</th><th>Dettaglio</th></tr></thead><tbody>${show.map(e=>`<tr><td class="num" data-l="N.">${e.n}</td><td class="nw" data-l="Data e ora">${fmtDate(e.ts)}</td><td data-l="Utente">${esc(e.user)} <span class="note">${esc(e.role)}</span></td><td data-l="Azione"><span class="tag ${CAT[e.action]||''}">${esc(e.action)}</span></td><td data-l="Stanza">${esc(e.room)}</td><td data-l="File">${esc(e.file)}</td><td data-l="Dettaglio">${esc(e.detail)}</td></tr>`).join('')}</tbody></table></div>
+<p class="note">${L.length} eventi${L.length>300?', mostrati gli ultimi 300 (l\'esportazione CSV li contiene tutti)':''}.</p>`;
+}
+function logHTML(){
+  const V=visibleLog(),wk=Date.now()-7*864e5,last=V.filter(e=>Date.parse(e.ts)>=wk),c=(...a)=>last.filter(e=>a.includes(e.action)).length;
+  const acts=[...new Set(V.map(e=>e.action))].sort();
+  const roomSel=me.role==='pro'?`<label>Stanza<select id="fRoom"><option value="">Tutte</option>${S.rooms.map(r=>`<option value="${r.id}" ${flt.room===r.id?'selected':''}>${esc(r.name)}</option>`).join('')}</select></label>`:'';
+  return `<section class="band wrap logs"><div class="head"><h2>Registro attività</h2><div class="acts"><button class="small ghost" data-act="verify">Verifica integrità</button><button class="small" data-act="csv">Esporta CSV</button></div></div>
+<p class="note" id="integ">Ogni evento è legato al precedente da un'impronta SHA-256: una modifica o cancellazione nel registro interrompe la catena.</p>
+<div class="stats"><div class="stat"><b>${c('accesso','apertura stanza')}</b><span>accessi, ultimi 7 giorni</span></div><div class="stat"><b>${c('caricamento')}</b><span>caricamenti</span></div><div class="stat"><b>${c('nuova versione','rinomina','ripristino')}</b><span>modifiche</span></div><div class="stat"><b>${c('eliminazione','eliminazione definitiva')}</b><span>eliminazioni</span></div><div class="stat ${c('accesso negato','chiave errata')?'alarm':''}"><b>${c('accesso negato','chiave errata')}</b><span>tentativi respinti</span></div></div>
+<div class="row">${roomSel}<label>Azione<select id="fAct"><option value="">Tutte</option>${acts.map(a=>`<option ${flt.act===a?'selected':''}>${esc(a)}</option>`).join('')}</select></label><label>Cerca<input id="fQ" value="${esc(flt.q)}" placeholder="utente, file, dettaglio"></label></div>
+<div id="logBody">${logRows()}</div></section>`;
+}
+
+/* ---------- dialoghi e messaggi ---------- */
+function ask(title,fields,ok){return new Promise(res=>{const d=$('#dlg');$('#dlgT').textContent=title;
+  $('#dlgF').innerHTML=fields.map(f=>`<label>${esc(f.l)}<input id="f_${f.k}" type="${f.t||'text'}" value="${esc(f.v||'')}" ${f.opt?'':'required'} autocomplete="off"></label>`).join('');
+  $('#dlgOk').textContent=ok||'Conferma';d.showModal();
+  $('#dlgForm').onsubmit=e=>{e.preventDefault();const o={};fields.forEach(f=>o[f.k]=$('#f_'+f.k).value);d.close();res(o)};
+  $('#dlgNo').onclick=()=>{d.close();res(null)};d.oncancel=()=>res(null)})}
+function toast(t){const el=$('#toast');el.textContent=t;el.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>el.style.display='none',4000)}
+function save(name,blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+
+/* ---------- azioni ---------- */
+const F=id=>S.files.find(f=>f.id===id);
+async function download(f,v){const x=await get(v.bk);save(f.name,new Blob([await unseal(keys.get(f.room),x)]));await log('download',{rid:f.room,file:f.name,detail:'versione '+v.v})}
+async function upload(list){
+  for(const file of list){const buf=await file.arrayBuffer();const ex=S.files.find(f=>f.room===cur&&!f.deleted&&f.name===file.name);
+    if(ex){await addVersion(ex,buf,me.name);await log('nuova versione',{rid:cur,file:file.name,detail:'v'+ex.versions.length+' · '+fmtSize(buf.byteLength)})}
+    else{await newFile(cur,file.name,buf,me.name);await log('caricamento',{rid:cur,file:file.name,detail:fmtSize(buf.byteLength)})}}
+  render();toast(list.length+' file cifrati e salvati.');
+}
+async function unlock(pass){const r=S.rooms.find(x=>x.id===cur);const k=await roomKey(pass,r.salt);
+  try{if(dec.decode(await unseal(k,r.check))!=='archivio-ok')throw 0;keys.set(r.id,k);await log('apertura stanza',{rid:r.id});render()}
+  catch{await log('chiave errata',{rid:r.id});const m=$('#umsg');m.textContent='Chiave errata. Il tentativo è stato registrato.';m.className='note bad'}}
+
+const H={
+  logout:()=>logout(false),
+  room:id=>{cur=id;openHist=null;render()},
+  lock:()=>{keys.delete(cur);render()},
+  hist:id=>{openHist=openHist===id?null:id;render()},
+  dl:id=>{const f=F(id);return download(f,f.versions[f.versions.length-1])},
+  dlv:(id,b)=>{const f=F(id);return download(f,f.versions.find(v=>v.v===+b.dataset.v))},
+  ver:id=>{pendingVer=id;$('#fv').click()},
+  async ren(id){const f=F(id),o=await ask('Rinomina file',[{k:'n',l:'Nuovo nome',v:f.name}],'Rinomina');if(!o||!o.n.trim()||o.n.trim()===f.name)return;const old=f.name;f.name=o.n.trim();await put('files',S.files);await log('rinomina',{rid:f.room,file:f.name,detail:`prima: ${old}`});render()},
+  async del(id){const f=F(id);if(!await ask(`Spostare "${f.name}" nel cestino?`,[],'Elimina'))return;f.deleted={ts:new Date().toISOString(),by:me.name};await put('files',S.files);await log('eliminazione',{rid:f.room,file:f.name,detail:'spostato nel cestino'});render()},
+  async restore(id){const f=F(id);f.deleted=null;await put('files',S.files);await log('ripristino',{rid:f.room,file:f.name,detail:'dal cestino'});render()},
+  async purge(id){const f=F(id);if(!await ask(`Eliminare definitivamente "${f.name}" e tutte le sue versioni?`,[],'Elimina definitivamente'))return;for(const v of f.versions)await del(v.bk);S.files=S.files.filter(x=>x!==f);await put('files',S.files);await log('eliminazione definitiva',{rid:f.room,file:f.name,detail:f.versions.length+' versioni distrutte'});render()},
+  async revoke(){const u=S.users.find(x=>x.room===cur);u.active=!u.active;await put('users',S.users);await log(u.active?'riattivazione accesso':'revoca accesso',{rid:cur,detail:'utente '+u.login});render()},
+  async newroom(){
+    const o=await ask('Nuova stanza cliente',[{k:'name',l:'Nome della stanza (cliente o pratica)'},{k:'cn',l:'Nome del referente cliente'},{k:'login',l:'Nome utente del cliente'},{k:'pw',l:'Password del cliente (almeno 8 caratteri)',t:'password'},{k:'key',l:'Chiave della stanza (almeno 8 caratteri)',t:'password'}],'Crea stanza');
+    if(!o)return;
+    if(o.pw.length<8||o.key.length<8)return toast('Password e chiave devono avere almeno 8 caratteri.');
+    if(S.users.some(u=>u.login===o.login.trim().toLowerCase()))return toast('Nome utente già in uso.');
+    const r=await makeRoom(o.name.trim(),o.key);await makeUser(o.cn.trim(),o.login,o.pw,'cli',r.id);
+    await log('creazione stanza',{rid:r.id,detail:'cliente: '+o.login.trim().toLowerCase()});cur=r.id;render();toast('Stanza creata. Comunica al cliente la chiave per un canale diverso dalla password.')},
+  async verify(){const bad=await verify();const el=$('#integ');el.className=bad?'note bad':'note ok';el.textContent=bad?`Catena interrotta all'evento n. ${bad}: il registro è stato alterato.`:`Registro integro: ${S.log.length} eventi, catena di impronte verificata.`},
+  async csv(){const L=filtered(),c=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+    const txt='﻿'+['N.;Data e ora;Utente;Ruolo;Azione;Stanza;File;Dettaglio;Impronta'].concat(L.map(e=>[e.n,fmtDate(e.ts),e.user,e.role,e.action,e.room,e.file,e.detail,e.hash].map(c).join(';'))).join('\r\n');
+    save(`registro-attivita-${today()}.csv`,new Blob([txt],{type:'text/csv;charset=utf-8'}));await log('esportazione registro',{detail:L.length+' eventi'});render()},
+  async reset(){if(!await ask("Cancellare tutto l'archivio di prova in questo browser?",[],'Azzera'))return;db.close();indexedDB.deleteDatabase('archivio-clienti');location.reload()}
+};
+
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]');if(!b)return;touch();try{await H[b.dataset.act]?.(b.dataset.id,b)}catch(err){console.error(err);toast('Operazione non riuscita: '+err.message)}});
+document.addEventListener('keydown',touch);
+document.addEventListener('submit',async e=>{const id=e.target.id;if(id==='loginF'){e.preventDefault();await login($('#lu').value,$('#lp').value)}else if(id==='unlockF'){e.preventDefault();await unlock($('#rk').value)}});
+document.addEventListener('change',async e=>{const t=e.target;
+  if(t.id==='fi'&&t.files.length)await upload([...t.files]);
+  else if(t.id==='fv'&&t.files.length){const f=F(pendingVer),file=t.files[0],buf=await file.arrayBuffer();await addVersion(f,buf,me.name);await log('nuova versione',{rid:f.room,file:f.name,detail:`v${f.versions.length} da "${file.name}" · ${fmtSize(buf.byteLength)}`});t.value='';render()}
+  else if(t.id==='fRoom'||t.id==='fAct'){flt.room=$('#fRoom')?.value||'';flt.act=$('#fAct').value;$('#logBody').innerHTML=logRows()}});
+document.addEventListener('input',e=>{if(e.target.id==='fQ'){flt.q=e.target.value;$('#logBody').innerHTML=logRows()}});
+document.addEventListener('dragover',e=>{e.preventDefault();const d=e.target.closest?.('#drop');document.querySelector('#drop')?.classList.toggle('over',!!d)});
+document.addEventListener('drop',async e=>{e.preventDefault();const d=e.target.closest?.('#drop');$('#drop')?.classList.remove('over');if(d&&e.dataTransfer.files.length)await upload([...e.dataTransfer.files])});
+
+(async()=>{
+  if(!window.crypto?.subtle){$('#app').innerHTML='<div class="band wrap"><p class="bad">Questo browser non consente la cifratura: apri la pagina da https o da localhost.</p></div>';return}
+  try{db=await openDB();for(const k of ['users','rooms','files','log'])S[k]=(await get(k))||[];
+    if(!S.users.length){$('#app').innerHTML='<div class="band wrap"><p>Preparazione dell\'archivio di prova…</p></div>';await seed()}
+    render()}catch(err){console.error(err);$('#app').innerHTML=`<div class="band wrap"><p class="bad">Archivio non disponibile: ${esc(err.message)}</p></div>`}
+})();
+}
+</script>
+</body>
+</html>
