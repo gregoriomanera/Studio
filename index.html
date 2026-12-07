@@ -413,7 +413,7 @@ body:not([data-tab=home]) header.band{position:sticky;top:0;z-index:25;box-shado
   </div>
   <p class="orarea"><span>oppure scegli un'area</span></p>
   <div class="hub" id="homeCards"></div>
-  <p class="hint">Le stesse aree sono sempre nella riga in basso.</p>
+  
   <div class="priv"><b>I tuoi dati restano sul tuo dispositivo:</b> nulla viene raccolto o inviato. <a href="https://docs.google.com/document/d/1tCX9qUh1WIACFQMeDKVT9g3KJIB7875NK7gin99Y2_k/view" target="_blank" rel="noopener">Dati e privacy</a> · <button class="lnk" type="button" id="wipe">Cancella i dati salvati su questo dispositivo</button> <span class="pv" id="wipeMsg" aria-live="polite"></span></div>
   <div class="prof" id="profHome"></div>
   <div class="note"><b>Cosa ti serve per accedere:</b> CIE (Carta d'Identità Elettronica) con PIN e app CieID sullo smartphone, oppure SPID di livello 2. Per i servizi INPS e Agenzia delle Entrate bastano entrambi.</div>
@@ -528,7 +528,6 @@ body:not([data-tab=home]) header.band{position:sticky;top:0;z-index:25;box-shado
   <p style="margin-top:18px"><button class="btn alt" type="button" id="subClose">Chiudi</button></p>
 </div></div>
 <div class="dock">
-  <nav class="areas" aria-label="Aree di interesse"><div class="dk"><span class="lg">Aree di interesse ›</span><span class="sh">Aree</span></div><div class="row"><button type="button" class="sc" data-sc="-1" aria-label="Scorri a sinistra">‹</button><div class="tabs" role="tablist" id="tabs"></div><button type="button" class="sc" data-sc="1" aria-label="Scorri a destra">›</button></div></nav>
   <nav class="mbar" id="mbar" aria-label="Ti serve aiuto? Contatta il professionista"></nav>
 </div>
 <footer class="band"><div class="wrap">Studio in Tasca · Guida informativa a cura del Dott. Gregorio Manera, Dottore Commercialista e Revisore Legale in Verona. Nessun dato viene raccolto o inviato: tutto resta sul dispositivo dell'utente. I link portano ai siti ufficiali; i percorsi dei menu possono cambiare nel tempo.</div></footer>
@@ -751,7 +750,7 @@ const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const store = {get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const checks = store.get('caf-checks',{});
 
-document.getElementById('tabs').innerHTML = TABS.map(([id,n])=>`<button type="button" role="tab" id="t-${id}" aria-controls="s-${id}" data-tab="${id}">${esc(n)}</button>`).join('');
+if(document.getElementById('tabs')) document.getElementById('tabs').innerHTML = TABS.map(([id,n])=>`<button type="button" role="tab" id="t-${id}" aria-controls="s-${id}" data-tab="${id}">${esc(n)}</button>`).join('');
 
 const HUB = [
  ['fiscale','🧾','Fiscale','730, cassetto fiscale, F24'],
@@ -946,7 +945,7 @@ function show(id){
   document.body.dataset.tab = id;
   if(AREA_NAME[id] && typeof trackUse==='function') trackUse(id);
   const tb = document.getElementById('t-'+id), bar = tb ? tb.parentElement : document.getElementById('tabs');
-  if(tb && bar.scrollWidth > bar.clientWidth) bar.scrollTo({left: bar.scrollLeft + tb.getBoundingClientRect().left - bar.getBoundingClientRect().left - 8, behavior:'smooth'});
+  if(tb && bar && bar.scrollWidth > bar.clientWidth) bar.scrollTo({left: bar.scrollLeft + tb.getBoundingClientRect().left - bar.getBoundingClientRect().left - 8, behavior:'smooth'});
   const mb = document.getElementById('mbar');
   if(mb && typeof contactRow === 'function'){
     const area = AREA_NAME[id] ? id : 'fiscale';
