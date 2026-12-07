@@ -362,6 +362,14 @@ details.profd .prof{margin:0;border:0}
 .free .ver{display:block;margin-top:6px;font-weight:500;font-size:.9em;line-height:1.45}.free .ver a{color:#0f7d66;font-weight:700;text-decoration:underline;white-space:nowrap}.free .ni{display:block;margin-top:6px;font-weight:500;font-size:.9em}
 .inst{margin-top:14px}.inst .btn{font-size:15px}.inst .hint{margin:8px 0 0;background:#fff;border-radius:10px;padding:10px 12px;color:#1d2725;max-width:520px;line-height:1.45}
 body:not([data-tab=home]) header .inst{display:none}
+.casibox{margin:12px 0 6px;border:2px solid var(--y);border-radius:16px;background:var(--aql);padding:12px;box-shadow:0 2px 10px rgba(15,125,102,.10)}
+.cbhead{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;width:100%;text-align:left;background:none;border:0;padding:4px 2px 10px;font:inherit;color:var(--ink);cursor:pointer}
+.cbhead .ic{font-size:30px}.cbhead b{display:block;font-size:18px;line-height:1.25;color:var(--aqd)}.cbhead small{display:block;color:var(--mut);font-size:14px;line-height:1.4;margin-top:3px}.cbhead .go{font-size:30px;color:var(--aqd);font-weight:700}
+.cbchips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 4px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.cbchips .chip{flex:0 0 auto;white-space:nowrap;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:8px 13px;font:inherit;font-size:14px;color:var(--ink);cursor:pointer;min-height:38px}
+.cbchips .chip:hover{border-color:var(--y)}.cbchips .chip.all{background:var(--aqd);color:#fff;border-color:var(--aqd);font-weight:700}
+.orarea{display:flex;align-items:center;gap:10px;margin:16px 0 4px;color:var(--mut);font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}.orarea::before,.orarea::after{content:"";flex:1;height:1px;background:var(--line)}
+@media(max-width:600px){.cbmore{display:none}.cbhead{padding-bottom:8px}.cbhead b{font-size:16px}.cbhead small{font-size:13px}.cbhead .ic{font-size:26px}.cbchips .chip{font-size:13.5px}}
 </style>
 </head>
 <body>
@@ -384,8 +392,14 @@ body:not([data-tab=home]) header .inst{display:none}
 
 <section class="sec" id="s-home" role="tabpanel">
   <h2>Dove vuoi andare?</h2>
-  <p class="hint" style="margin-top:0">Tocca un'area: ti porta direttamente ai servizi ufficiali e a come può aiutarti il professionista. Le stesse aree sono sempre nella riga in basso.</p>
+  <p class="hint" style="margin-top:0">Due modi per partire: <b>parti dalla tua situazione</b> con le casistiche, oppure <b>vai dritto all'area</b> che ti serve.</p>
+  <div class="casibox">
+    <button type="button" class="cbhead" data-go="casi"><span class="ic" aria-hidden="true">🧩</span><span><b>Parti dalla tua situazione: le casistiche</b><small>Successione, casa, debiti, liti col Fisco…<span class="cbmore"> Ti mostriamo quali aree sono coinvolte, cosa puoi fare tu e come ti aiuta il commercialista.</span></small></span><span class="go" aria-hidden="true">›</span></button>
+    <div class="cbchips" id="homeCasi"></div>
+  </div>
+  <p class="orarea"><span>oppure scegli un'area</span></p>
   <div class="hub" id="homeCards"></div>
+  <p class="hint">Le stesse aree e casistiche sono sempre nelle righe in basso.</p>
   <div class="priv"><b>I tuoi dati restano sul tuo dispositivo:</b> nulla viene raccolto o inviato. <a href="https://docs.google.com/document/d/1tCX9qUh1WIACFQMeDKVT9g3KJIB7875NK7gin99Y2_k/view" target="_blank" rel="noopener">Dati e privacy</a> · <button class="lnk" type="button" id="wipe">Cancella i dati salvati su questo dispositivo</button> <span class="pv" id="wipeMsg" aria-live="polite"></span></div>
   <div class="prof" id="profHome"></div>
   <div class="note"><b>Cosa ti serve per accedere:</b> CIE (Carta d'Identità Elettronica) con PIN e app CieID sullo smartphone, oppure SPID di livello 2. Per i servizi INPS e Agenzia delle Entrate bastano entrambi.</div>
@@ -731,7 +745,6 @@ const HUB = [
  ['finanziari','🏦','Servizi finanziari','banche, Centrale Rischi'],
  ['immobiliare','🏠','Immobiliare','visure, IMU, affitti'],
  ['riscossione','📬','Riscossione e cartelle','cartelle, rate, procedure'],
- ['casi','🧩','Casistiche','successione, casa, debiti, liti col Fisco'],
  ['tutorial','📄','Tutorial','guide passo passo'],
  ['incarico','✍️','Richiedi un preventivo','gratis e senza impegno'],
  ['archivio','☁️','Archivio Drive','regola dei nomi'],
@@ -806,6 +819,8 @@ const CASI = [
   pro:["Analisi dei costi e dei contratti","Reclamo e ricorso ad ABF o ACF","Recupero fiscale delle minusvalenze"]}
 ];
 TABS.push(['casi','Casistiche'], ...CASI.map(c=>['caso-'+c.id, c.n]));
+
+document.getElementById('homeCasi').innerHTML = CASI.map(c=>`<button type="button" class="chip" data-go="caso-${c.id}"><span aria-hidden="true">${c.ic}</span> ${esc(c.n)}</button>`).join('') + `<button type="button" class="chip all" data-go="casi">Tutte le casistiche ›</button>`;
 const tutLink = n => { const t = TUTS.find(x=>x[0]===n); return t ? `<li><a href="https://docs.google.com/document/d/${esc(t[3])}/view" target="_blank" rel="noopener">Tutorial ${String(n).padStart(2,'0')} · ${esc(t[2])}</a></li>` : ''; };
 document.getElementById('casiBar').innerHTML = CASI.map(c=>`<button type="button" role="tab" id="t-caso-${c.id}" data-tab="caso-${c.id}">${c.ic} ${esc(c.n)}</button>`).join('');
 document.getElementById('areas').insertAdjacentHTML('beforeend', `
