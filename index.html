@@ -1218,16 +1218,24 @@ show(location.hash.slice(1));
   if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost') && !inIframe){ addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{})); }
   if(standalone || inIframe || !box) return;
   const ua=navigator.userAgent, ios=/iPhone|iPad|iPod/.test(ua) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
+  const android=/Android/.test(ua), samsung=/SamsungBrowser/.test(ua);
+  const inApp=/FBAN|FBAV|Instagram|Line\/|WhatsApp|GSA\/|; wv\)|Gmail/.test(ua);
+  const iosOther=ios && /CriOS|FxiOS|EdgiOS|OPiOS/.test(ua);
   let ev=null;
   addEventListener('beforeinstallprompt', e=>{ e.preventDefault(); ev=e; box.hidden=false; });
-  addEventListener('appinstalled', ()=>{ box.hidden=true; });
-  if(ios || /Android/.test(ua)) box.hidden=false;
+  addEventListener('appinstalled', ()=>{ help.hidden=false; help.innerHTML='✅ Fatto! Trovi <b>Studio in Tasca</b> tra le app del telefono.'; btn.hidden=true; });
+  if(ios || android) box.hidden=false;
+  const link=location.href.split('#')[0].split('?')[0];
+  const copyBtn='<br><button type="button" class="btn alt" id="instCopy" style="margin-top:8px">📋 Copia il link</button>';
   btn.addEventListener('click', async ()=>{
     if(ev){ ev.prompt(); try{ await ev.userChoice; }catch(_){} ev=null; return; }
     help.hidden=false;
-    help.innerHTML = ios
-      ? 'Su iPhone: apri questa pagina con <b>Safari</b>, tocca <b>Condividi</b> (il quadrato con la freccia in su) e scegli <b>«Aggiungi alla schermata Home»</b>.'
-      : 'Su Android: apri il menu <b>⋮</b> di Chrome in alto a destra e scegli <b>«Installa app»</b> o <b>«Aggiungi a schermata Home»</b>.';
+    if(inApp) help.innerHTML = 'Stai guardando la pagina dentro un\'altra app (WhatsApp, Gmail, Facebook…), da cui non si può installare. Tocca <b>⋮</b> o <b>…</b> in alto e scegli <b>«Apri in '+(ios?'Safari':'Chrome')+'»</b>, oppure copia il link e incollalo in '+(ios?'Safari':'Chrome')+'. Poi premi di nuovo questo pulsante.'+copyBtn;
+    else if(ios) help.innerHTML = (iosOther?'Su iPhone conviene usare <b>Safari</b>: copia il link e aprilo lì. ':'')+'Tocca <b>Condividi</b> (il quadrato con la freccia in su, in basso o in alto) → scorri e scegli <b>«Aggiungi alla schermata Home»</b> → <b>Aggiungi</b>. L\'icona comparirà tra le tue app.'+(iosOther?copyBtn:'');
+    else if(samsung) help.innerHTML = 'Su Samsung Internet: tocca il menu <b>≡</b> in basso → <b>«Aggiungi pagina a»</b> → <b>«Schermata Home»</b>.';
+    else help.innerHTML = 'Su Android: tocca il menu <b>⋮</b> di Chrome in alto a destra → <b>«Installa app»</b> (o <b>«Aggiungi a schermata Home»</b> → <b>Installa</b>). Non si scarica un file: l\'icona <b>Studio in Tasca</b> compare direttamente tra le app.';
+    const c=document.getElementById('instCopy');
+    if(c) c.addEventListener('click', async ()=>{ try{ await navigator.clipboard.writeText(link); c.textContent='✅ Link copiato'; }catch(_){ prompt('Copia questo link:', link); } });
   });
 })();
 </script>
