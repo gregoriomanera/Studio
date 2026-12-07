@@ -885,25 +885,43 @@ document.getElementById('tutPages').innerHTML = TUTSEC.map((t,k)=>{ const n=t[0]
 let DL = null;
 const dlInit = () => { try{ if(window.claude && claude.use) claude.use('downloads').then(d=>{ DL=d; }).catch(()=>{}); }catch(e){} };
 setTimeout(dlInit, 0); setTimeout(()=>{ if(!DL) dlInit(); }, 1500);
+// Prende il file vero (PDF o CSV) e controlla che non sia una pagina HTML
+const FILE_HOME = 'https://gregoriomanera.github.io/studio/';
+const MIME = {pdf:'application/pdf', csv:'text/csv;charset=utf-8'};
+async function getFile(path){
+  const ext = path.split('.').pop().toLowerCase();
+  const tries = [new URL(path, document.baseURI).href, FILE_HOME + path.replace(/^\.?\//,'')];
+  for(const u of tries){
+    try{
+      const r = await fetch(u, {cache:'no-cache'}); if(!r.ok) continue;
+      const buf = await r.arrayBuffer(); if(!buf.byteLength) continue;
+      const head = new TextDecoder().decode(new Uint8Array(buf.slice(0, 16))).replace(/^\uFEFF/,'').trimStart();
+      if(ext==='pdf' ? !head.startsWith('%PDF') : /^</.test(head)) continue; // è una pagina HTML, non il file
+      return {blob:new Blob([buf], {type:MIME[ext]||'application/octet-stream'}), url:u};
+    }catch(err){}
+  }
+  return null;
+}
 document.addEventListener('click', async e=>{
   const a = e.target.closest('a.ckb'); if(!a) return;
-  const url = a.getAttribute('href'), fn = a.dataset.fn || url.split('/').pop();
+  const path = a.getAttribute('href'), fn = a.dataset.fn || path.split('/').pop();
   const msg = a.parentElement.querySelector('.ckmsg');
   const say = t => { if(msg) msg.innerHTML = t; };
-  const openLink = `<a href="${url}" target="_blank" rel="noopener">aprilo da qui</a>`;
   const ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
-  if(DL){ e.preventDefault(); say('Preparo il file…');
-    try{ const b = await (await fetch(url)).blob(); await DL.save({filename:fn, data:b}); say('✅ File scaricato: lo trovi nei Download del telefono.'); }
-    catch(err){ const c = err && err.code; if(c==='declined'){ say(''); return; } say(`Lo scaricamento qui non è disponibile: ${openLink} e salvala o stampala da lì.`); }
+  if(ios && !DL){ say('Si apre il PDF: tocca <b>Condividi</b> (il quadrato con la freccia) e scegli <b>Salva in File</b> o <b>Stampa</b>.'); return; }
+  e.preventDefault();
+  say('Preparo il file…');
+  const f = await getFile(path);
+  const openLink = u => `<a href="${u}" target="_blank" rel="noopener">aprilo da qui</a>`;
+  if(!f){ say(`Non riesco a scaricare il file adesso (serve la connessione): ${openLink(FILE_HOME + path)}.`); return; }
+  if(DL){
+    try{ await DL.save({filename:fn, data:f.blob}); say('✅ File scaricato: lo trovi nei Download.'); }
+    catch(err){ if(err && err.code==='declined'){ say(''); return; } say(`Lo scaricamento qui non è disponibile: ${openLink(f.url)} e salvalo o stampalo da lì.`); }
     return; }
-  if(ios){ say('Si apre il file: tocca <b>Condividi</b> (il quadrato con la freccia) e scegli <b>Salva in File</b> o <b>Stampa</b>.'); return; }
-  e.preventDefault(); say('Scarico il file…');
-  try{ const b = await (await fetch(url)).blob(); if(!b.size) throw 0;
-    const u = URL.createObjectURL(new Blob([b], {type:'application/pdf'}));
-    const t = document.createElement('a'); t.href = u; t.download = fn; t.rel = 'noopener'; document.body.appendChild(t); t.click(); t.remove();
-    setTimeout(()=>URL.revokeObjectURL(u), 60000);
-    say(`✅ File scaricato: lo trovi nei Download del telefono. Non lo vedi? ${openLink}.`); }
-  catch(err){ window.open(url, '_blank', 'noopener'); say(`Se non si è aperta, ${openLink}.`); }
+  const u = URL.createObjectURL(f.blob);
+  const t = document.createElement('a'); t.href = u; t.download = fn; t.rel = 'noopener'; document.body.appendChild(t); t.click(); t.remove();
+  setTimeout(()=>URL.revokeObjectURL(u), 60000);
+  say(`✅ File scaricato (${fn}): lo trovi nei Download. Non lo vedi? ${openLink(f.url)}.`);
 }, true);
 document.addEventListener('click', e=>{ const b=e.target.closest('[data-jump]'); if(!b) return; const t=document.getElementById(b.dataset.jump); if(t) window.scrollTo({top:t.getBoundingClientRect().top+window.scrollY-125, behavior:'smooth'}); });
 TABS.push(['casi','Casistiche'], ...CASI.map(c=>['caso-'+c.id, c.n]));
