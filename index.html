@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#e6f8f2">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/favicon-64.png">
+<link rel="apple-touch-icon" href="icons/apple-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Studio in Tasca">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="description" content="Studio in Tasca: fisco, INPS, previdenza, risparmio e casa. Guide passo passo e il Dott. Gregorio Manera, Dottore Commercialista e Revisore Legale in Verona, a portata di mano.">
+<title>Studio in Tasca</title>
+<style>
+/* VOICE: pratico, chiaro, da studio professionale
+   IDEA: un fascicolo d'archivio con linguette colorate per area
+   PICTURE: la schedina del nome file che si compone dal vivo
+   COLOUR and TYPE: bianco, inchiostro nero, cemento, acquamarina; caratteri di sistema, nessuna risorsa esterna
+   LAYOUT: linguette in alto, una colonna calma per area, strumenti in evidenza */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#1a1a19);--ink:light-dark(#1d2725,#e8eeec);--mut:light-dark(#566561,#a7b5b1);
+--con:light-dark(#e6f8f2,#162622);--con2:light-dark(#f4f6f5,#222624);--line:light-dark(#d3dcd9,#38403d);
+--y:#5fd8bb;--yi:#141414;--aql:light-dark(#e6f8f2,#16302a);--aqd:light-dark(#0f7d66,#6fe0c4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1040px;margin:0 auto}
+header{background:var(--con)}
+.tagline{margin:-4px 0 10px;font-size:18px;font-weight:600;color:var(--aqd)}
+h1{font-size:clamp(30px,4.4vw,44px);line-height:1.12;margin:0 0 14px;font-weight:600;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:28px;line-height:1.2;margin:0 0 12px;font-weight:600;color:var(--aqd)}
+h3{font-size:19px;margin:34px 0 10px;font-weight:600}
+.lead{font-size:18px;max-width:62ch;margin:0;color:var(--ink)}
+p,li{max-width:68ch}
+.free{display:inline-block;margin-top:18px;background:#fff;color:#141414;border-left:6px solid var(--y);box-shadow:0 1px 3px rgba(0,0,0,.08);padding:10px 14px;font-weight:600}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs{display:flex;flex-wrap:wrap;gap:4px;max-width:1040px;margin:0 auto;padding:8px max(5vw,16px) 0}
+.tabs button{font:inherit;font-weight:500;font-size:15px;min-height:44px;padding:8px 14px;border:0;border-bottom:3px solid transparent;border-radius:8px 8px 0 0;background:transparent;color:var(--mut);cursor:pointer}
+.tabs button:hover{color:var(--ink);background:var(--con2)}
+.tabs button[aria-selected=true]{background:var(--aql);color:var(--ink);font-weight:600;border-bottom-color:var(--aqd)}
+.tabs button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.sec{display:none}.sec.on{display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin-top:20px}
+.card{border:1px solid var(--line);border-radius:12px;padding:18px;background:var(--bg)}
+.card b{display:block;font-size:17px;margin-bottom:4px}
+.card p{margin:0;color:var(--mut);font-size:15px}
+.card button{margin-top:10px}
+.btn{display:inline-flex;align-items:center;min-height:44px;font:inherit;font-weight:600;font-size:15px;padding:8px 16px;border:1px solid var(--aqd);border-radius:8px;background:var(--aqd);color:#fff;text-decoration:none;cursor:pointer;margin:4px 6px 4px 0}
+.btn.alt{background:transparent;color:var(--aqd);border-color:var(--line)}.btn.alt:hover{border-color:var(--aqd)}
+.note{border-left:4px solid var(--y);background:var(--aql);border-radius:0 10px 10px 0;padding:14px 16px;margin:20px 0;font-size:16px;max-width:72ch}
+ol.steps{padding-left:1.3em;max-width:72ch}ol.steps li{margin:6px 0}
+table{border-collapse:collapse;width:100%;margin-top:8px;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mut)}
+td code,.fname{font-family:ui-monospace,Menlo,Consolas,monospace}
+td.ck{width:44px}td.ck input{width:22px;height:22px}
+.prog{height:8px;background:var(--con2);margin-top:6px}.prog i{display:block;height:100%;background:var(--ink);width:0}
+.folder{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;background:var(--con2);padding:6px 10px;display:inline-block}
+.gen{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;margin-top:16px;align-items:start}
+.fld{display:block;margin-bottom:14px}.fld span{display:block;font-weight:600;font-size:15px;margin-bottom:4px}
+input,select{font:inherit;font-size:16px;width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.tag{background:var(--con);padding:22px;position:relative}
+.tag::before{content:"";position:absolute;top:-14px;left:22px;width:90px;height:14px;background:var(--y)}
+.tag small{display:block;color:var(--mut);font-size:14px}
+.tag .fname{font-size:clamp(18px,3.4vw,26px);font-weight:600;overflow-wrap:anywhere;margin:6px 0 12px}
+.err{color:#c1121f;font-size:14px;min-height:1.2em}
+.lk{text-decoration:none;display:block}.lk:hover{border-color:var(--ink)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px;margin:18px 0}
+.kpi{background:var(--con2);padding:16px 18px;border-radius:12px}.kpi small{display:block;color:var(--mut);font-size:14px}
+.kpi b{display:block;font-size:clamp(22px,3vw,28px);font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.kpi.hero{background:var(--aql);color:var(--ink);border:1px solid var(--y)}.kpi.hero b{color:var(--aqd)}.kpi.hero small{color:var(--mut)}.kpi.hero b{font-size:clamp(26px,3.2vw,34px)}
+.kpi.neg b{color:#c1121f}.kpi.hero.neg b{color:#c1121f}
+.viz{--as:light-dark(#1fae8f,#4fd6b6);--ps:light-dark(#3d3d3d,#a5a5a5)}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:14px;color:var(--mut);margin:8px 0}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.comp{display:flex;gap:2px;height:28px;margin:6px 0 4px}.comp span{border-radius:4px;min-width:2px}
+.bars{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) auto;gap:6px 12px;align-items:center;font-size:15px}
+.bars .t{height:18px;background:var(--con2)}.bars .t span{display:block;height:100%;border-radius:0 4px 4px 0}
+.bars .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bars .hd{grid-column:1/-1;font-weight:600;margin-top:10px}
+.ed td input,.ed td select{min-height:40px}.ed td.num input{text-align:right}
+.ed .x{min-height:40px;min-width:40px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;font:inherit}
+.hint{font-size:14px;color:var(--mut)}
+@media(max-width:600px){.bars{grid-template-columns:minmax(0,1fr) auto}.bars .l{grid-column:1/-1;margin-top:4px}.bars .t{grid-column:1}}
+body:not([data-tab=home]) header .lead,body:not([data-tab=home]) header .free,body:not([data-tab=home]) header .tagline{display:none}
+body:not([data-tab=home]) header.band{padding-top:18px;padding-bottom:18px}
+body:not([data-tab=home]) h1{font-size:clamp(20px,2.4vw,26px);margin:0}
+.priv{border-left:4px solid var(--y);padding:8px 12px;margin:14px 0;font-size:15px;max-width:820px}.lnk{background:none;border:0;padding:0;font:inherit;color:var(--aqd);text-decoration:underline;cursor:pointer}
+.priv b.h{display:block;font-size:19px;margin-bottom:6px}.priv ul{margin:6px 0 10px;padding-left:1.2em}.priv li{margin:4px 0;font-size:15px}
+.priv .btn{margin-top:4px}.pv{font-size:14px;color:var(--aqd);font-weight:600;margin:8px 0 0}
+.pro{background:var(--aql);color:var(--ink);border-left:6px solid var(--y);padding:18px 20px;margin:22px 0;max-width:820px}
+.pro b.h{display:block;font-size:19px;margin-bottom:4px}.pro p{margin:0 0 8px;font-size:15px}
+.pro ul{margin:6px 0 10px;padding-left:1.2em;font-size:15px}.pro li{margin:3px 0}
+.pro .f{font-weight:600;font-size:15px;color:var(--aqd);border-top:1px solid var(--line);padding-top:8px;margin-top:6px}
+.pro .ct{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.pro .ct a,.pro .ct button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;font:inherit;font-weight:600;font-size:15px;text-decoration:none;cursor:pointer;border:1px solid var(--ink)}
+.pro .ct .wa{background:var(--y);color:#141414;border-color:var(--y)}.pro .ct .ml{background:var(--ink);color:var(--bg)}
+.pro .ct .cp{background:var(--bg);color:var(--ink)}
+.pro .ct svg{width:18px;height:18px;flex:none}
+.pro .addr{font-size:14px;overflow-wrap:anywhere;margin-top:6px}
+.auto{border:1px solid var(--line);border-left:6px solid var(--y);padding:18px 20px;margin:18px 0;background:var(--bg)}
+.auto ol{padding-left:1.3em;margin:8px 0 12px}.auto li{margin:4px 0}
+.prompt{background:var(--con2);border:1px solid var(--line);padding:14px;max-height:420px;overflow:auto;white-space:pre-wrap;font:13.5px/1.5 ui-monospace,Menlo,Consolas,monospace;margin:10px 0}
+.drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:170px;border:2px dashed var(--y);background:var(--aql);padding:22px;text-align:center;cursor:pointer}
+.drop.over{background:var(--con2)}.drop b{font-size:19px}.drop input{display:none}
+.fl{display:grid;gap:10px;margin:16px 0}
+.fr{border:1px solid var(--line);padding:12px 14px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,.8fr) auto;gap:10px;align-items:end}
+.fr .ofn{grid-column:1/-1;font-size:14px;color:var(--mut);overflow-wrap:anywhere}
+.fr .nn{grid-column:1/-1;font:600 15px/1.4 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere;background:var(--con2);padding:8px 10px;border-left:4px solid var(--y)}
+.fr .fld{margin:0}.fr .acts{display:flex;gap:6px}.fr .acts .btn{margin:0}
+.fr .x{min-height:44px;min-width:44px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;font:inherit}
+.bar2{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 0 0}
+.msg{font-size:14px;color:var(--aqd);min-height:1.2em}
+@media(max-width:600px){.fr{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fr .doc{grid-column:1/-1}}
+.fr .doc{grid-column:1/-1}.lb{display:block;font-weight:600;font-size:15px;margin:2px 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.chip{min-height:40px;padding:6px 12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:14px;cursor:pointer;text-align:left}
+.chip small{color:var(--mut);font-size:13px}.chip.sel{background:var(--y);border-color:var(--y);color:#141414;font-weight:600}.chip.sel small{color:#141414}
+details.adv{margin:22px 0}details.adv>summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+pre,.scroll{overflow-x:auto}
+@media(max-width:600px){
+header.band{padding:18px 16px}
+body:not([data-tab=home]) header .lead,body:not([data-tab=home]) header .free,body:not([data-tab=home]) header .tagline{display:none}
+body:not([data-tab=home]) h1{font-size:22px;margin:0}
+h1{font-size:28px}h2{font-size:24px}h3{font-size:18px;margin-top:22px}
+main.band{padding:20px 16px 28px}
+.tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:8px 16px 0;gap:4px;scroll-snap-type:x proximity}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;white-space:nowrap;scroll-snap-align:start}
+.note{margin:14px 0}
+.pro{padding:16px;margin:18px -16px}
+.pro .ct{display:grid;grid-template-columns:1fr 1fr}.pro .ct a,.pro .ct button{justify-content:center;padding:8px 10px}
+.grid{gap:8px}.card{padding:14px}
+.ed .stack tr,.stack.ed tr{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px}
+.stack.ed td{padding:0}.stack.ed td::before{display:none}
+.stack.ed td:nth-child(3){grid-column:1/-1}
+.stack.ed td:nth-child(4){grid-column:1}.stack.ed td:nth-child(5){grid-column:2;text-align:end}
+.stack.ed td:nth-child(5) .x{width:56px}
+}
+.mbar{display:grid;position:fixed;top:auto;box-shadow:0 -2px 12px rgba(0,0,0,.12);border-top:1px solid var(--line);left:0;right:0;bottom:0;border:0;z-index:20;grid-template-columns:1fr 1fr 1fr;gap:1px;background:var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.mbar .mh{grid-column:1/-1;background:var(--aql);text-align:center;font-weight:700;font-size:15px;padding:6px 8px;color:var(--ink)}
+.mbar a{display:flex;align-items:center;justify-content:center;gap:6px;min-height:56px;background:var(--bg);color:var(--ink);font-weight:600;font-size:15px;text-decoration:none}
+.mbar a.wa{background:var(--y);color:#141414}.mbar svg{width:18px;height:18px}
+body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+@media(max-width:600px){.gen{grid-template-columns:1fr}.tabs button{font-size:14px;padding:8px 12px}
+table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mut)}.stack td.ck{padding-inline-start:0}.stack td.ck::before{display:none}}
+/* lettura leggera */
+.help{border:2px solid var(--y);border-radius:10px;padding:10px 12px;margin:10px 0 16px;background:var(--bg)}.help>b{display:block;margin-bottom:6px}.help.act h4{margin:0 0 4px;font-size:17px;color:var(--aqd)}.help.act>b{font-size:16px}.help .hc{margin-top:8px}.help .hb{display:flex;flex-wrap:wrap;gap:8px}.help .hb a,.help .hb .off{display:inline-flex;align-items:center;min-height:44px;padding:6px 14px;border-radius:8px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}.help .hb a.wa{background:var(--y);border-color:var(--y);color:#141414}.help .hb .off{color:var(--mut);font-weight:400;border-style:dashed}
+@media (max-width:600px){.help .hb>*{flex:1 1 0;justify-content:center;white-space:nowrap;padding:6px 8px;gap:4px}.help .hc>*{font-size:14px}}
+.incg{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0 16px}.incf input,.incf textarea{width:100%;box-sizing:border-box}.incf textarea{font:inherit;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.idg{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0 14px}.idp{position:relative;display:flex;align-items:center;justify-content:center;min-height:130px;border:2px dashed var(--y);border-radius:10px;background:var(--aql);cursor:pointer;overflow:hidden;font-weight:600}.idp input{position:absolute;inset:0;opacity:0;cursor:pointer}.idp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.idp.ok span{position:absolute;bottom:6px;left:6px;background:var(--bg);padding:2px 8px;border-radius:6px;font-size:13px;z-index:1}
+.ckl{display:flex;gap:10px;align-items:flex-start;font-size:15px;margin:8px 0}.ckl input{width:22px;height:22px;flex:none;margin-top:2px}.incpay{border-top:1px solid var(--line);margin-top:20px;padding-top:4px}
+.prof{border:1px solid var(--line);border-left:4px solid var(--aqd);border-radius:10px;padding:12px 16px;margin:14px 0;max-width:820px}.prof b.h{display:block;font-size:17px}.prof .pn{margin:2px 0 4px;font-weight:600;color:var(--aqd)}.prof ul{margin:4px 0;padding-left:1.1em;font-size:15px}.prof li{margin:4px 0}.todo{color:#b45309;background:#fef3c7;padding:0 4px;border-radius:4px;font-style:normal}.pro .pl{font-size:14px;color:var(--mut);margin:8px 0 0}
+.tutbox{border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:14px 0;background:var(--aql)}.tutbox ul,.tutl{margin:6px 0;padding-left:1.1em}.tutbox li,.tutl li{margin:6px 0}.soon{font-size:13px;color:var(--mut)}.vid{font-weight:600}
+.inc{margin:6px 0 10px;padding-left:1.2em}.inc li{margin:6px 0}
+.circ{border:1px solid var(--line);border-left:4px solid var(--y);border-radius:8px;padding:12px 14px;margin:12px 0}.circ h3{margin:0 0 4px;font-size:17px}.circ .chips{margin:8px 0}.circ .use{font-size:15px;margin:6px 0 0}
+.trial{display:inline-flex;align-items:center;gap:8px;margin-top:14px;min-height:40px;padding:6px 14px;border:1px solid var(--y);border-radius:999px;background:var(--bg);color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
+.trial i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--y)}.trial.end{border-color:#d97706}.trial.end i{background:#d97706}
+body:not([data-tab=home]) .trial{margin-top:8px}
+.paybar{border:1px solid #f0c27a;background:light-dark(#fff8ec,#2b2416);border-radius:12px;padding:16px 18px;margin:0 0 22px}
+.paybar b{display:block;font-size:18px;margin-bottom:4px}.paybar p{margin:0 0 10px}
+.ov{position:fixed;inset:0;z-index:50;background:rgba(10,20,18,.45);display:flex;align-items:center;justify-content:center;padding:16px}
+.ov[hidden]{display:none}
+.dlg{background:var(--bg);color:var(--ink);border-radius:16px;max-width:520px;width:100%;max-height:90vh;overflow:auto;padding:24px;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.dlg h2{margin-top:0}.days{font-size:52px;font-weight:600;color:var(--aqd);line-height:1}.days small{font-size:17px;color:var(--mut);font-weight:400;margin-left:6px}
+.meter{height:10px;background:var(--con2);border-radius:999px;margin:12px 0 16px;overflow:hidden}.meter span{display:block;height:100%;background:var(--y);border-radius:999px}
+.price{font-size:22px;font-weight:600;margin:14px 0 4px}
+.pro p,.pro ul{font-size:16px}.kpis{grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+ol.steps li,.pro li,.priv li{margin:8px 0}
+.pro,.priv,.auto,.fr,.tag{border-radius:12px}
+.pro .ct a,.pro .ct button,.chip,input,select,.x,.fr .x{border-radius:8px}
+.pro .ct .ml{background:var(--aqd);border-color:var(--aqd);color:#fff}
+.folder,code{border-radius:6px}
+.free{border-radius:0 10px 10px 0}
+table{font-size:16px}th{font-size:14px}
+.hint,.ofn{font-size:15px}
+nav{box-shadow:0 1px 0 var(--line)}
+@media(max-width:600px){body{font-size:16.5px}.lead{font-size:17px}}
+
+/* barra in basso: aree di interesse + Ti serve aiuto? */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--bg);box-shadow:0 -2px 12px rgba(0,0,0,.12)}
+.dock nav{position:static;border:0;box-shadow:none}
+.dock .areas{border-top:1px solid var(--line);background:var(--bg)}
+.dock .dk{font-size:13px;font-weight:700;color:var(--aqd);padding:6px 16px 0;max-width:1040px;margin:0 auto;box-sizing:border-box}
+.dock .tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;padding:2px 16px 4px;gap:4px}
+.dock .tabs button{flex:none;white-space:nowrap;min-height:40px;padding:6px 12px;border-radius:8px;border-bottom:0;font-size:15px}
+.dock .tabs button[aria-selected=true]{background:var(--y);color:#141414}
+.dock .mbar{position:static !important;display:grid;box-shadow:none}.dock .mbar a{min-height:48px}.dock .mbar .mh{padding:4px 8px}
+body{padding-bottom:calc(var(--dockh,235px) + 16px) !important}
+.dock .casi-nav{border-top:0}.dock .casi-nav .dk{color:#8a5a00}.dock .dk .sh{display:none}
+.dock #casiBar button{min-height:36px;padding:4px 12px;font-size:14px;background:var(--con2)}
+.dock #casiBar button[aria-selected=true]{background:var(--y);color:#141414}
+.caso .ar{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
+.caso .ar button{font:inherit;font-size:15px;min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--aqd);background:var(--aql);cursor:pointer}
+.caso ol li,.caso ul li{margin:6px 0}
+.caso .integ{border-left:4px solid var(--aqd);background:var(--con2);padding:12px 16px;border-radius:0 10px 10px 0;margin-top:16px}
+.casi-grid .card{cursor:pointer;text-align:left;font:inherit;color:inherit}
+.casi-grid .card small{display:block;color:var(--aqd);font-size:13px;margin-top:6px}
+@media(max-width:600px){header.band .lead{display:none}header.band .free{font-size:14px;padding:8px 12px}header.band .tagline{font-size:16px}}
+.hub{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin:10px 0 18px}.hubb{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:center;text-align:left;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit;cursor:pointer;min-height:64px}.hubb:hover{border-color:var(--y);background:var(--aql)}.hubb .ic{grid-row:1/3;font-size:24px}.hubb b{font-size:16px;line-height:1.25}.hubb small{color:var(--mut);font-size:13px;line-height:1.3}
+@media(max-width:600px){.hub{grid-template-columns:1fr 1fr;gap:8px}.hubb{grid-template-columns:1fr;padding:10px}.hubb .ic{grid-row:auto;font-size:22px}.hubb b{font-size:15px}}
+
+/* ===== Smartphone: barra compatta a tre righe, a scomparsa durante la lettura ===== */
+.dock{transition:transform .25s ease}
+@media(max-width:600px){
+ .dock .areas{display:flex;align-items:center;border-top:1px solid var(--line)}
+ .dock .casi-nav{border-top:0}
+ .dock .dk .lg{display:none}.dock .dk .sh{display:block}
+ .dock .dk{flex:none;width:44px;padding:0 0 0 10px;margin:0;font-size:11px;line-height:1.15;text-transform:uppercase;letter-spacing:.02em}
+ .dock .tabs,.dock #casiBar{flex:1;min-width:0;padding:5px 8px 5px 4px;gap:6px;scrollbar-width:none}
+ .dock .tabs::-webkit-scrollbar{display:none}
+ .dock .tabs button,.dock #casiBar button{min-height:36px;padding:4px 11px;font-size:14px;border-radius:999px}
+ .dock .tabs button{background:var(--con2)}
+ .dock .mbar{grid-template-columns:auto 1fr 1fr 1fr}
+ .dock .mbar .mh{grid-column:auto;display:flex;align-items:center;padding:0 10px;font-size:12px;line-height:1.1;max-width:70px;text-align:left}
+ .dock .mbar a{min-height:46px;font-size:14px;gap:4px}
+ body.dock-min .dock .areas{display:none}
+ header.band{padding:12px 16px}
+ body:not([data-tab=home]) header.band{padding:8px 14px}
+ body:not([data-tab=home]) header .wrap{min-height:44px}
+ body:not([data-tab=home]) header .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px}
+ body:not([data-tab=home]) header .wrap>div{margin:0}
+ header .free{font-size:13px !important;line-height:1.35;padding:8px 10px !important}
+ header .tagline{margin:4px 0 8px}
+ body:not([data-tab=home]) header h1{font-size:19px;white-space:nowrap}
+ body:not([data-tab=home]) .trial{display:none}
+ body:not([data-tab=home]) .srch{top:50%;transform:translateY(-50%)}
+ body:not([data-tab=home]) .srch.open{transform:none}
+ body:not([data-tab=home]) .trial{margin:0;min-height:32px;padding:2px 10px;font-size:13px}
+ main.band{padding:14px 14px 24px}
+ h2{font-size:22px}
+ .lead{font-size:16px}
+ .grid{gap:8px;margin-top:12px}
+ .card{padding:14px}.card b{font-size:16px}.card p{font-size:14px}
+ .btn{min-height:44px}
+ .casi-grid{grid-template-columns:1fr 1fr}
+ .casi-grid .card p{display:none}
+ .casi-grid .card small{font-size:12px}
+ .caso .ar button{min-height:38px;padding:4px 12px;font-size:14px}
+ .caso .integ{padding:10px 12px}
+}
+
+.dock .row{display:flex;align-items:center;max-width:1040px;margin:0 auto}
+.dock .row .tabs{flex:1;min-width:0;margin:0;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scroll-snap-type:none !important}
+.dock .row .tabs button{scroll-snap-align:none !important}
+.dock .sc{flex:none;width:30px;min-height:36px;border:0;background:transparent;font-size:24px;line-height:1;color:var(--aqd);cursor:pointer;padding:0}
+.dock .sc[disabled]{opacity:.2;cursor:default}
+@media(max-width:600px){.dock .row{flex:1;min-width:0}.dock .sc{width:24px;font-size:22px}.dock .row .tabs{padding-left:2px;padding-right:2px}}
+
+/* ===== Ricerca ===== */
+header .wrap{position:relative}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.srch{position:absolute;top:0;right:0;z-index:30;margin:0 !important}
+.srch .sbtn{display:none}
+.srch .sbox{position:relative;width:300px}
+.srch input{width:100%;box-sizing:border-box;font:inherit;font-size:16px;min-height:44px;padding:8px 14px 8px 40px;border:1px solid var(--line);border-radius:999px;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5' fill='none' stroke='%23666' stroke-width='2.4'/%3E%3Cpath d='M15.5 15.5 21 21' stroke='%23666' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E") 14px 50%/18px no-repeat}
+.srch .sx{display:none}
+#qres{list-style:none;margin:6px 0 0;padding:6px;position:absolute;left:0;right:0;top:100%;background:var(--bg);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.15);max-height:60vh;overflow:auto}
+#qres:empty{display:none}
+#qres li{margin:0}
+#qres button{display:block;width:100%;text-align:left;font:inherit;border:0;background:transparent;padding:9px 10px;border-radius:10px;cursor:pointer;color:var(--ink)}
+#qres button:hover,#qres button.act{background:var(--aql)}
+#qres b{display:block;font-size:15px}#qres small{display:block;color:var(--mut);font-size:12.5px}
+#qres .none{padding:10px;color:var(--mut);font-size:14px}
+.flash{animation:fl 1.6s ease}@keyframes fl{0%,40%{box-shadow:0 0 0 4px var(--y)}100%{box-shadow:none}}
+@media(min-width:601px){header .wrap{padding-right:320px;box-sizing:border-box;min-height:44px}}
+@media(max-width:600px){
+ header .wrap{padding-right:48px;box-sizing:border-box}
+ .srch .sbtn{display:flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;padding:0}
+ .srch .sbtn svg{width:20px;height:20px}
+ .srch .sbox{display:none}
+ .srch.open .sbox{display:block;position:fixed;top:0;left:0;right:0;width:auto;padding:10px 56px 10px 12px;background:var(--con);box-shadow:0 4px 16px rgba(0,0,0,.15)}
+ .srch.open .sx{display:flex;align-items:center;justify-content:center;position:absolute;right:8px;top:10px;width:44px;height:44px;border:0;background:transparent;font-size:20px;cursor:pointer;color:var(--ink)}
+ .srch.open #qres{position:static;margin-top:8px;max-height:calc(100vh - 90px);max-height:calc(100dvh - 90px)}
+}
+
+/* ===== Esperienza smartphone: rifiniture ===== */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:12px}
+*{-webkit-tap-highlight-color:rgba(95,216,187,.25)}
+button,a,summary{touch-action:manipulation}
+input,select,textarea{font-size:16px}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+details.profd{border:1px solid var(--line);border-radius:12px;margin:14px 0;background:var(--bg)}
+details.profd>summary{cursor:pointer;padding:12px 14px;font-weight:600;min-height:24px;color:var(--aqd)}
+details.profd .prof{margin:0;border:0}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto !important;transition:none !important;animation:none !important}}
+@media(max-width:600px){
+ .dock .mbar a{flex-direction:row;white-space:nowrap;font-size:13.5px;gap:4px;padding:0 4px}
+ .dock .mbar .mh{font-size:11px;max-width:58px;padding:0 8px}
+ header .tagline{font-size:15px !important}
+ body[data-tab=home] .trial{white-space:nowrap;font-size:13px;min-height:34px;padding:4px 12px;margin-top:10px}
+ .tutl .soon{display:none}
+ .tutl li{margin:8px 0}
+ .acts .btn{flex:1 1 100%}
+ details.adv>summary,details.profd>summary{padding:12px 14px}
+ .sec h3{margin-top:22px}
+}
+@media(max-width:360px){
+ .dock .mbar a{font-size:12.5px}
+ .dock .mbar .mh{max-width:50px;padding:0 6px;font-size:10.5px}
+ .dock .tabs button,.dock #casiBar button{font-size:13px;padding:4px 9px}
+ h2{font-size:20px}
+}
+
+/* ===== Scala tipografica compatta per smartphone (contenuti; barre in basso invariate) ===== */
+@media(max-width:600px){
+ body{font-size:15px;line-height:1.55}
+ header.band{padding:10px 14px !important}
+ h1{font-size:24px;margin:0 0 6px}
+ body:not([data-tab=home]) header h1{font-size:17px}
+ header .tagline{font-size:14px !important;margin:2px 0 8px}
+ header .free{font-size:12.5px !important;padding:7px 10px !important;line-height:1.4}
+ body[data-tab=home] .trial{font-size:12.5px;min-height:30px;padding:2px 10px;margin-top:8px}
+ .srch .sbtn{width:38px;height:38px}.srch .sbtn svg{width:18px;height:18px}
+ main.band{padding:12px 14px 20px}
+ h2{font-size:19px;margin:0 0 8px;line-height:1.25}
+ h3{font-size:16px;margin:20px 0 6px}
+ .sec h3{margin-top:18px}
+ .lead{font-size:15px;line-height:1.5}
+ p{margin:0 0 10px}
+ ul,ol{padding-left:1.25em;margin:6px 0 10px}
+ li{margin:4px 0}
+ .grid{gap:8px;margin-top:10px}
+ .card{padding:11px 12px;border-radius:10px}.card b{font-size:15px;margin-bottom:2px;line-height:1.3}.card p{font-size:13.5px;line-height:1.45}
+ .hub{gap:7px;margin:8px 0 14px}
+ .hubb{padding:9px 10px;border-radius:10px;row-gap:1px}.hubb .ic{font-size:19px}.hubb b{font-size:14px;line-height:1.25}.hubb small{font-size:12px;line-height:1.3}
+ .btn{font-size:15px;min-height:42px;padding:8px 14px}
+ .note,.priv{font-size:14px;padding:10px 12px;margin:14px 0}
+ .pro{padding:12px 12px}.pro b.h{font-size:16px}.pro p,.pro ul{font-size:14.5px}.pro li{margin:3px 0}
+ .prof{padding:10px 12px;font-size:14px}.prof b.h{font-size:15px}.prof .pn{font-size:15px}
+ .pl,.f{font-size:13px}
+ .tutl li{margin:6px 0;font-size:14.5px}
+ .casi-grid .card b{font-size:14.5px}
+ .caso .ar{gap:6px}.caso .ar button{font-size:13.5px;min-height:36px;padding:3px 11px}
+ .caso .integ{font-size:14px;padding:10px 12px}
+ details.adv>summary,details.profd>summary{font-size:14.5px;padding:10px 12px}
+ .fld span,label span{font-size:14px}
+ .chip{font-size:14px}
+ table{font-size:14px}th{font-size:13px}
+ #qres b{font-size:14px}
+}
+
+@media(max-width:600px){
+ .hubb{grid-template-columns:26px 1fr !important;grid-template-rows:auto auto;column-gap:8px;align-items:start;align-content:start}
+ .hubb .ic{grid-row:1 / span 2 !important;font-size:19px;line-height:1.2}
+ .hubb b,.hubb small{grid-column:2}
+ [data-pro].btn{font-size:14px;min-height:40px;padding:6px 12px;width:100%}
+}
+
+.steps3{list-style:none;counter-reset:st;padding:0;margin:14px 0;display:grid;gap:8px}
+.steps3 li{counter-increment:st;position:relative;padding:10px 12px 10px 46px;border:1px solid var(--line);border-radius:12px;background:var(--bg);margin:0}
+.steps3 li::before{content:counter(st);position:absolute;left:12px;top:10px;width:24px;height:24px;border-radius:50%;background:var(--aql);color:var(--aqd);font-weight:700;display:flex;align-items:center;justify-content:center;font-size:14px}
+.steps3 li:last-child{border-color:var(--aqd);background:var(--con2)}
+.steps3 b{display:block}.steps3 span{display:block;font-size:.92em;color:var(--mut)}
+@media(min-width:760px){.steps3{grid-template-columns:repeat(3,1fr)}}
+.free .ver{display:block;margin-top:6px;font-weight:500;font-size:.9em;line-height:1.45}.free .ver a{color:#0f7d66;font-weight:700;text-decoration:underline;white-space:nowrap}.free .ni{display:block;margin-top:6px;font-weight:500;font-size:.9em}
+.inst{margin-top:14px}.inst .btn{font-size:15px}.inst .hint{margin:8px 0 0;background:#fff;border-radius:10px;padding:10px 12px;color:#1d2725;max-width:520px;line-height:1.45}
+body:not([data-tab=home]) header .inst{display:none}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <div class="srch" role="search" id="srch">
+    <button type="button" class="sbtn" id="sOpen" aria-label="Cerca nel sito" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
+    <div class="sbox"><label for="q" class="sr">Cerca nel sito</label><input id="q" type="search" placeholder="Cerca: 730, cartelle, successione…" autocomplete="off" enterkeyhint="search" aria-controls="qres"><button type="button" class="sx" id="sClose" aria-label="Chiudi ricerca">✕</button><ul id="qres" role="listbox"></ul></div>
+  </div>
+  <h1>Studio in Tasca</h1>
+  <p class="tagline">Fisco, INPS, previdenza, risparmio e casa: a portata di mano.</p>
+  <p class="lead">Il punto di partenza unico: scegli l'area che ti interessa e arrivi subito al servizio giusto, con le guide passo passo e il professionista a portata di mano.</p>
+  <span class="free">A cura del Dott. Gregorio Manera, Dottore Commercialista e Revisore Legale in Verona.<span class="ver">✔ Albo dei Dottori Commercialisti e degli Esperti Contabili di Verona, sez. A, n. <b>592A</b> dal 09/03/1992 · <a href="https://verona.commercialisti.it/albo/ricerca-professionista/" target="_blank" rel="noopener">verifica sull'Albo</a><br>✔ Registro dei Revisori Legali (MEF) n. <b>65067</b> · <a href="https://www.revisionelegale.mef.gov.it/" target="_blank" rel="noopener">verifica nel Registro</a></span><span class="ni">Informazioni e preventivi sono senza impegno: l'incarico decorre solo dalla conferma scritta del cliente e del professionista.</span></span>
+  <div class="inst" id="instBox" hidden><button class="btn" type="button" id="instBtn">📲 Installa l'app sul telefono</button><p class="hint" id="instHelp" hidden></p></div>
+  <div><button class="trial" type="button" id="trialPill"><i></i><span id="trialTxt">Prova gratuita</span></button></div>
+</div></header>
+
+
+<main class="band"><div class="wrap">
+<div class="paybar" id="paybar" hidden></div>
+
+<section class="sec" id="s-home" role="tabpanel">
+  <h2>Dove vuoi andare?</h2>
+  <p class="hint" style="margin-top:0">Tocca un'area: ti porta direttamente ai servizi ufficiali e a come può aiutarti il professionista. Le stesse aree sono sempre nella riga in basso.</p>
+  <div class="hub" id="homeCards"></div>
+  <div class="priv"><b>I tuoi dati restano sul tuo dispositivo:</b> nulla viene raccolto o inviato. <a href="https://docs.google.com/document/d/1tCX9qUh1WIACFQMeDKVT9g3KJIB7875NK7gin99Y2_k/view" target="_blank" rel="noopener">Dati e privacy</a> · <button class="lnk" type="button" id="wipe">Cancella i dati salvati su questo dispositivo</button> <span class="pv" id="wipeMsg" aria-live="polite"></span></div>
+  <div class="prof" id="profHome"></div>
+  <div class="note"><b>Cosa ti serve per accedere:</b> CIE (Carta d'Identità Elettronica) con PIN e app CieID sullo smartphone, oppure SPID di livello 2. Per i servizi INPS e Agenzia delle Entrate bastano entrambi.</div>
+  <div class="note">Questa guida è informativa e non sostituisce la consulenza professionale. Per dubbi sul tuo caso scrivi o chiama dalla barra in basso: chiedere non ti impegna.</div>
+</section>
+
+<section class="sec" id="s-tutorial" role="tabpanel">
+  <h2>Tutorial</h2>
+  <p class="lead">Guide testuali passo passo per ogni area e ogni attività, su Google Docs in sola lettura. I video arriveranno accanto a ciascuna guida.</p>
+  <p><a class="btn alt" id="tutAll" target="_blank" rel="noopener">Apri la cartella dei tutorial su Drive</a></p>
+  <div id="tutList"></div>
+</section>
+<div id="areas"></div>
+
+
+<section class="sec" id="s-incarico" role="tabpanel">
+  <h2>Richiesta di preventivo</h2>
+  <p class="lead">Descrivi di cosa hai bisogno: lo studio ti risponde con le informazioni utili e un <b>preventivo scritto</b> (cosa faremo, tempi, costi). La richiesta e il preventivo sono gratuiti e <b>non ti impegnano in alcun modo</b>.</p>
+  <ol class="steps3">
+    <li><b>Richiesta e informazioni</b><span>Gratuite e senza impegno. Non serve inviare documenti.</span></li>
+    <li><b>Preventivo scritto</b><span>Ricevi la proposta con attività, tempi e costi. Puoi fare tutte le domande che vuoi.</span></li>
+    <li><b>Se accetti, nasce l'incarico</b><span>L'eventuale incarico decorre solo dalla conferma scritta tua e del professionista: da quel momento il professionista ne assume la responsabilità, coperto dalla polizza RC professionale. Solo allora ti chiederemo documento d'identità e documenti della pratica.</span></li>
+  </ol>
+  <details class="profd"><summary>Chi è il professionista: albo, revisore, polizza</summary><div class="prof" id="profInc"></div></details>
+  <form id="incForm" class="incf" autocomplete="on" novalidate>
+    <h3>1. Come ricontattarti</h3>
+    <div class="incg">
+      <label class="fld"><span>Nome *</span><input id="iNome" autocomplete="given-name" required></label>
+      <label class="fld"><span>Cognome *</span><input id="iCognome" autocomplete="family-name" required></label>
+      <label class="fld"><span>Telefono *</span><input id="iTel" type="tel" autocomplete="tel" required></label>
+      <label class="fld"><span>Email</span><input id="iMail" type="email" autocomplete="email"></label>
+    </div>
+    <h3>2. Di cosa hai bisogno</h3>
+    <div class="chips" id="iArea" role="group" aria-label="Area della richiesta"></div>
+    <label class="fld"><span>Descrivi in poche righe la situazione e le tue domande *</span><textarea id="iDesc" rows="4" placeholder="Es. devo presentare la successione di mio padre: una casa e due conti. Quanto costa e quanto tempo serve?"></textarea></label>
+    <label class="ckl"><input type="checkbox" id="iOk"><span>Ho letto l'informativa <a href="https://docs.google.com/document/d/1tCX9qUh1WIACFQMeDKVT9g3KJIB7875NK7gin99Y2_k/view" target="_blank" rel="noopener">Dati e privacy</a> e acconsento all'uso dei miei dati per ricevere il preventivo. *</span></label>
+    <p class="err" id="iErr" aria-live="polite"></p>
+    <h3>3. Invia la richiesta</h3>
+    <p class="acts"><a class="btn" id="iWa" href="#" target="_blank" rel="noopener">💬 Invia su WhatsApp</a><a class="btn alt" id="iMailB" href="#">✉️ Invia per email</a><button class="btn alt" type="button" id="iCopy">📋 Copia messaggio</button></p>
+    <p class="hint" id="iMsg" aria-live="polite">Si apre WhatsApp o la tua email con il messaggio già scritto: controllalo e premi invia. I dati non vengono salvati nell'app.</p>
+  </form>
+  <details class="adv incpay"><summary>Dopo l'accettazione: pagamento</summary>
+    <p>Si paga solo dopo aver accettato per iscritto il preventivo, con l'importo indicato.</p>
+    <p id="iPay"></p>
+  </details>
+</section>
+
+<section class="sec" id="s-archivio" role="tabpanel">
+  <h2>Archivio Drive</h2>
+  <p class="lead">Ogni documento scaricato va nella cartella della sua area sul tuo Google Drive. Il nome segue sempre la stessa regola:</p>
+  <p><span class="folder">AAAAMMGG_Cognome_SIGLA.pdf</span></p>
+  <p class="lead" style="font-size:16px">Data del documento (anno, mese, giorno), cognome dell'utente, sigla di massimo 4 caratteri che identifica il documento. Esempi: <code>20260315_Rossi_CU.pdf</code>, <code>20260110_Bianchi_CERT.pdf</code>.</p>
+
+  <details class="adv"><summary>Metodo avanzato: archiviazione con Gemini e Google Fogli</summary>
+  <div class="auto">
+    <p style="margin:0 0 6px">Gemini legge i documenti direttamente dal tuo Google Drive e propone il nome e la cartella di ogni file. Lo script di Google Fogli qui sotto applica la proposta: rinomina i file e li sposta nelle cartelle. Gemini da solo non può rinominare o spostare file in Drive, per questo serve lo script.</p>
+    <h3 style="margin-top:14px">Una volta sola: prepara il foglio</h3>
+    <ol>
+      <li>Crea un nuovo Google Foglio chiamato <b>Studio in Tasca – Registro</b>.</li>
+      <li>Apri <b>Estensioni &gt; Apps Script</b>, cancella il codice presente e incolla lo script (pulsante <b>Copia script</b>). Salva.</li>
+      <li>Ricarica il foglio: compare il menu <b>Studio in Tasca</b>. Scegli <b>Prepara cartelle e foglio</b> e autorizza l'accesso a Drive quando Google lo chiede.</li>
+    </ol>
+    <pre class="prompt" id="gasBox" style="max-height:220px"></pre>
+    <button class="btn alt" type="button" id="copyGas">Copia script</button>
+    <h3 style="margin-top:18px">Ogni volta: archivia i nuovi documenti</h3>
+    <ol>
+      <li>Carica i file scaricati nella cartella <span class="folder">Studio in Tasca/00_In_arrivo</span> su Drive.</li>
+      <li>Apri Gemini: in Drive seleziona i file e premi l'icona di Gemini, oppure vai su gemini.google.com e allega gli stessi file. Incolla il prompt (pulsante <b>Copia prompt</b>).</li>
+      <li>Controlla la tabella proposta, correggi se serve, poi usa <b>Esporta in Fogli</b> oppure copiala e incollala nella cella A1 del Registro.</li>
+      <li>Dal menu <b>Studio in Tasca &gt; Archivia i file</b>: ogni file viene rinominato e spostato; la colonna Esito mostra OK con il link, oppure il motivo dell'errore.</li>
+    </ol>
+    <label class="fld" style="max-width:360px"><span>Cognome da usare nei nomi file</span><input type="text" id="pName" placeholder="Rossi"></label>
+    <pre class="prompt" id="promptBox"></pre>
+    <button class="btn" type="button" id="copyPrompt">Copia prompt</button>
+    <p style="margin:12px 0 0"><a class="btn alt" href="https://gemini.google.com/" target="_blank" rel="noopener">Apri Gemini</a><a class="btn alt" href="https://drive.google.com/" target="_blank" rel="noopener">Apri Google Drive</a><a class="btn alt" href="https://sheets.new" target="_blank" rel="noopener">Nuovo Google Foglio</a></p>
+    <p class="hint" style="margin:10px 0 0">Lo script non cancella nulla: rinomina e sposta solo i file presenti in 00_In_arrivo e non sovrascrive file con lo stesso nome. Attenzione: con questo metodo i documenti vengono letti da Gemini e salvati su Google Drive, quindi escono dal dispositivo; usalo solo se lo scegli consapevolmente e con il tuo account personale.</p>
+  </div></details>
+
+  <h3>Generatore del nome file</h3>
+  <div class="gen">
+    <form id="genForm" autocomplete="off">
+      <label class="fld"><span>Data del documento</span><input type="date" id="gDate"></label>
+      <label class="fld"><span>Cognome</span><input type="text" id="gName" placeholder="Rossi"></label>
+      <label class="fld"><span>Area</span><select id="gArea"></select></label>
+      <label class="fld"><span>Documento</span><select id="gDoc"></select></label>
+      <label class="fld"><span>Sigla personalizzata (opzionale, max 4)</span><input type="text" id="gCustom" maxlength="4" placeholder="es. NOTA"></label>
+      <label class="fld"><span>Estensione</span><select id="gExt"><option>pdf</option><option>jpg</option><option>png</option><option>xml</option><option>xlsx</option></select></label>
+    </form>
+    <div class="tag" aria-live="polite">
+      <small>Nome file</small>
+      <div class="fname" id="outName">–</div>
+      <small>Cartella su Drive</small>
+      <div class="folder" id="outFolder" style="margin:6px 0 14px">–</div>
+      <div class="err" id="outErr"></div>
+      <button class="btn" type="button" id="copyBtn">Copia nome file</button>
+      <a class="btn alt" href="https://drive.google.com/" target="_blank" rel="noopener">Apri Google Drive</a>
+    </div>
+  </div>
+
+  <details class="adv"><summary>Struttura delle cartelle</summary>
+  <div id="tree"></div></details>
+
+  <details class="adv"><summary>Tutte le sigle dei documenti</summary>
+  <div class="scroll"><table class="stack"><thead><tr><th>Sigla</th><th>Documento</th><th>Area</th></tr></thead><tbody id="allCodes"></tbody></table></div></details>
+</section>
+
+</div></main>
+
+<div class="ov" id="subOv" hidden><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="subT">
+  <h2 id="subT">Abbonamento al servizio informativo di studio</h2>
+  <div id="subBody"></div>
+  <p style="margin-top:18px"><button class="btn alt" type="button" id="subClose">Chiudi</button></p>
+</div></div>
+<div class="dock">
+  <nav class="areas casi-nav" aria-label="Casistiche"><div class="dk"><span class="lg">Casistiche ›</span><span class="sh">Casi</span></div><div class="row"><button type="button" class="sc" data-sc="-1" aria-label="Scorri a sinistra">‹</button><div class="tabs" id="casiBar"></div><button type="button" class="sc" data-sc="1" aria-label="Scorri a destra">›</button></div></nav>
+  <nav class="areas" aria-label="Aree di interesse"><div class="dk"><span class="lg">Aree di interesse ›</span><span class="sh">Aree</span></div><div class="row"><button type="button" class="sc" data-sc="-1" aria-label="Scorri a sinistra">‹</button><div class="tabs" role="tablist" id="tabs"></div><button type="button" class="sc" data-sc="1" aria-label="Scorri a destra">›</button></div></nav>
+  <nav class="mbar" id="mbar" aria-label="Ti serve aiuto? Contatta il professionista"></nav>
+</div>
+<footer class="band"><div class="wrap">Studio in Tasca · Guida informativa a cura del Dott. Gregorio Manera, Dottore Commercialista e Revisore Legale in Verona. Nessun dato viene raccolto o inviato: tutto resta sul dispositivo dell'utente. I link portano ai siti ufficiali; i percorsi dei menu possono cambiare nel tempo.</div></footer>
+
+<script type="text/plain" id="gasSrc">/** Studio in Tasca – archiviazione automatica dei documenti su Google Drive.
+ *  Incolla in Estensioni > Apps Script di un Google Foglio, salva e ricarica il foglio. */
+const ROOT_NAME = 'Studio in Tasca';
+const INBOX = '00_In_arrivo';
+const REVIEW = '00_Da_verificare';
+const FOLDERS = __FOLDERS__;
+
+function onOpen() {
+  SpreadsheetApp.getUi().createMenu('Studio in Tasca')
+    .addItem('Prepara cartelle e foglio', 'prepara')
+    .addItem('Archivia i file', 'archivia')
+    .addToUi();
+}
+
+function cartella(parent, name) {
+  const it = parent.getFoldersByName(name);
+  return it.hasNext() ? it.next() : parent.createFolder(name);
+}
+
+function radice() {
+  return cartella(DriveApp.getRootFolder(), ROOT_NAME);
+}
+
+function prepara() {
+  const r = radice();
+  [INBOX, REVIEW].concat(FOLDERS).forEach(function (n) { cartella(r, n); });
+  const sh = SpreadsheetApp.getActiveSheet();
+  sh.getRange(1, 1, 1, 5).setValues([['Nome originale', 'Nuovo nome', 'Cartella', 'Note', 'Esito']]).setFontWeight('bold');
+  sh.setFrozenRows(1);
+  SpreadsheetApp.getUi().alert('Cartelle pronte. Carica i documenti in ' + ROOT_NAME + '/' + INBOX + '.');
+}
+
+function archivia() {
+  const r = radice();
+  const inbox = cartella(r, INBOX);
+  const sh = SpreadsheetApp.getActiveSheet();
+  const last = sh.getLastRow();
+  if (last < 2) { SpreadsheetApp.getUi().alert('Nessuna riga da elaborare.'); return; }
+  const rows = sh.getRange(2, 1, last - 1, 5).getValues();
+  const valido = /^\d{8}_[A-Za-z]+_[A-Z0-9]{1,4}(_\d+)?\.[a-z0-9]+$/;
+  let ok = 0, ko = 0;
+  rows.forEach(function (row, i) {
+    const orig = String(row[0]).trim(), nuovo = String(row[1]).trim(), dest = String(row[2]).trim();
+    if (!orig || String(row[4]).indexOf('OK') === 0) return;
+    let esito;
+    try {
+      if (!valido.test(nuovo)) esito = 'Nome non conforme alla regola';
+      else if (dest !== REVIEW && FOLDERS.indexOf(dest) < 0) esito = 'Cartella sconosciuta: ' + dest;
+      else {
+        const files = inbox.getFilesByName(orig);
+        if (!files.hasNext()) esito = 'File non trovato in ' + INBOX;
+        else {
+          const file = files.next();
+          const target = cartella(r, dest);
+          if (target.getFilesByName(nuovo).hasNext()) esito = 'Esiste già un file con questo nome';
+          else { file.setName(nuovo); file.moveTo(target); esito = 'OK ' + file.getUrl(); }
+        }
+      }
+    } catch (e) { esito = 'Errore: ' + e.message; }
+    if (esito.indexOf('OK') === 0) ok++; else ko++;
+    sh.getRange(i + 2, 5).setValue(esito);
+  });
+  SpreadsheetApp.getUi().alert('Archiviati: ' + ok + '. Da controllare: ' + ko + '.');
+}</script>
+<script>
+{
+const ROOT = 'Studio in Tasca';
+const AREAS = [
+ {id:'fiscale', name:'Fiscale', folder:'01_Fiscale',
+  intro:"Dichiarazione dei redditi, Certificazione Unica, cassetto fiscale e pagamenti F24. Qui recuperi tutto ciò che l'Agenzia delle Entrate conosce già di te.",
+  steps:["Apri l'area riservata dell'Agenzia delle Entrate e scegli «Entra con CIE» o «Entra con SPID».","Per la dichiarazione precompilata vai su «Dichiarazione precompilata» e scarica il modello 730 o Redditi proposto.","Dal Cassetto fiscale (menu «Servizi» > «Consultazioni e ricerca») scarica Certificazioni Uniche, versamenti F24 e dichiarazioni degli anni precedenti.","Per pagare imposte o rate usa F24 web dall'area riservata (cerca «Pagamenti F24»): con crediti in compensazione è obbligatorio il canale dell'Agenzia.","Controlla le spese sanitarie e le altre detrazioni prima di accettare o modificare la precompilata."],
+  links:[["Area riservata Agenzia Entrate","https://iampe.agenziaentrate.gov.it/sam/UI/Login?realm=/agenziaentrate","Accesso con CIE, SPID o CNS a tutti i servizi personali."],
+   ["Dichiarazione precompilata","https://infoprecompilata.agenziaentrate.gov.it/portale/","Guida ufficiale, scadenze e accesso al 730 e al modello Redditi precompilati."],
+   ["Consulta i tuoi dati fiscali","https://www.agenziaentrate.gov.it/portale/consulta-i-tuoi-dati-fiscali","Cosa trovi nel Cassetto fiscale e come aprirlo."],
+   ["Guida al Cassetto fiscale","https://assistenza.agenziaentrate.gov.it/portale/guida-consultazioni-cassetto-fiscale","Dichiarazioni, versamenti, rimborsi, atti registrati, comunicazioni."],
+   ["F24 web: compilazione e invio","https://www.agenziaentrate.gov.it/portale/web/guest/schede/pagamenti/f24/compilazione-invio-f24-via-web-cittadini","Pagare F24 online senza commissioni, con addebito sul conto."],
+   ["Come effettuare i versamenti F24","https://www.agenziaentrate.gov.it/portale/schede/pagamenti/f24/come-effettuare-versamenti-f24-cittadini","Quando basta l'home banking e quando servono i canali dell'Agenzia."],
+   ["L'Agenzia scrive","https://assistenza.agenziaentrate.gov.it/portale/l-agenzia-scrive","Lettere di compliance su possibili anomalie e dati attesi."],
+   ["Pagamenti e rimborsi","https://www.agenziaentrate.gov.it/portale/cittadini/pagamenti-e-rimborsi","Pagina generale su versamenti, rimborsi e rateizzazioni."]],
+  docs:[["CU","Certificazione Unica"],["730","Modello 730 (precompilato o inviato)"],["RED","Modello Redditi PF"],["F24","Quietanze F24"],["CASS","Estratto cassetto fiscale"],["SPMD","Riepilogo spese sanitarie"],["RICV","Ricevuta di invio dichiarazione"]]},
+ {id:'previdenziale', name:'Previdenziale', folder:'02_Previdenziale',
+  intro:"Contributi versati, pensione, prestazioni a sostegno del reddito e ISEE. Tutto passa da MyINPS.",
+  steps:["Vai su inps.it, premi «Entra in MyINPS» e accedi con CIE o SPID.","In «Fascicolo previdenziale del cittadino» > «Consultazione estratto conto unificato» scarica l'estratto conto contributivo. Ha valore informativo; quello certificato si chiede alla sede INPS.","Se sei pensionato, scarica la Certificazione Unica INPS e il modello ObisM.","Per l'ISEE usa il servizio «ISEE precompilato» e scarica l'attestazione quando è pronta.","Verifica lo stato di domande in corso (NASpI, Assegno Unico) dalla sezione «Le mie domande»."],
+  links:[["Estratto conto contributivo","https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.consultazione-estratto-conto-contributivo-previdenziale-50119.consultazione-estratto-conto-contributivo-previdenziale.html","Contributi versati, periodi accreditati, riscatti. PDF scaricabile."],
+   ["Estratto conto dipendenti pubblici","https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.50118.consultazione-estratto-conto-contributivo-previdenziale-per-dipendenti-pubblici.html","Posizione assicurativa ex INPDAP; correzioni con richiesta RVPA."],
+   ["Estratto conto visuale","https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.estratto-conto-visuale.html","Linea del tempo della copertura contributiva tra le varie gestioni."],
+   ["Cedolino della pensione","https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.cedolino-della-pensione-50615.cedolino-della-pensione.html","Importo mensile; dal menu del servizio anche CU e ObisM."],
+   ["Certificato di pensione (ObisM)","https://www.inps.it/it/en/dettaglio-scheda.en.schede-servizio-strumento.schede-servizi.il-certificato-di-pensione-modello-ObisM.html","Importi lordi, trattenute e rivalutazione; storico di 5 anni."],
+   ["Consultazione certificati di malattia","https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.consultazione-dei-certificati-di-malattia-telematici.html","Verifica i certificati inviati dal medico: date, prognosi e indirizzo di reperibilità. Serve il numero di protocollo del certificato."],
+   ["Portale unico ISEE","https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.Portale-unico-ISEE.html","DSU precompilata e attestazione ISEE."],
+   ["Assegno Unico Universale","https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.assegno-unico-e-universale-per-i-figli-a-carico-55984.assegno-unico-e-universale-per-i-figli-a-carico.html","Domanda, stato e pagamenti per i figli a carico."],
+   ["Pensione e previdenza","https://www.inps.it/it/it/previdenza.html","Pagina generale INPS su pensioni e posizione contributiva."],
+   ["Tutti i servizi INPS (A–Z)","https://www.inps.it/prestazioni-servizi/servizi","Elenco completo dei servizi online, NASpI inclusa."]],
+  docs:[["ECOC","Estratto conto contributivo"],["CU","Certificazione Unica INPS"],["OBIS","Modello ObisM (pensione)"],["ISEE","Attestazione ISEE"],["DSU","Dichiarazione Sostitutiva Unica"],["NASP","Domanda o esito NASpI"],["AUU","Assegno Unico Universale"],["CERT","Certificazioni varie INPS"]]},
+ {id:'complementare', name:'Previdenza complementare', folder:'03_Previdenza_complementare',
+  intro:"Fondi pensione, PIP, TFR, casse professionali e fondi sanitari integrativi: il secondo e terzo pilastro che si aggiungono alla pensione INPS e che pesano sia sul patrimonio sia sulla dichiarazione dei redditi.",
+  steps:["Individua le forme a cui sei iscritto: fondo negoziale di categoria, fondo aperto, PIP assicurativo, fondo preesistente. Verifica l'iscrizione nell'albo COVIP.","Entra nell'area riservata del fondo (credenziali del fondo o SPID, dove previsto) e scarica la comunicazione periodica annua, inviata entro il 31 marzo.","Scarica il prospetto «La mia pensione complementare» per la stima della rendita futura.","Controlla i contributi versati nell'anno: sono deducibili fino a 5.164,57 €. Comunica al fondo i contributi non dedotti entro il 31 dicembre dell'anno successivo, così non vengono tassati in uscita.","Verifica dove va il tuo TFR (fondo pensione, azienda o Fondo Tesoreria INPS) e conserva il modulo di scelta.","Se sei libero professionista, scarica l'estratto della tua cassa di previdenza dall'area riservata del sito della cassa.","Per i fondi sanitari integrativi conserva rimborsi e quote: incidono sulle detrazioni delle spese mediche."],
+  links:[["Albo COVIP dei fondi pensione","https://www.covip.it/la-covip-e-la-sua-attivita/albo-fondi-pensione/elenco-fondi-albo","Verifica che il tuo fondo sia iscritto e trova il numero d'albo."],["Comparatore dei costi (ISC)","https://www.covip.it/isc_dinamico/","Confronta l'indicatore sintetico dei costi tra fondi."],["Schede costi dei fondi","https://www.covip.it/per-gli-operatori/fondi-pensione/costi-e-rendimenti-dei-fondi-pensione/elenco-schede-costi","Scheda «I costi» di ciascuna forma, per numero d'albo."]],
+  docs:[["CPER","Comunicazione periodica annua del fondo"],["PROJ","Prospetto «La mia pensione complementare»"],["ADES","Modulo di adesione"],["NDED","Comunicazione contributi non dedotti"],["TFR","Scelta di destinazione del TFR"],["ANTI","Richiesta o esito di anticipazione/riscatto"],["CPRF","Estratto cassa professionale"],["FSAN","Fondo sanitario: quote e rimborsi"]]},
+ {id:'finanziari', name:'Servizi finanziari', folder:'04_Finanziari',
+  intro:"Conti, investimenti, polizze e finanziamenti. Servono per l'ISEE, per le detrazioni e per tenere sotto controllo la propria posizione presso le banche.",
+  steps:["Dall'home banking scarica l'estratto conto e il documento di sintesi di fine anno.","Per i titoli scarica il rendiconto del dossier e il prospetto fiscale (plusvalenze, ritenute).","Per mutui e prestiti richiedi la certificazione degli interessi passivi pagati: serve per la detrazione.","Per le polizze vita e infortuni conserva la certificazione dei premi detraibili.","Per verificare la tua posizione creditizia richiedi i dati della Centrale dei Rischi dal portale dei servizi online della Banca d'Italia: con SPID, CIE o CNS ricevi il prospetto subito.","In caso di contestazione presenta prima un reclamo scritto all'intermediario; se la risposta non ti soddisfa puoi ricorrere all'ABF (banche) o all'ACF (investimenti)."],
+  links:[["Centrale dei Rischi: accesso ai dati","https://www.bancaditalia.it/servizi-cittadino/servizi/accesso-cr/","Finanziamenti e garanzie segnalati a tuo nome. Gratuito."],
+   ["Verifica dati CRIF","https://www.modulorichiesta.crif.com/consumers/Persona.aspx","Modulo online per chiedere a CRIF i dati creditizi registrati a tuo nome (finanziamenti, ritardi, richieste di credito)."],
+   ["Portale servizi online Banca d'Italia","https://www.bancaditalia.it/servizi-cittadino/serv-online/index.html","Dal 13 aprile 2026 unico canale telematico per Centrale Rischi, CAI ed esposti. Con SPID, CIE o CNS risposta immediata."],
+   ["Guida alla lettura del prospetto CR","https://www.bancaditalia.it/servizi-cittadino/servizi/accesso-cr/Il_prospetto_della_Centrale_dei_rischi_Guida_alla_lettura.pdf","Come leggere voci, importi e stati delle segnalazioni."],
+   ["Arbitro Bancario Finanziario (ABF)","https://www.arbitrobancariofinanziario.it/","Contestazioni con banche su conti, mutui, prestiti e carte."],
+   ["Arbitro Controversie Finanziarie (ACF)","https://www.acf.consob.it/","Contestazioni con intermediari su investimenti. Prima serve un reclamo all'intermediario."],
+   ["Consob – educazione finanziaria sull'ACF","https://www.consob.it/web/investor-education/arbitro-controversie-finanziarie","Quando e come rivolgersi all'ACF."]],
+  docs:[["EC","Estratto conto"],["GIAC","Giacenza media annua (per ISEE)"],["DOSS","Rendiconto dossier titoli"],["RFIS","Prospetto fiscale investimenti"],["INTM","Certificazione interessi mutuo"],["POLZ","Certificazione premi polizza"],["CRIS","Centrale Rischi Banca d'Italia"]]},
+ {id:'immobiliare', name:'Immobiliare', folder:'05_Immobiliare',
+  intro:"Visure, planimetrie, IMU e contratti di locazione. I servizi catastali dell'Agenzia delle Entrate sono consultabili gratuitamente per i propri immobili.",
+  steps:["Entra nell'area riservata dell'Agenzia delle Entrate con CIE o SPID.","Usa il servizio «Consultazione personale» per visure, planimetrie e ispezioni ipotecarie dei tuoi immobili: è gratuito e i documenti arrivano in PDF.","Per i contratti di locazione cerca «locazione» nell'area riservata: da RLI web registri entro 30 giorni dalla firma e gestisci proroghe, cessioni e risoluzioni. Le registrazioni passate sono nel Cassetto fiscale.","Calcola l'IMU con le aliquote deliberate dal tuo Comune e versala con F24 (acconto 16 giugno, saldo 16 dicembre); conserva conteggi e quietanze.","Archivia atti di acquisto e certificazioni (APE, conformità impianti) nella stessa cartella."],
+  links:[["Area riservata Agenzia Entrate","https://iampe.agenziaentrate.gov.it/sam/UI/Login?realm=/agenziaentrate","Accesso con CIE, SPID o CNS a tutti i servizi personali."],
+   ["Regolarità urbanistica e fascicolo del fabbricato","https://docs.google.com/document/d/1ByrjBOwdZrB0s9_egL_oW3a_fOd3dbzDCOEP_lWJr14/view","Basta rivolgersi all'Ufficio tecnico del Comune in cui si trova l'immobile. Nel tutorial i passaggi."],
+   ["Consultazione personale dei propri immobili","https://www.agenziaentrate.gov.it/portale/schede/fabbricatiterreni/consultazione-personale/consultazione-personale-online","Visure attuali e storiche, mappe, planimetrie e ispezioni ipotecarie. Gratuito."],
+   ["Verifica atti del Registro","https://assistenza.agenziaentrate.gov.it/portale/guida-consultazioni-cassetto-fiscale","Nel Cassetto fiscale, sezione Atti del Registro: locazioni, compravendite, successioni e altri atti registrati a tuo nome dal 1986."],
+   ["Consulta i dati dei tuoi immobili","https://www.agenziaentrate.gov.it/portale/consulta-i-dati-dei-tuoi-immobili","Panoramica dei servizi catastali per i cittadini."],
+   ["Visura catastale online","https://www.agenziaentrate.gov.it/portale/schede/fabbricatiterreni/visura-catastale/visura-catastale-online","Anche per immobili non di proprietà (senza planimetria)."],
+   ["Visura della planimetria","https://www.agenziaentrate.gov.it/portale/schede/fabbricatiterreni/planimetria-catastale/planimetria-catastale-online-citt-imprese","Solo per titolari di diritti o loro delegati."],
+   ["Registrazione locazione (RLI web)","https://www.agenziaentrate.gov.it/portale/web/guest/schede/fabbricatiterreni/registrazione-di-un-nuovo-contratto/compilazione-e-invio-via-web-regime-ordinario","Registrazione entro 30 giorni, proroghe, cessioni, risoluzioni."],
+   ["Cedolare secca via RLI","https://www.agenziaentrate.gov.it/portale/schede/fabbricatiterreni/cedolare-secca/compilazione-e-invio-via-web-cedolare-secca","Esercizio o revoca dell'opzione."],
+   ["Atti e contratti di locazione","https://www.agenziaentrate.gov.it/portale/atti-e-contratti-di-locazione","Pagina generale su registrazione e imposte."],
+   ["F24 web per IMU","https://www.agenziaentrate.gov.it/portale/web/guest/schede/pagamenti/f24/compilazione-invio-f24-via-web-cittadini","Versamento di acconto e saldo IMU online."]],
+  docs:[["VISU","Visura catastale"],["PLAN","Planimetria catastale"],["IMU","Conteggio o quietanza IMU"],["LOCA","Contratto di locazione"],["RLI","Ricevuta registrazione locazione"],["ROGI","Atto di acquisto (rogito)"],["APE","Attestato prestazione energetica"]]},
+ {id:'riscossione', name:'Riscossione e cartelle', folder:'06_Riscossione',
+  intro:"Cartelle di pagamento, rate, sospensioni e procedure dell'Agente della Riscossione. Nell'area riservata vedi la tua situazione debitoria e puoi chiedere una rateizzazione o la sospensione.",
+  steps:[],
+  links:[["Accesso Agenzia delle entrate-Riscossione","https://www.agenziaentrateriscossione.gov.it/it/cittadini/","Area riservata con SPID, CIE o CNS: cartelle e avvisi, estratto conto, pagamenti, rate e sospensione."],
+   ["Servizi online","https://www.agenziaentrateriscossione.gov.it/it/servizi/","Paga, rateizza («Rateizza adesso» fino a 120.000 €), sospendi la riscossione, chiedi documenti."],
+   ["La cartella di pagamento","https://www.agenziaentrateriscossione.gov.it/it/Per-saperne-di-piu/documenti-della-riscossione/cartella/","Cos'è, cosa contiene e come leggerla."],
+   ["Cosa succede dopo la notifica","https://www.agenziaentrateriscossione.gov.it/it/la-guida-alla-cartella-di-pagamento/la-cartella-di-pagamento/cosa-succede-dopo-la-notifica/","Tempi per pagare e procedure (fermo, ipoteca, pignoramento) se non paghi."],
+   ["Documenti e informazioni su pagamenti e procedure","https://www.agenziaentrateriscossione.gov.it/it/i-servizi-di-ader-a-portata-di-click/parte-seconda-quali-sono-i-servizi-di-ader/richiedere-documenti-o-informazioni-su-pagamenti-e-procedure/","Copia di cartelle, relate di notifica e stato delle procedure."]],
+  docs:[["CART","Cartella di pagamento"],["AVVI","Avviso o intimazione di pagamento"],["ESTR","Estratto conto / di ruolo"],["RATE","Piano di rateizzazione"],["SOSP","Istanza di sospensione"],["PROC","Fermo, ipoteca o pignoramento"]]}
+];
+// Dati del professionista: compila i campi vuoti. I campi vuoti compaiono come «da completare».
+const PROF = {
+  nome: 'Dott. Gregorio Manera', titolo: 'Dottore Commercialista e Revisore Legale', citta: 'Verona',
+  ordine: 'Ordine dei Dottori Commercialisti e degli Esperti Contabili di Verona',
+  sezione: 'A',      // sezione dell'Albo
+  numero: '592A',    // numero di iscrizione, es. '1234'
+  dal: '09/03/1992', // data di iscrizione, es. '2005'
+  piva: '',          // partita IVA dello studio
+  sede: 'Via Comacchio 36, 37134 Verona (VR)',          // indirizzo dello studio
+  pec: 'gregoriomanera@odcecverona.it',           // PEC
+  albo: 'https://verona.commercialisti.it/albo/ricerca-professionista/', // sito dell'Ordine di Verona: sostituisci con il link alla tua scheda nell'Albo
+  revNumero: '65067', // numero di iscrizione al Registro dei revisori legali
+  revDal: '',        // data o anno di iscrizione al Registro (G.U.)
+  laurea: 'Laurea in Economia politica, Università di Trento (1987)',
+  revLink: 'https://www.revisionelegale.mef.gov.it/', // portale MEF del Registro dei revisori legali
+  polizza: { compagnia: '', numero: '', massimale: '' } // polizza RC professionale in corso
+};
+const todo = v => v ? esc(v) : '';
+function profCard(){
+  const P = PROF, pz = P.polizza;
+  return `<b class="h">Il professionista</b>
+  <p class="pn">${esc(P.nome)}, ${esc(P.titolo)} in ${esc(P.citta)}</p>
+  <ul>
+   ${P.laurea?`<li>${esc(P.laurea)}</li>`:''}
+   <li>Iscritto all'Albo dei Dottori Commercialisti e degli Esperti Contabili, sezione ${esc(P.sezione)}, n. ${todo(P.numero)}${P.dal?` dal ${esc(P.dal)}`:''} – ${esc(P.ordine)}${P.albo?` · <a href="${esc(P.albo)}" target="_blank" rel="noopener">verifica presso l'Ordine di Verona</a>`:''}</li>
+   <li>Iscritto al Registro dei Revisori Legali (Ministero dell'Economia e delle Finanze), n. ${todo(P.revNumero)}${P.revDal?` dal ${esc(P.revDal)}`:''}${P.revLink?` · <a href="${esc(P.revLink)}" target="_blank" rel="noopener">verifica nel Registro dei revisori</a>`:''}</li>
+   <li>Polizza di responsabilità civile professionale attiva${pz.compagnia?`: ${esc(pz.compagnia)}`:''}${pz.numero?`, polizza n. ${esc(pz.numero)}`:''}${pz.massimale?`, massimale ${esc(pz.massimale)}`:''}</li>
+   <li>${[P.piva?`Partita IVA ${esc(P.piva)}`:'', P.sede?`Studio: ${esc(P.sede)}`:'', P.pec?`PEC ${esc(P.pec)}`:''].filter(Boolean).join(' · ')}</li>
+  </ul>`;
+}
+const profLine = () => `<p class="pl">${esc(PROF.nome)}, ${esc(PROF.titolo)} in ${esc(PROF.citta)}, iscritto all'Albo dei Dottori Commercialisti${PROF.numero?` n. ${esc(PROF.numero)}`:''} e al Registro dei Revisori Legali, con polizza RC professionale attiva. <a href="#home" data-prof>Credenziali</a></p>`;
+const PRO = {
+ fiscale:["Correzione e invio di 730 e modello Redditi, anche quando la precompilata è incompleta","Dichiarazioni integrative e ravvedimento operoso per errori od omessi versamenti","Risposta a lettere «L'Agenzia scrive», avvisi bonari e controlli formali","Rateizzazioni, cartelle esattoriali e rapporti con l'Agente della Riscossione","Pianificazione di detrazioni e deduzioni prima della fine dell'anno"],
+ previdenziale:["Lettura dell'estratto conto e richiesta di correzione dei periodi mancanti","Stima di data e importo della pensione e confronto tra le opzioni di uscita","Riscatto della laurea, ricongiunzione e cumulo di contributi in più gestioni","Compilazione DSU e verifica dell'ISEE","Domande e ricorsi per NASpI, Assegno Unico e altre prestazioni"],
+ complementare:["Scelta del fondo e confronto dei costi (ISC) tra le forme disponibili","Destinazione del TFR: fondo pensione, azienda o Fondo Tesoreria","Massimizzare la deduzione dei contributi e gestire quelli non dedotti","Anticipazioni, riscatti e trasferimenti tra fondi","Tassazione delle prestazioni in capitale e in rendita"],
+ finanziari:["Analisi e bonifica delle banche dati creditizie (Centrale dei Rischi Banca d'Italia, CRIF e altri sistemi di informazioni creditizie): verifica delle segnalazioni e richiesta di correzione o cancellazione di quelle errate o non più dovute","Tassazione di investimenti, plusvalenze e recupero delle minusvalenze","Analisi dei costi di conti, polizze e prodotti finanziari","Reclami agli intermediari e ricorsi ad ABF e ACF","Rinegoziazione o surroga del mutuo e gestione dell'indebitamento"],
+ immobiliare:["Dichiarazione di successione e volture catastali","Calcolo IMU, esenzioni e agevolazioni prima casa","Contratti di locazione, cedolare secca e canone concordato","Bonus edilizi: requisiti, documenti e detrazioni negli anni","Compravendite: imposte, plusvalenze e documenti da verificare"],
+ riscossione:["Verifica di cartelle, avvisi ed estratto di ruolo: importi, notifiche, prescrizione","Rateizzazione e definizioni agevolate, quando previste","Istanze di sospensione e di annullamento in autotutela","Fermi amministrativi, ipoteche e pignoramenti: come agire","Ricorso alla Corte di giustizia tributaria"],
+ patrimonio:["Lettura della situazione patrimoniale e dell'equilibrio tra attività e debiti","Pianificazione patrimoniale e passaggio generazionale","Coordinamento tra previdenza, investimenti, immobili e fisco","Valutazione di estinzioni anticipate, consolidamenti e coperture assicurative"]};
+const CONTACT = { email:'gregorio.manera@gmail.com', wa:'393939575178', tel:'+393939575178', telShow:'+39 393 957 5178' }; // wa: solo cifre con prefisso, es. 393331234567
+const AREA_NAME = {fiscale:'Fiscale',previdenziale:'Previdenziale',complementare:'Previdenza complementare',finanziari:'Servizi finanziari',immobiliare:'Immobiliare',riscossione:'Riscossione e cartelle'};
+const contactRow = id => {
+  const subj = `Studio in Tasca – richiesta di consulenza, area ${AREA_NAME[id]}`;
+  const msg = `Buongiorno Dott. Manera, la contatto dal Studio in Tasca per una consulenza nell'area ${AREA_NAME[id]}.`;
+  const wa = CONTACT.wa ? `<a class="wa" href="https://wa.me/${esc(CONTACT.wa)}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1.1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>Scrivi su WhatsApp</a>` : '';
+  return `<div class="ct">${wa}<a class="ml" href="tel:${esc(CONTACT.tel)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>Chiama</a><a class="ml" href="mailto:${esc(CONTACT.email)}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(msg)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Scrivi una email</a><button class="cp" type="button" data-copy="${esc(CONTACT.email)}">Copia indirizzo</button></div>
+  <div class="addr">Email: ${esc(CONTACT.email)}${CONTACT.wa ? ` · Telefono e WhatsApp: ${esc(CONTACT.telShow)}` : ''}</div>`;
+};
+const proBox = id => `<aside class="pro" aria-label="Consulenza e assistenza"><b class="h">Servizi del commercialista</b>
+  <ul>${PRO[id].map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+  <p class="f">Chiedere informazioni o un preventivo non ti impegna. L'eventuale incarico decorre solo dalla conferma scritta del cliente e del professionista, che da quel momento se ne assume la responsabilità. <a href="#incarico">Chiedi un preventivo</a> o usa la barra «Ti serve aiuto?».</p>${profLine()}</aside>`;
+const TUT_FOLDER = 'https://drive.google.com/drive/folders/1oEKL4gJYNUyMimxtJ212udVunCE1BR_4';
+// [numero, area, titolo, id Google Doc, link video (da aggiungere dopo la registrazione con OBS)]
+const TUTS = [[1, "accesso", "Accedere con SPID o CIE ai servizi online", "1Ch_dsAKoI2NuHHbj-simdLYaJ3Xo-c34h-9vEbGDp1E", ""],
+ [2, "fiscale", "Scaricare e controllare la dichiarazione precompilata", "1QGlN7VivBKuQObaaY_d9ZaqsBsOp57AFP3TLq8iP0xw", ""],
+ [3, "fiscale", "Scaricare documenti dal Cassetto fiscale", "1KvfLd_JzEVZF2Wemu6rIo5qlxocRF_Wgzzg24oCxDkI", ""],
+ [4, "fiscale", "Pagare un F24 online con F24 web", "1WfBhXHmUR7WnAOEZJ5KKI7drioigrNZ5hXonXXaeKlc", ""],
+ [5, "previdenziale", "Scaricare l'estratto conto contributivo INPS", "1eoPuoIY9wYg8lMVuN_IK7asd3_S9fTvaIicGC8KcUZw", ""],
+ [6, "previdenziale", "Pensionati: cedolino, CU e modello ObisM", "1Fb_em36vR_DgIcAGKHfKHjzxORYtb4Ixfyl7qbcOIjc", ""],
+ [7, "previdenziale", "Fare l'ISEE con la DSU precompilata", "1wzLbHDgwVeYkIL5cTa4yPWe4Oh0p2m4A3NyJ9ZpTA8w", ""],
+ [8, "complementare", "Fondo pensione: comunicazione periodica e prospetto", "1Ype9WKOOYUtg7-17CaPR0V38KaxXDHszus_KW3APs9c", ""],
+ [9, "complementare", "Contributi deducibili, non dedotti e scelta del TFR", "1ZnU8mrkXrheAZAUAA08maPVe4-B0qXddPMVSGWTnbck", ""],
+ [10, "complementare", "Verificare il fondo nell'albo COVIP e confrontare i costi", "1d7_ZitkvCg-ukAsq7SnyK_NxPMgprwm2YnUoLr1O8RI", ""],
+ [11, "finanziari", "Richiedere i dati della Centrale dei Rischi", "1yABJKJIAOBzcYXD3PRuWDfXs71CqVCN6R7GKF82jcKo", ""],
+ [12, "finanziari", "Raccogliere i documenti annuali di banca e assicurazioni", "10X9LHci03RcaH8JT-XGar0eNZsVcVGL9dGdRt68knhw", ""],
+ [13, "finanziari", "Contestare una banca: reclamo e ricorso ad ABF o ACF", "1K4QAHXwPv5yiM3rd1DCYYCdeUBqsX8kHVtTPxSXm4Sg", ""],
+ [14, "immobiliare", "Visure e planimetrie gratuite dei tuoi immobili", "1LlWdYZwaYoXouZ7O-LSLXIs5mB9mD7BLgnsnEQ0fXRU", ""],
+ [15, "immobiliare", "Registrare un contratto di locazione con RLI web", "1zOVP1oo89F5z-i7LMCdD77mT8Yt_3TJPVJp_HydiSEc", ""],
+ [16, "immobiliare", "IMU: calcolo e versamento", "17ldXMKt5b22aGbcwHtBLedbQhxCvhs81RG8t1BgtvW4", ""],
+ [21, "immobiliare", "Regolarità urbanistica e accesso al fascicolo del fabbricato", "1ByrjBOwdZrB0s9_egL_oW3a_fOd3dbzDCOEP_lWJr14", ""],
+ [22, "riscossione", "Cartelle e rate: l'area riservata di Agenzia delle entrate-Riscossione", "18vUtXQAxaTvW7t--vk8clOXdVSzq1pu2BJPw5Mxmu70", ""],
+ [19, "app", "Organizzare Google Drive con le cartelle e la regola dei nomi", "1GScdcDhibtP5pEESiYfQj2Gk1dLgO8Dal3nh3kXNhfk", ""],
+ [20, "app", "Prova gratuita, abbonamento e circolari per categoria", "1JX9Kdy5ZiwkKa8xcZuXxpH_bfCAbNR0bOyBjCh-nXy4", ""]];
+const TUT_AREA = {accesso:'Per iniziare', fiscale:'Fiscale', previdenziale:'Previdenziale', complementare:'Previdenza complementare', finanziari:'Servizi finanziari', immobiliare:'Immobiliare', riscossione:'Riscossione e cartelle', app:"Usare l'app"};
+const tutItem = t => `<li><a href="https://docs.google.com/document/d/${esc(t[3])}/view" target="_blank" rel="noopener"><b>${String(t[0]).padStart(2,'0')}</b> · ${esc(t[2])}</a>${t[4] ? ` <a class="vid" href="${esc(t[4])}" target="_blank" rel="noopener">▶ Video</a>` : ' <span class="soon">video in arrivo</span>'}</li>`;
+const tutBox = area => `<div class="tutbox"><b>Tutorial passo passo</b><ul>${TUTS.filter(t=>t[1]===area || (t[1]==='accesso')).map(tutItem).join('')}</ul><p class="pv" style="margin:4px 0 0">Si aprono su Google Docs in sola lettura. <a href="#tutorial">Tutti i tutorial</a></p></div>`;
+const TABS = [['home','Home'],['tutorial','Tutorial'],...AREAS.map(a=>[a.id,a.name]),['incarico','Preventivo'],['archivio','Archivio Drive']];
+const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store = {get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const checks = store.get('caf-checks',{});
+
+document.getElementById('tabs').innerHTML = TABS.map(([id,n])=>`<button type="button" role="tab" id="t-${id}" aria-controls="s-${id}" data-tab="${id}">${esc(n)}</button>`).join('');
+
+const HUB = [
+ ['fiscale','🧾','Fiscale','730, cassetto fiscale, F24'],
+ ['previdenziale','🏛️','Previdenziale','INPS, pensione, ISEE'],
+ ['complementare','🌱','Previdenza complementare','fondi pensione, TFR'],
+ ['finanziari','🏦','Servizi finanziari','banche, Centrale Rischi'],
+ ['immobiliare','🏠','Immobiliare','visure, IMU, affitti'],
+ ['riscossione','📬','Riscossione e cartelle','cartelle, rate, procedure'],
+ ['casi','🧩','Casistiche','successione, casa, debiti, liti col Fisco'],
+ ['tutorial','📄','Tutorial','guide passo passo'],
+ ['incarico','✍️','Richiedi un preventivo','gratis e senza impegno'],
+ ['archivio','☁️','Archivio Drive','regola dei nomi'],
+ ['sub','⭐','Abbonamento','circolari e accesso']];
+document.getElementById('homeCards').innerHTML = HUB.map(([id,ic,n,d])=>`<button type="button" class="hubb" ${id==='sub'?'data-sub':`data-go="${id}"`}><span class="ic" aria-hidden="true">${ic}</span><b>${esc(n)}</b><small>${esc(d)}</small></button>`).join('');
+
+document.getElementById('areas').innerHTML = AREAS.map(a=>`
+<section class="sec" id="s-${a.id}" role="tabpanel">
+  <h2>${esc(a.name)}</h2>
+  <p class="lead">${esc(a.intro)}</p>
+  <p><button class="btn" type="button" data-pro="${a.id}">Come può aiutarti il commercialista ↓</button></p>
+  <h3>Cosa trovi in quest'area</h3>
+  <div class="grid">${a.links.map(([t,u,d])=>`<a class="card lk" href="${esc(u)}" target="_blank" rel="noopener"><b>${esc(t)} ↗</b><p>${esc(d||'')}</p></a>`).join('')}</div>
+  <div id="pro-${a.id}" tabindex="-1">${proBox(a.id)}</div>
+</section>`).join('');
+document.addEventListener('click', e=>{ const b = e.target.closest('[data-pro]'); if(!b) return; e.stopImmediatePropagation(); const t = document.getElementById('pro-'+b.dataset.pro); t.focus({preventScroll:true}); window.scrollTo({top: t.getBoundingClientRect().top + window.scrollY - 70, behavior:'smooth'}); });
+
+
+// Casistiche: situazioni reali che coinvolgono più aree. tut = numeri dei tutorial collegati.
+const CASI = [
+ {id:'successione', ic:'🕊️', n:'Successione ed eredità', d:"È mancato un familiare: c'è da presentare la dichiarazione di successione, aggiornare il catasto, sistemare conti, pensioni ed eventuali debiti.",
+  aree:['immobiliare','fiscale','finanziari','previdenziale','riscossione'], tut:[14,3,11,6],
+  tu:["Raccogli certificato di morte, documenti degli eredi ed eventuale testamento.","Scarica le visure degli immobili e l'elenco di conti, titoli e polizze.","Verifica se ci sono cartelle o debiti a nome del defunto."],
+  pro:["Dichiarazione di successione, volture catastali e imposte","Ultima dichiarazione dei redditi del defunto","Pensione di reversibilità e rapporti con l'INPS","Valutazione di debiti e cartelle prima di accettare l'eredità, con il notaio quando serve"]},
+ {id:'acquisto', ic:'🔑', n:'Acquisto della casa', d:"Stai comprando casa: servono controlli sull'immobile, un mutuo sostenibile e le agevolazioni fiscali giuste.",
+  aree:['immobiliare','finanziari','fiscale'], tut:[21,14,11],
+  tu:["Chiedi visura, planimetria e pratiche edilizie dell'immobile.","Controlla la tua Centrale dei Rischi prima di chiedere il mutuo.","Prepara gli ultimi redditi e gli estratti conto."],
+  pro:["Agevolazioni prima casa e imposte dell'acquisto","Confronto e sostenibilità del mutuo","Detrazione degli interessi passivi","Coordinamento con notaio, banca e tecnico"]},
+ {id:'vendita', ic:'🏷️', n:'Vendita di un immobile', d:"Vuoi vendere un immobile: servono documenti in regola e attenzione alle imposte sulla plusvalenza.",
+  aree:['immobiliare','fiscale'], tut:[21,14,3],
+  tu:["Verifica la regolarità urbanistica e catastale.","Recupera l'atto di acquisto e le spese sostenute nel tempo."],
+  pro:["Calcolo della plusvalenza e scelta della tassazione","Effetti su agevolazioni prima casa già godute","Reinvestimento del ricavato"]},
+ {id:'immobili', ic:'🏘️', n:'Gestione immobili e affitti', d:"Hai case o locali in affitto: contratti, cedolare secca, IMU e dichiarazione dei redditi vanno tenuti insieme.",
+  aree:['immobiliare','fiscale','riscossione'], tut:[15,16,4],
+  tu:["Registra i contratti e tieni le ricevute dei canoni.","Calcola e paga l'IMU alle scadenze."],
+  pro:["Scelta tra cedolare secca e tassazione ordinaria","IMU, esenzioni e conteggi","Morosità dell'inquilino e canoni non percepiti","Dichiarazione dei redditi degli immobili"]},
+ {id:'contenzioso', ic:'⚖️', n:'Contenzioso fiscale', d:"Ti è arrivata una lettera dell'Agenzia, un avviso di accertamento o una cartella che non ti torna.",
+  aree:['fiscale','riscossione'], tut:[3,22,4],
+  tu:["Annota subito la data di notifica: i termini sono brevi.","Recupera dal Cassetto fiscale dichiarazioni e versamenti dell'anno contestato.","Controlla la situazione nell'area riservata della Riscossione."],
+  pro:["Analisi dell'atto e dei termini","Autotutela, adesione o definizione","Ricorso e difesa davanti alla Corte di giustizia tributaria","Sospensione, rateizzazione o annullamento delle cartelle"]},
+ {id:'credito', ic:'💳', n:'Ricorso al credito', d:"Ti serve un mutuo o un prestito, oppure ti è stato negato e non sai perché.",
+  aree:['finanziari','fiscale'], tut:[11,12],
+  tu:["Chiedi i tuoi dati a Centrale dei Rischi e CRIF.","Raccogli redditi, estratti conto e debiti in corso.","Fai il conto di entrate, spese e rate già in corso."],
+  pro:["Analisi e bonifica delle segnalazioni creditizie errate","Valutazione della sostenibilità della rata","Preparazione della documentazione per la banca","Rinegoziazione o surroga del mutuo"]},
+ {id:'debiti', ic:'🧯', n:'Debiti e difficoltà economiche', d:"Rate, cartelle e prestiti si accumulano e non riesci più a stare dietro ai pagamenti.",
+  aree:['finanziari','riscossione','fiscale'], tut:[22,11],
+  tu:["Fai l'elenco completo dei debiti: banche, finanziarie, Fisco, fornitori.","Scarica la tua situazione della Riscossione e della Centrale dei Rischi.","Non firmare nuovi finanziamenti per pagare quelli vecchi senza un parere."],
+  pro:["Quadro completo dei debiti e delle priorità","Rateizzazioni e definizioni agevolate","Verifica di prescrizioni e importi non dovuti","Valutazione delle procedure di composizione della crisi da sovraindebitamento"]},
+ {id:'pensione', ic:'🌅', n:'Verso la pensione', d:"Vuoi sapere quando potrai andare in pensione, con quale importo e come integrare con il fondo pensione.",
+  aree:['previdenziale','complementare','fiscale'], tut:[5,8,9],
+  tu:["Scarica l'estratto conto contributivo e verifica i buchi.","Leggi la comunicazione periodica del fondo pensione."],
+  pro:["Stima di data e importo della pensione","Riscatti, ricongiunzioni e cumulo","Uso del fondo pensione e tassazione della prestazione","Pianificazione fiscale del passaggio"]},
+ {id:'famiglia', ic:'👨‍👩‍👧', n:'Famiglia, figli e bonus', d:"Nascita di un figlio, Assegno Unico, ISEE, detrazioni per familiari e spese scolastiche e mediche.",
+  aree:['previdenziale','fiscale'], tut:[7,2],
+  tu:["Fai l'ISEE con la DSU precompilata.","Conserva le ricevute di spese mediche, scolastiche e sportive."],
+  pro:["Verifica dell'ISEE e delle prestazioni spettanti","Detrazioni e familiari a carico nel 730","Domande e ricorsi per Assegno Unico e altri bonus"]},
+ {id:'separazione', ic:'💔', n:'Separazione o divorzio', d:"Casa, mutuo, assegni, ISEE e dichiarazione dei redditi cambiano tutti insieme.",
+  aree:['immobiliare','fiscale','previdenziale','finanziari'], tut:[7,14,12],
+  tu:["Raccogli atti di proprietà, contratti di mutuo e conti cointestati.","Aggiorna l'ISEE dopo la separazione."],
+  pro:["Effetti fiscali di assegni e trasferimenti di immobili","Gestione del mutuo e dei conti cointestati","ISEE e prestazioni dopo la separazione","Supporto ai legali sugli aspetti economici"]},
+ {id:'lavori', ic:'🛠️', n:'Ristrutturazione e bonus edilizi', d:"Vuoi fare lavori in casa e usare le detrazioni senza errori.",
+  aree:['immobiliare','fiscale'], tut:[21,2],
+  tu:["Verifica la regolarità urbanistica prima di iniziare.","Paga con bonifico parlante e conserva fatture e ricevute."],
+  pro:["Scelta della detrazione corretta e verifica dei requisiti","Documentazione da conservare","Inserimento delle rate nelle dichiarazioni degli anni successivi"]},
+ {id:'attivita', ic:'🚀', n:'Avvio di un\'attività', d:"Apri la partita IVA o un'attività: regime fiscale, contributi e previdenza vanno scelti dall'inizio.",
+  aree:['fiscale','previdenziale','complementare'], tut:[1,4,5],
+  tu:["Attiva SPID o CIE e verifica l'accesso ai servizi online.","Prepara una stima di ricavi e costi del primo anno."],
+  pro:["Scelta del regime fiscale (forfettario o ordinario)","Iscrizione e contributi previdenziali","Adempimenti, scadenze e tenuta della contabilità","Previdenza complementare per autonomi"]},
+ {id:'banca', ic:'🏦', n:'Problemi con banca o investimenti', d:"Costi che non ti tornano, investimenti in perdita, una banca che non risponde.",
+  aree:['finanziari','fiscale'], tut:[13,12,11],
+  tu:["Raccogli contratti, estratti conto e rendiconti.","Invia un reclamo scritto all'intermediario."],
+  pro:["Analisi dei costi e dei contratti","Reclamo e ricorso ad ABF o ACF","Recupero fiscale delle minusvalenze"]}
+];
+TABS.push(['casi','Casistiche'], ...CASI.map(c=>['caso-'+c.id, c.n]));
+const tutLink = n => { const t = TUTS.find(x=>x[0]===n); return t ? `<li><a href="https://docs.google.com/document/d/${esc(t[3])}/view" target="_blank" rel="noopener">Tutorial ${String(n).padStart(2,'0')} · ${esc(t[2])}</a></li>` : ''; };
+document.getElementById('casiBar').innerHTML = CASI.map(c=>`<button type="button" role="tab" id="t-caso-${c.id}" data-tab="caso-${c.id}">${c.ic} ${esc(c.n)}</button>`).join('');
+document.getElementById('areas').insertAdjacentHTML('beforeend', `
+<section class="sec" id="s-casi" role="tabpanel">
+  <h2>Casistiche</h2>
+  <p class="lead">Le situazioni della vita raramente stanno in un'area sola. Scegli la tua: vedi quali aree sono coinvolte, cosa puoi fare da solo e come il commercialista tiene insieme tutto.</p>
+  <div class="grid casi-grid">${CASI.map(c=>`<button type="button" class="card" data-go="caso-${c.id}"><b>${c.ic} ${esc(c.n)}</b><p>${esc(c.d)}</p><small>${c.aree.map(a=>esc(AREA_NAME[a])).join(' · ')}</small></button>`).join('')}</div>
+</section>` + CASI.map(c=>`
+<section class="sec caso" id="s-caso-${c.id}" role="tabpanel">
+  <h2>${c.ic} ${esc(c.n)}</h2>
+  <p class="lead">${esc(c.d)}</p>
+  <h3>Aree coinvolte</h3>
+  <div class="ar">${c.aree.map(a=>`<button type="button" data-go="${a}">${esc(AREA_NAME[a])} →</button>`).join('')}</div>
+  <h3>Cosa puoi fare tu</h3>
+  <ol>${c.tu.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>
+  <ul>${c.tut.map(tutLink).join('')}</ul>
+  <h3>Come ti aiuta il commercialista</h3>
+  <ul>${c.pro.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+  <p class="integ"><b>Un solo punto di riferimento.</b> Quando una situazione tocca più aree, il commercialista mette insieme fisco, previdenza, finanza e immobili, individua le priorità e coordina gli altri professionisti necessari (notaio, avvocato, tecnico, banca), così non devi farlo tu.</p>
+  <p class="acts"><button class="btn" type="button" data-go="incarico">Chiedi un preventivo senza impegno</button><button class="btn alt" type="button" data-go="casi">Tutte le casistiche</button></p>
+  <p class="f">Chiedere informazioni o un preventivo non ti impegna. L'eventuale incarico decorre solo dalla conferma scritta del cliente e del professionista, che da quel momento se ne assume la responsabilità.</p>${profLine()}
+</section>`).join(''));
+
+
+// Ricerca nel sito: tutto avviene nel browser
+{
+const norm = t => String(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+const KW = {fiscale:'tasse imposte 730 redditi unico irpef detrazioni rimborso precompilata cu f24 agenzia entrate', previdenziale:'inps pensione contributi isee naspi assegno unico disoccupazione malattia invalidita', complementare:'fondo pensione tfr pip covip previdenza integrativa', finanziari:'banca conto mutuo prestito crif centrale rischi segnalazione investimenti reclamo', immobiliare:'casa catasto visura planimetria imu affitto locazione cedolare comune urbanistica condono agibilita', riscossione:'cartella cartelle equitalia ader rate rateizzazione rottamazione fermo ipoteca pignoramento debiti fisco',
+ successione:'eredita morte defunto testamento eredi reversibilita', acquisto:'comprare casa mutuo rogito notaio prima casa', vendita:'vendere plusvalenza', immobili:'affitti inquilino morosita', contenzioso:'accertamento avviso ricorso lite agenzia', credito:'mutuo prestito finanziamento negato', debiti:'sovraindebitamento crisi rate non pago', pensione:'quando vado in pensione', famiglia:'figli nascita bonus asilo', separazione:'divorzio assegno mantenimento', lavori:'ristrutturazione superbonus bonus edilizi', attivita:'partita iva forfettario aprire', banca:'investimenti perdita costi'};
+const IDX = [];
+AREAS.forEach(a=>{
+  IDX.push({t:a.name, s:'Area', k:[a.name,a.intro,KW[a.id]||''].join(' '), act:()=>go(a.id), w:3});
+  a.links.forEach(([t,u,d])=>IDX.push({t, s:'Servizio ufficiale · '+a.name, k:t+' '+(d||''), act:()=>{ go(a.id); setTimeout(()=>{ const c=[...document.querySelectorAll('#s-'+a.id+' .lk')].find(x=>x.querySelector('b').textContent.startsWith(t)); if(c){ c.scrollIntoView({block:'center',behavior:'smooth'}); c.classList.add('flash'); setTimeout(()=>c.classList.remove('flash'),1700);} },80); }, w:1}));
+  (PRO[a.id]||[]).forEach(x=>IDX.push({t:x, s:'Servizio del commercialista · '+a.name, k:x, act:()=>{ go(a.id); setTimeout(()=>document.querySelector('[data-pro="'+a.id+'"]').click(),80); }, w:1}));
+});
+CASI.forEach(c=>IDX.push({t:c.ic+' '+c.n, s:'Casistica', k:[c.n,c.d,c.pro.join(' '),c.tu.join(' '),KW[c.id]||''].join(' '), act:()=>go('caso-'+c.id), w:2}));
+TUTS.forEach(t=>IDX.push({t:'Tutorial '+String(t[0]).padStart(2,'0')+' · '+t[2], s:'Guida passo passo (si apre su Google Docs)', k:t[2]+' tutorial guida', act:()=>window.open('https://docs.google.com/document/d/'+t[3]+'/view','_blank','noopener'), w:2}));
+[['Richiesta di preventivo','Gratuita e senza impegno','preventivo costo quanto costa prezzo tariffa incarico affidare pratica conferimento mandato pagamento paypal',()=>go('incarico')],
+ ['Credenziali del professionista','Albo, Registro revisori, polizza, PEC','albo iscrizione revisore polizza pec credenziali verifica manera sede indirizzo',()=>document.querySelector('[data-prof]')?.click()],
+ ['Contatti: WhatsApp, telefono, email','Barra «Ti serve aiuto?» in fondo','contatti whatsapp telefono email aiuto scrivere chiamare',()=>{ const m=document.getElementById('mbar'); m.classList.add('flash'); setTimeout(()=>m.classList.remove('flash'),1700); }],
+ ['Tutti i tutorial','Guide passo passo','tutorial guide video',()=>go('tutorial')],
+ ['Tutte le casistiche','Situazioni che toccano più aree','casistiche casi situazioni',()=>go('casi')],
+ ['Archivio Drive','Cartelle e regola dei nomi dei file','archivio drive cartelle nomi file documenti',()=>go('archivio')],
+ ['Abbonamento e circolari','Prova gratuita, prezzo, circolari per categoria','abbonamento circolari prova gratuita prezzo paypal pagare',()=>document.querySelector('.hubb[data-sub]')?.click()],
+ ['Privacy e dati','Dove restano i tuoi dati','privacy dati gdpr cancella',()=>{ go('home'); setTimeout(()=>{const p=document.querySelector('.priv'); if(p){p.scrollIntoView({block:'center'}); p.classList.add('flash');}},80);}]
+].forEach(([t,sub,k,act])=>IDX.push({t, s:sub, k:t+' '+k, act, w:2}));
+IDX.forEach(x=>{ x.nk=norm(x.k+' '+x.t); x.nt=norm(x.t); });
+const q=document.getElementById('q'), res=document.getElementById('qres'), box=document.getElementById('srch');
+let hits=[], cur=-1;
+const render=()=>{
+  const v=norm(q.value).trim(); cur=-1;
+  if(v.length<2){ res.innerHTML=''; hits=[]; return; }
+  const tk=v.split(/\s+/).filter(Boolean).map(w=>w.length>4?w.replace(/[aeio]$/,''):w);
+  hits=IDX.map(x=>{ if(!tk.every(w=>x.nk.includes(w))) return null; let sc=x.w; tk.forEach(w=>{ if(x.nt.includes(w)) sc+=4; if(x.nt.startsWith(w)) sc+=2; }); return [sc,x]; }).filter(Boolean).sort((a,b)=>b[0]-a[0]).slice(0,10).map(h=>h[1]);
+  res.innerHTML = hits.length ? hits.map((x,i)=>`<li><button type="button" role="option" data-qi="${i}"><b>${esc(x.t.length>95?x.t.slice(0,92)+'…':x.t)}</b><small>${esc(x.s)}</small></button></li>`).join('') : `<li class="none">Nessun risultato. Prova con un'altra parola, oppure scrivi allo studio dalla barra «Ti serve aiuto?».</li>`;
+};
+const close=()=>{ box.classList.remove('open'); document.getElementById('sOpen').setAttribute('aria-expanded','false'); res.innerHTML=''; };
+const pick=i=>{ const x=hits[i]; if(!x) return; q.value=''; close(); q.blur(); x.act(); };
+q.addEventListener('input',render);
+q.addEventListener('keydown',e=>{
+  const bs=res.querySelectorAll('button');
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){ e.preventDefault(); if(!bs.length) return; cur=(cur+(e.key==='ArrowDown'?1:-1)+bs.length)%bs.length; bs.forEach((b,i)=>b.classList.toggle('act',i===cur)); bs[cur].scrollIntoView({block:'nearest'}); }
+  else if(e.key==='Enter'){ e.preventDefault(); pick(cur<0?0:cur); }
+  else if(e.key==='Escape'){ q.value=''; close(); }
+});
+res.addEventListener('click',e=>{ const b=e.target.closest('[data-qi]'); if(!b) return; e.stopImmediatePropagation(); pick(+b.dataset.qi); });
+document.getElementById('sOpen').addEventListener('click',e=>{ e.stopImmediatePropagation(); box.classList.add('open'); document.getElementById('sOpen').setAttribute('aria-expanded','true'); setTimeout(()=>q.focus(),30); });
+document.getElementById('sClose').addEventListener('click',e=>{ e.stopImmediatePropagation(); q.value=''; close(); });
+document.addEventListener('click',e=>{ if(!e.target.closest('#srch')) { res.innerHTML=''; if(window.innerWidth>600) close(); } });
+q.addEventListener('focus',render);
+}
+
+// Righe scorrevoli: frecce, rotellina del mouse e trascinamento
+document.querySelectorAll('.dock .row').forEach(row=>{
+  const bar=row.querySelector('.tabs'), [l,r]=row.querySelectorAll('.sc');
+  const upd=()=>{ l.disabled = bar.scrollLeft<=2; r.disabled = bar.scrollLeft+bar.clientWidth >= bar.scrollWidth-2; };
+  row.addEventListener('click',e=>{ const b=e.target.closest('.sc'); if(!b) return; e.stopImmediatePropagation(); bar.scrollBy({left:+b.dataset.sc*bar.clientWidth*0.7,behavior:'smooth'}); },true);
+  bar.addEventListener('scroll',upd,{passive:true}); window.addEventListener('resize',upd);
+  bar.addEventListener('wheel',e=>{ if(Math.abs(e.deltaY)>Math.abs(e.deltaX) && bar.scrollWidth>bar.clientWidth){ bar.scrollLeft+=e.deltaY; e.preventDefault(); } },{passive:false});
+  let down=null, moved=false;
+  bar.addEventListener('pointerdown',e=>{ if(e.pointerType!=='mouse') return; down={x:e.clientX,s:bar.scrollLeft}; moved=false; });
+  window.addEventListener('pointermove',e=>{ if(!down) return; const dx=e.clientX-down.x; if(Math.abs(dx)>5){moved=true; bar.style.scrollBehavior='auto'; bar.scrollLeft=down.s-dx;} });
+  window.addEventListener('pointerup',()=>{ down=null; bar.style.scrollBehavior=''; });
+  bar.addEventListener('click',e=>{ if(moved){ e.stopImmediatePropagation(); e.preventDefault(); moved=false; } },true);
+  setTimeout(upd,50); upd();
+});
+
+// Smartphone: misura la barra in basso e la riduce mentre si scorre verso il basso
+{const dock=document.querySelector('.dock');
+ const setH=()=>!document.body.classList.contains('dock-min')&&document.body.style.setProperty('--dockh', dock.getBoundingClientRect().height+'px');
+ if(window.ResizeObserver) new ResizeObserver(setH).observe(dock); setH();
+ let last=window.scrollY, touching=false, tt;
+ dock.addEventListener('touchstart',()=>{touching=true;clearTimeout(tt);},{passive:true});
+ dock.addEventListener('touchend',()=>{tt=setTimeout(()=>{touching=false;last=window.scrollY;},400);},{passive:true});
+ window.addEventListener('scroll',()=>{const y=window.scrollY, mob=window.innerWidth<=600; if(touching){last=y;return;}
+   if(!mob||y<80){document.body.classList.remove('dock-min');}
+   else if(y>last+8){document.body.classList.add('dock-min');}
+   else if(y<last-8){document.body.classList.remove('dock-min');}
+   last=y;},{passive:true});
+ document.addEventListener('click',e=>{if(e.target.closest('[data-tab],[data-go]'))document.body.classList.remove('dock-min');},true);
+}
+
+function show(id){
+  if(!TABS.some(t=>t[0]===id)) id='home';
+  document.querySelectorAll('.sec').forEach(s=>s.classList.toggle('on', s.id==='s-'+id));
+  document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected', b.dataset.tab===id ? 'true':'false'));
+  document.body.dataset.tab = id;
+  if(AREA_NAME[id] && typeof trackUse==='function') trackUse(id);
+  const tb = document.getElementById('t-'+id), bar = tb ? tb.parentElement : document.getElementById('tabs');
+  if(tb && bar.scrollWidth > bar.clientWidth) bar.scrollTo({left: bar.scrollLeft + tb.getBoundingClientRect().left - bar.getBoundingClientRect().left - 8, behavior:'smooth'});
+  const mb = document.getElementById('mbar');
+  if(mb && typeof contactRow === 'function'){
+    const area = AREA_NAME[id] ? id : 'fiscale';
+    const msg = AREA_NAME[id] ? `Buongiorno Dott. Manera, ho bisogno di aiuto con Studio in Tasca, area ${AREA_NAME[id]}.` : 'Buongiorno Dott. Manera, ho bisogno di aiuto con Studio in Tasca.';
+    mb.innerHTML = `<div class="mh">Ti serve aiuto?</div><a class="wa" href="https://wa.me/${esc(CONTACT.wa)}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">💬 WhatsApp</a><a href="tel:${esc(CONTACT.tel)}">📞 Telefono</a><a href="mailto:${esc(CONTACT.email)}?subject=${encodeURIComponent('Studio in Tasca – richiesta di aiuto')}&body=${encodeURIComponent(msg)}">✉️ Email</a>`;
+  }
+}
+function go(id){
+  if(location.hash !== '#'+id){ try{ history.replaceState(null,'','#'+id); }catch(e){} }
+  show(id); window.scrollTo({top:0});
+}
+document.addEventListener('click', async e=>{
+  const cp = e.target.closest('[data-copy]');
+  if(cp){ try{ await navigator.clipboard.writeText(cp.dataset.copy); cp.textContent='Copiato'; }catch(err){ cp.textContent='Copia non consentita'; } setTimeout(()=>cp.textContent='Copia indirizzo',1800); return; }
+  const t = e.target.closest('[data-tab],[data-go]');
+  if(t){ if(t.dataset.area) setArea(t.dataset.area); go(t.dataset.tab || t.dataset.go); return; }
+  const a = e.target.closest('a[href^="#"]');
+  if(a){ e.preventDefault(); go(a.getAttribute('href').slice(1)); }
+});
+window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
+
+// Generatore
+const $ = id => document.getElementById(id);
+const pad = n => String(n).padStart(2,'0');
+const now = new Date();
+$('gDate').value = `${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`;
+$('gName').value = store.get('caf-cognome','');
+$('gArea').innerHTML = AREAS.map(a=>`<option value="${a.id}">${esc(a.name)}</option>`).join('');
+function fillDocs(){ const a = AREAS.find(x=>x.id===$('gArea').value); $('gDoc').innerHTML = a.docs.map(([c,d])=>`<option value="${esc(c)}">${esc(c)} – ${esc(d)}</option>`).join(''); }
+function setArea(id){ $('gArea').value = id; fillDocs(); build(); }
+function cleanName(s){ return s.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^A-Za-z]/g,'').replace(/^./,c=>c.toUpperCase()); }
+let current = '';
+function build(){
+  const d = $('gDate').value, name = cleanName($('gName').value.trim());
+  const custom = $('gCustom').value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,4);
+  const code = custom || $('gDoc').value;
+  const a = AREAS.find(x=>x.id===$('gArea').value);
+  const errs = [];
+  if(!d) errs.push('Inserisci la data del documento.');
+  if(!name) errs.push('Inserisci il cognome.');
+  $('outErr').textContent = errs.join(' ');
+  current = errs.length ? '' : `${d.replace(/-/g,'')}_${name}_${code}.${$('gExt').value}`;
+  $('outName').textContent = current || '–';
+  $('outFolder').textContent = `${ROOT}/${a.folder}`;
+  store.set('caf-cognome', $('gName').value);
+}
+['gDate','gName','gDoc','gCustom','gExt'].forEach(id=>$(id).addEventListener('input',build));
+$('gArea').addEventListener('change',()=>{fillDocs();build();});
+$('genForm').addEventListener('submit',e=>e.preventDefault());
+$('copyBtn').addEventListener('click', async ()=>{
+  if(!current) return;
+  try{ await navigator.clipboard.writeText(current); $('copyBtn').textContent='Copiato'; }
+  catch(e){ $('copyBtn').textContent='Seleziona e copia a mano'; }
+  setTimeout(()=>$('copyBtn').textContent='Copia nome file',1800);
+});
+fillDocs(); build();
+
+function buildPrompt(){
+  const raw = ($('pName').value || '').trim();
+  const cog = cleanName(raw) || '[COGNOME]';
+  const table = AREAS.map(a=>`${a.folder} (${a.name}):\n` + a.docs.map(([c,d])=>`  ${c} = ${d}`).join('\n')).join('\n\n');
+  return `Agisci come archivista dei miei documenti personali (fiscali, previdenziali, finanziari, immobiliari).
+
+Analizza i file che ti indico (selezionati in Google Drive nella cartella "${ROOT}/00_In_arrivo" oppure allegati a questa chat). Per ciascun file:
+
+1. LEGGI il contenuto e individua:
+   - il tipo di documento, scegliendo UNA sigla dall'elenco qui sotto;
+   - la data del documento (data di emissione, rilascio o riferimento indicata nel documento; non la data di download o di caricamento). Se il documento riguarda un intero anno senza data precisa, usa il 31 dicembre di quell'anno;
+   - l'intestatario, per verificare che sia ${cog}.
+
+2. ASSEGNA IL NUOVO NOME con la regola AAAAMMGG_Cognome_SIGLA.estensione
+   - AAAAMMGG = data del documento;
+   - Cognome = ${cog} (iniziale maiuscola, senza spazi, accenti o apostrofi);
+   - SIGLA = massimo 4 caratteri maiuscoli, dall'elenco;
+   - estensione = quella del file originale, in minuscolo.
+   Se due file avrebbero lo stesso nome, aggiungi _2, _3 prima dell'estensione.
+   Esempio: 20260315_${cog}_CU.pdf
+
+3. SCEGLI LA CARTELLA dell'area a cui appartiene la sigla.
+
+ELENCO SIGLE E CARTELLE
+${table}
+
+Se il tipo non corrisponde a nessuna sigla, la data non è leggibile o l'intestatario non è ${cog}, usa la cartella 00_Da_verificare e spiega il motivo nelle note.
+
+4. RISPONDI con UNA SOLA tabella di quattro colonne, in quest'ordine e con queste intestazioni esatte:
+   Nome originale | Nuovo nome | Cartella | Note
+   - "Nome originale" deve essere il nome del file ESATTAMENTE com'è ora, estensione compresa;
+   - "Cartella" deve essere solo il nome della cartella (per esempio 01_Fiscale), senza percorso;
+   - nelle Note scrivi il tipo di documento riconosciuto ed eventuali dubbi.
+   Non aggiungere altre righe o colonne alla tabella: la copierò in un Google Foglio che rinomina e sposta i file in automatico.
+
+Non inventare dati che non leggi nel documento: se hai un dubbio, scrivilo nelle Note e usa 00_Da_verificare.`;
+}
+$('pName').value = store.get('caf-cognome','');
+const updPrompt = () => { $('promptBox').textContent = buildPrompt(); };
+$('pName').addEventListener('input', ()=>{ store.set('caf-cognome',$('pName').value); if(!$('gName').value || $('gName').dataset.sync!=='0'){ $('gName').value = $('pName').value; build(); } updPrompt(); });
+$('gName').addEventListener('input', ()=>{ $('pName').value = $('gName').value; updPrompt(); });
+$('copyPrompt').addEventListener('click', async ()=>{
+  try{ await navigator.clipboard.writeText(buildPrompt()); $('copyPrompt').textContent='Prompt copiato'; }
+  catch(e){ const r=document.createRange(); r.selectNodeContents($('promptBox')); const sel=getSelection(); sel.removeAllRanges(); sel.addRange(r); $('copyPrompt').textContent='Testo selezionato: copia con Ctrl+C'; }
+  setTimeout(()=>$('copyPrompt').textContent='Copia prompt',2200);
+});
+updPrompt();
+const gasCode = () => document.getElementById('gasSrc').textContent.replace('__FOLDERS__', JSON.stringify(AREAS.map(a=>a.folder)));
+$('gasBox').textContent = gasCode();
+$('copyGas').addEventListener('click', async ()=>{
+  try{ await navigator.clipboard.writeText(gasCode()); $('copyGas').textContent='Script copiato'; }
+  catch(e){ const r=document.createRange(); r.selectNodeContents($('gasBox')); const sel=getSelection(); sel.removeAllRanges(); sel.addRange(r); $('copyGas').textContent='Testo selezionato: copia con Ctrl+C'; }
+  setTimeout(()=>$('copyGas').textContent='Copia script',2200);
+});
+
+$('tree').innerHTML = `<div class="folder" style="display:block;white-space:pre;overflow-x:auto">${esc(ROOT)}/\n${AREAS.map(a=>`  ${esc(a.folder)}/   es. 20260315_Rossi_${esc(a.docs[0][0])}.pdf`).join('\n')}</div>`;
+$('allCodes').innerHTML = AREAS.flatMap(a=>a.docs.map(([c,d])=>`<tr><td><code>${esc(c)}</code></td><td>${esc(d)}</td><td>${esc(a.name)}</td></tr>`)).join('');
+
+let wipeArmed = false;
+$('wipe').addEventListener('click',()=>{
+  if(!wipeArmed){ wipeArmed = true; $('wipe').textContent = 'Conferma: cancella tutto'; setTimeout(()=>{ wipeArmed=false; $('wipe').textContent='Cancella i dati salvati su questo dispositivo'; },4000); return; }
+  wipeArmed = false; ['caf-checks','caf-cognome','caf-pat','caf-cat','caf-use'].forEach(k=>{ try{ localStorage.removeItem(k); }catch(e){} });
+  $('wipe').textContent = 'Cancella i dati salvati su questo dispositivo';
+  $('wipeMsg').textContent = 'Dati cancellati da questo dispositivo. Ricarica la pagina per ripartire da zero.';
+});
+
+// Prova gratuita e abbonamento (tutto salvato solo su questo dispositivo)
+const SUB = { trialDays:30, price:'24 €', amount:'24EUR', period:'all\'anno', paypal:'', paypalEmail:'gregorio.manera@gmail.com' }; // paypalEmail: indirizzo del conto PayPal che riceve i pagamenti
+const HAS_PP = !!(SUB.paypal || SUB.paypalEmail); // paypal: nome utente PayPal.me, es. 'GregorioManera'
+const DAY = 864e5;
+const iso = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const today0 = () => { const d = new Date(); d.setHours(0,0,0,0); return d; };
+let start = store.get('caf-start', null);
+if(!start){ start = iso(today0()); store.set('caf-start', start); }
+const startD = new Date(start + 'T00:00:00');
+const fmt = d => d.toLocaleDateString('it-IT',{day:'numeric',month:'long',year:'numeric'});
+function subState(){
+  const used = Math.floor((today0() - startD)/DAY);
+  const left = Math.max(0, SUB.trialDays - used);
+  const paidUntil = store.get('caf-paid', null), pu = paidUntil ? new Date(paidUntil + 'T00:00:00') : null;
+  const paid = pu && pu >= today0();
+  return { used, left, paid, pu, ended: left===0 && !paid };
+}
+function payLink(){ return SUB.paypal ? `https://www.paypal.me/${encodeURIComponent(SUB.paypal)}/${SUB.amount}` : SUB.paypalEmail ? 'https://www.paypal.com/myaccount/transfer/homepage/pay' : ''; }
+$('tutAll').href = TUT_FOLDER;
+['profHome','profInc'].forEach(id=>{ const el=$(id); if(el) el.innerHTML = profCard(); });
+document.addEventListener('click', e=>{ const a=e.target.closest('[data-prof]'); if(!a) return; e.preventDefault(); e.stopImmediatePropagation(); go('home'); setTimeout(()=>{ const t=$('profHome'); window.scrollTo({top:t.getBoundingClientRect().top+window.scrollY-70, behavior:'smooth'}); },50); }, true);
+$('tutList').innerHTML = Object.entries(TUT_AREA).filter(([k])=>TUTS.some(t=>t[1]===k)).map(([k,n])=>`<h3>${esc(n)}</h3><ul class="tutl">${TUTS.filter(t=>t[1]===k).map(tutItem).join('')}</ul>`).join('');
+// Richiesta di preventivo: tutto resta nel browser finché la persona non sceglie di inviarlo
+const PAY = { paypalEmail: SUB.paypalEmail, cardLink: '' }; // cardLink: link di pagamento con carta (Stripe Payment Link, SumUp, PayPal Business)
+const INC_AREAS = ['Fiscale','Previdenziale','Previdenza complementare','Servizi finanziari','Immobiliare','Riscossione e cartelle','Altro'];
+let incArea = '';
+$('iArea').innerHTML = INC_AREAS.map(a=>`<button type="button" class="chip" data-ia="${esc(a)}">${esc(a)}</button>`).join('');
+$('iArea').addEventListener('click', e=>{ const b=e.target.closest('[data-ia]'); if(!b) return; incArea=b.dataset.ia; $('iArea').querySelectorAll('.chip').forEach(c=>c.classList.toggle('sel', c===b)); });
+function incData(){
+  const v = id=>$(id).value.trim();
+  const d = { nome:v('iNome'), cognome:v('iCognome'), tel:v('iTel'), mail:v('iMail'), desc:v('iDesc') };
+  const err = [];
+  if(!d.nome || !d.cognome) err.push('nome e cognome');
+  if(!d.tel) err.push('telefono');
+  if(d.mail && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.mail)) err.push('email valida');
+  if(!incArea) err.push("l'area");
+  if(!d.desc) err.push('la descrizione');
+  if(!$('iOk').checked) err.push("la conferma dell'informativa");
+  $('iErr').textContent = err.length ? 'Manca: ' + err.join(', ') + '.' : '';
+  return err.length ? null : d;
+}
+function incText(d){
+  return `Buongiorno Dott. Manera, vorrei ricevere informazioni e un preventivo (richiesta senza impegno).\n\nNome e cognome: ${d.nome} ${d.cognome}\nTelefono: ${d.tel}${d.mail?`\nEmail: ${d.mail}`:''}\nArea: ${incArea}\n\n${d.desc}\n\nAutorizzo il trattamento dei miei dati personali ai sensi del Regolamento UE 2016/679 (GDPR) e del D.Lgs. 196/2003, al solo fine di ricevere informazioni e preventivo.\n\nPreciso che la presente richiesta non impegna in alcun modo né il richiedente né il professionista. L'eventuale incarico decorrerà solamente previa conferma scritta del committente e del professionista.\n\n(Inviato da Studio in Tasca)`;
+}
+function incSilent(){ const v=id=>$(id).value.trim(); return { nome:v('iNome'), cognome:v('iCognome'), tel:v('iTel'), mail:v('iMail'), desc:v('iDesc') }; }
+function incLinks(){ const d=incSilent(), t=incText(d);
+  $('iWa').href=`https://wa.me/${CONTACT.wa}?text=${encodeURIComponent(t)}`;
+  $('iMailB').href=`mailto:${CONTACT.email}?subject=${encodeURIComponent('Richiesta di preventivo – '+d.nome+' '+d.cognome)}&body=${encodeURIComponent(t)}`; }
+['iNome','iCognome','iTel','iMail','iDesc','iOk'].forEach(id=>{ $(id).addEventListener('input',incLinks); $(id).addEventListener('change',incLinks); });
+$('iArea').addEventListener('click', ()=>setTimeout(incLinks,0));
+incLinks();
+const incOk = 'Riceverai informazioni e preventivo scritto: nessun impegno finché non lo accetti.';
+$('iWa').addEventListener('click', e=>{ e.stopImmediatePropagation(); incLinks(); if(!incData()){ e.preventDefault(); return; } $('iMsg').textContent='Controlla il messaggio su WhatsApp e premi invia. Se WhatsApp non si apre, usa "Copia messaggio" e incollalo in una chat con il '+CONTACT.telShow+'. '+incOk; });
+$('iMailB').addEventListener('click', e=>{ e.stopImmediatePropagation(); incLinks(); if(!incData()){ e.preventDefault(); return; } $('iMsg').textContent='Controlla l\'email e premi invia. '+incOk; });
+$('iCopy').addEventListener('click', async ()=>{ const d=incData(); if(!d) return; const t=incText(d);
+  try{ await navigator.clipboard.writeText(t); }catch(_){ const ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy');}catch(__){} ta.remove(); }
+  $('iMsg').textContent='Messaggio copiato: incollalo su WhatsApp ('+CONTACT.telShow+') o in una email a '+CONTACT.email+'. '+incOk; });
+$('iPay').innerHTML = (PAY.cardLink ? `<a class="btn" href="${esc(PAY.cardLink)}" target="_blank" rel="noopener">💳 Paga con carta</a>` : '')
+  + (PAY.paypalEmail ? `<a class="btn ${PAY.cardLink?'alt':''}" href="https://www.paypal.com/myaccount/transfer/homepage/pay" target="_blank" rel="noopener">Paga con PayPal</a><button class="btn alt" type="button" data-copy="${esc(PAY.paypalEmail)}">Copia indirizzo PayPal</button><span class="hint" style="display:block">Con PayPal puoi pagare anche con carta collegata al tuo conto. Invia l'importo della proposta a <b>${esc(PAY.paypalEmail)}</b> indicando nome e cognome.</span>` : '');
+// Circolari per categoria: scelte e utilizzo restano solo su questo dispositivo
+const CATS = [
+ ['DIP','Lavoratore dipendente','730, CU, bonus in busta paga, TFR'],
+ ['PEN','Pensionato','cedolino, ObisM, 730, detrazioni'],
+ ['IMM','Proprietario di immobili','IMU, affitti e cedolare secca, bonus casa'],
+ ['PIVA','Partita IVA / forfettario','scadenze, F24, contributi, fatturazione'],
+ ['FAM','Famiglia con figli','Assegno unico, ISEE, bonus, detrazioni'],
+ ['INV','Risparmiatore / investitore','fondi pensione, tassazione investimenti, successioni']];
+const USE_CAT = { fiscale:['DIP','PIVA'], previdenziale:['PEN','FAM'], complementare:['DIP','INV'], finanziari:['INV'], immobiliare:['IMM'], riscossione:['DIP','PIVA','PEN'] };
+function trackUse(id){ const u = store.get('caf-use',{}); u[id] = (u[id]||0)+1; store.set('caf-use',u); }
+function topUse(){ const u = store.get('caf-use',{}); return Object.keys(u).filter(k=>AREA_NAME[k]).sort((a,b)=>u[b]-u[a]).slice(0,3); }
+function catSel(){ return store.get('caf-cat',[]).filter(c=>CATS.some(x=>x[0]===c)); }
+function catSuggest(){ const s = new Set(); topUse().forEach(a=>(USE_CAT[a]||[]).forEach(c=>s.add(c))); return [...s]; }
+function catLabels(){ return catSel().map(c=>CATS.find(x=>x[0]===c)[1]); }
+function catHTML(){
+  const sel = catSel(), sug = catSuggest(), used = topUse();
+  return `<h3>Le tue circolari</h3><p class="hint" style="margin:0">Scegli una o più categorie: le circolari dello studio ti arrivano per la tua categoria, con una nota personale quando serve.</p>
+  <div class="chips" role="group" aria-label="Categorie per le circolari">${CATS.map(([c,n,d])=>`<button type="button" class="chip ${sel.includes(c)?'sel':''}" data-cat="${c}" aria-pressed="${sel.includes(c)}">${esc(n)}${sug.includes(c)&&!sel.includes(c)?' ✦':''}<br><small>${esc(d)}</small></button>`).join('')}</div>
+  ${used.length ? `<p class="use">Aree che usi di più: <b>${used.map(a=>esc(AREA_NAME[a])).join(', ')}</b>.${sug.some(c=>!sel.includes(c))?' Le categorie con ✦ sono suggerite in base a questo utilizzo.':''}</p>` : `<p class="use hint">Usando le aree dell'app, qui compariranno i suggerimenti in base al tuo utilizzo.</p>`}`;
+}
+function renderCat(){ document.querySelectorAll('[data-circ]').forEach(el=>{ el.innerHTML = catHTML(); }); }
+document.addEventListener('click', e=>{
+  const b = e.target.closest('[data-cat]'); if(!b) return;
+  const sel = catSel(), c = b.dataset.cat, i = sel.indexOf(c);
+  i<0 ? sel.push(c) : sel.splice(i,1); store.set('caf-cat', sel);
+  renderSub();
+  const nb = document.querySelector(`[data-circ] [data-cat="${c}"]`); if(nb) nb.focus();
+});
+function payButtons(){
+  const cats = catLabels(), used = topUse();
+  const msg = 'Buongiorno Dott. Manera, desidero attivare l\'abbonamento annuale al servizio informativo di studio (24 € all\'anno): circolari personalizzate e accesso a Studio in Tasca.'
+    + (cats.length ? `\nCategorie per le circolari: ${cats.join(', ')}.` : '')
+    + (used.length ? `\nAree che uso di più: ${used.map(a=>AREA_NAME[a]).join(', ')}.` : '');
+  return (HAS_PP ? `<a class="btn" href="${esc(payLink())}" target="_blank" rel="noopener">Paga ${esc(SUB.price)} con PayPal</a>` : '')
+   + (!SUB.paypal && SUB.paypalEmail ? `<button class="btn alt" type="button" data-copy="${esc(SUB.paypalEmail)}">Copia indirizzo PayPal</button>` : '')
+   + `<a class="btn ${HAS_PP?'alt':''}" href="https://wa.me/${esc(CONTACT.wa)}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${HAS_PP?'Scrivi su WhatsApp':'Attiva via WhatsApp'}</a>`
+   + `<button class="btn alt" type="button" data-paid>Ho pagato</button>`;
+}
+function renderSub(){
+  const st = subState();
+  $('trialPill').classList.toggle('end', st.ended);
+  $('trialTxt').textContent = st.paid ? `Abbonamento attivo fino al ${fmt(st.pu)}` : st.ended ? 'Prova gratuita terminata' : `Prova gratuita: ${st.left} ${st.left===1?'giorno':'giorni'} rimasti`;
+  const pb = $('paybar');
+  if(st.ended){
+    pb.hidden = false;
+    pb.innerHTML = `<b>Il periodo di prova gratuito di ${SUB.trialDays} giorni è terminato</b><p>Puoi continuare a usare Studio in Tasca: con l'abbonamento annuale al servizio informativo dello studio del Dott. Gregorio Manera, a ${esc(SUB.price)} ${SUB.period}. Comprende:</p><ul class="inc"><li><b>Servizio informativo personalizzato:</b> circolari e aggiornamenti su fisco, previdenza, finanza e casa, scelti in base alla tua situazione e inviati via email o WhatsApp.</li><li><b>Accesso completo all'app Studio in Tasca</b> su smartphone e computer.</li></ul><p class="hint">Lo studio emette regolare fattura.</p><div class="circ" data-circ></div><div data-pay>${payButtons()}</div>`;
+  } else pb.hidden = true;
+  const pct = Math.min(100, Math.round(st.used / SUB.trialDays * 100));
+  $('subBody').innerHTML = st.paid
+   ? `<p>Grazie! L'abbonamento risulta attivo su questo dispositivo fino al <b>${fmt(st.pu)}</b>.</p><p class="hint">Alla scadenza ti ricorderemo il rinnovo di ${esc(SUB.price)} ${SUB.period}.</p><div class="circ" data-circ></div><p><a class="btn alt" href="https://wa.me/${esc(CONTACT.wa)}?text=${encodeURIComponent('Buongiorno Dott. Manera, aggiorno le categorie per le circolari: ' + (catLabels().join(', ')||'nessuna') + '.')}" target="_blank" rel="noopener" data-catupd>Invia categorie allo studio</a></p>`
+   : `<div class="days">${st.left}<small>${st.left===1?'giorno':'giorni'} di prova gratuita rimasti</small></div>
+      <div class="meter" aria-hidden="true"><span style="width:${pct}%"></span></div>
+      <p>La prova è iniziata il ${fmt(startD)} e termina il ${fmt(new Date(startD.getTime()+SUB.trialDays*DAY))}. Dopo, puoi continuare con l'abbonamento annuale al servizio informativo di studio:</p>
+      <div class="price">${esc(SUB.price)} ${SUB.period}</div>
+      <p style="margin:6px 0 0">Abbonamento annuale allo studio del Dott. Gregorio Manera, Dottore Commercialista e Revisore Legale in Verona. Comprende:</p><ul class="inc"><li><b>Servizio informativo personalizzato:</b> circolari e aggiornamenti su fisco, previdenza, finanza e casa, scelti in base alla tua situazione e inviati via email o WhatsApp.</li><li><b>Accesso completo all'app Studio in Tasca</b> su smartphone e computer.</li></ul>
+      <p class="hint" style="margin-top:0">Lo studio emette regolare fattura. Per ricevere le circolari comunicherai allo studio il recapito che preferisci: l'app non lo raccoglie.</p>
+      <p class="hint">${SUB.paypal ? "Paghi con PayPal, senza registrazioni nell'app. Nella causale indica nome e cognome. Dopo il pagamento premi «Ho pagato»." : SUB.paypalEmail ? `Paghi con PayPal, senza registrazioni nell'app: premi «Paga ${esc(SUB.price)} con PayPal», accedi al tuo PayPal e invia ${esc(SUB.price)} a <b>${esc(SUB.paypalEmail)}</b>. Nella nota indica nome e cognome. Dopo il pagamento premi «Ho pagato».` : "Per attivare l'abbonamento scrivi su WhatsApp: riceverai le istruzioni per il pagamento. Dopo il pagamento premi «Ho pagato»."}</p>
+      <div class="circ" data-circ></div>
+      <p data-pay>${payButtons()}</p>`;
+  renderCat();
+}
+const openSub = ()=>{ renderSub(); $('subOv').hidden = false; $('subClose').focus(); };
+$('trialPill').addEventListener('click', openSub);
+document.addEventListener('click', e=>{ if(e.target.closest('[data-sub]')) openSub(); });
+$('subClose').addEventListener('click',()=>{ $('subOv').hidden = true; });
+$('subOv').addEventListener('click', e=>{ if(e.target.id==='subOv') $('subOv').hidden = true; });
+document.addEventListener('keydown', e=>{ if(e.key==='Escape') $('subOv').hidden = true; });
+document.addEventListener('click', e=>{
+  if(!e.target.closest('[data-paid]')) return;
+  const d = today0(); d.setFullYear(d.getFullYear()+1); store.set('caf-paid', iso(d)); renderSub();
+});
+renderSub();
+
+// ZIP e salvataggio file
+const CRC = (()=>{ const t = new Uint32Array(256); for(let n=0;n<256;n++){ let c=n; for(let k=0;k<8;k++) c = c&1 ? 0xEDB88320^(c>>>1) : c>>>1; t[n]=c>>>0; } return t; })();
+const crc32 = u => { let c = 0xFFFFFFFF; for(let i=0;i<u.length;i++) c = CRC[(c^u[i])&255]^(c>>>8); return (c^0xFFFFFFFF)>>>0; };
+async function makeZip(items){
+  const enc = new TextEncoder(), parts = [], cent = []; let off = 0;
+  const d = new Date(), dt = ((d.getHours()<<11)|(d.getMinutes()<<5)|(d.getSeconds()>>1)), dd = (((d.getFullYear()-1980)<<9)|((d.getMonth()+1)<<5)|d.getDate());
+  for(const {name, blob} of items){
+    const data = new Uint8Array(await blob.arrayBuffer()), nm = enc.encode(name), crc = crc32(data);
+    const h = new DataView(new ArrayBuffer(30));
+    h.setUint32(0,0x04034b50,true); h.setUint16(4,20,true); h.setUint16(6,0x0800,true); h.setUint16(8,0,true); h.setUint16(10,dt,true); h.setUint16(12,dd,true);
+    h.setUint32(14,crc,true); h.setUint32(18,data.length,true); h.setUint32(22,data.length,true); h.setUint16(26,nm.length,true); h.setUint16(28,0,true);
+    parts.push(h.buffer, nm, data);
+    const c = new DataView(new ArrayBuffer(46));
+    c.setUint32(0,0x02014b50,true); c.setUint16(4,20,true); c.setUint16(6,20,true); c.setUint16(8,0x0800,true); c.setUint16(10,0,true); c.setUint16(12,dt,true); c.setUint16(14,dd,true);
+    c.setUint32(16,crc,true); c.setUint32(20,data.length,true); c.setUint32(24,data.length,true); c.setUint16(28,nm.length,true); c.setUint32(42,off,true);
+    cent.push(c.buffer, nm); off += 30 + nm.length + data.length;
+  }
+  const csize = cent.reduce((a,b)=>a+b.byteLength,0), e = new DataView(new ArrayBuffer(22));
+  e.setUint32(0,0x06054b50,true); e.setUint16(8,items.length,true); e.setUint16(10,items.length,true); e.setUint32(12,csize,true); e.setUint32(16,off,true);
+  return new Blob([...parts, ...cent, e.buffer], {type:'application/zip'});
+}
+let dlApi;
+async function saveFile(name, blob, msgId){
+  msgId = msgId || 'rMsg';
+  try{
+    if(dlApi === undefined) dlApi = (window.claude && window.claude.use) ? await window.claude.use('downloads') : null;
+    if(dlApi){ await dlApi.save({filename:name, data:blob}); $(msgId).textContent = 'Scaricato: ' + name; return; }
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href), 4000);
+    $(msgId).textContent = 'Scaricato: ' + name;
+  }catch(err){
+    const c = err && err.code;
+    $(msgId).textContent = c==='declined' ? 'Download annullato.' : c==='rejected_extension' ? 'Questo formato non si scarica da solo: usa «Scarica tutti (ZIP)».' : c==='rate_limited' ? 'Attendi un momento e riprova.' : c==='host_unavailable' ? 'Questa app non può salvare file: apri la pagina dal browser o dal computer.' : 'Download non riuscito.';
+  }
+}
+
+show(location.hash.slice(1));
+}
+</script>
+<script>{const L=()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}};L();new MutationObserver(L).observe(document,{childList:true,subtree:true})}
+// App installabile: funziona quando il sito è pubblicato (https), non dentro l'anteprima
+(()=>{
+  const box=document.getElementById('instBox'), btn=document.getElementById('instBtn'), help=document.getElementById('instHelp');
+  const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  let inIframe=false; try{ inIframe = window.self!==window.top; }catch(_){ inIframe=true; }
+  if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost') && !inIframe){ addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{})); }
+  if(standalone || inIframe || !box) return;
+  const ua=navigator.userAgent, ios=/iPhone|iPad|iPod/.test(ua) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
+  let ev=null;
+  addEventListener('beforeinstallprompt', e=>{ e.preventDefault(); ev=e; box.hidden=false; });
+  addEventListener('appinstalled', ()=>{ box.hidden=true; });
+  if(ios || /Android/.test(ua)) box.hidden=false;
+  btn.addEventListener('click', async ()=>{
+    if(ev){ ev.prompt(); try{ await ev.userChoice; }catch(_){} ev=null; return; }
+    help.hidden=false;
+    help.innerHTML = ios
+      ? 'Su iPhone: apri questa pagina con <b>Safari</b>, tocca <b>Condividi</b> (il quadrato con la freccia in su) e scegli <b>«Aggiungi alla schermata Home»</b>.'
+      : 'Su Android: apri il menu <b>⋮</b> di Chrome in alto a destra e scegli <b>«Installa app»</b> o <b>«Aggiungi a schermata Home»</b>.';
+  });
+})();
+</script>
+</body>
+</html>
