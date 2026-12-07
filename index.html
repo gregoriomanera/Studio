@@ -434,6 +434,8 @@ ol.cond li{margin:6px 0;text-align:justify}
 @media(max-width:600px){.rgrid{grid-template-columns:1fr}}
 .rout{margin:4px 0 10px}.rout small{display:block;color:var(--mut);font-size:13px}.rout span{display:block;font-family:ui-monospace,monospace;font-size:14px;word-break:break-all;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-top:4px}
 #rGo{width:100%;justify-content:center}#rGo:disabled{opacity:.5;cursor:not-allowed}
+.orh{scroll-margin-top:120px}.orisk{border:1px solid light-dark(#f3d48a,#6b5320);border-left:5px solid #f0b429;background:light-dark(#fff7e6,#3a2f17);border-radius:0 12px 12px 0;padding:10px 14px;margin:6px 0 14px}
+.orisk p{margin:0 0 8px;text-align:justify;hyphens:auto;-webkit-hyphens:auto;line-height:1.5}.orisk .btn{margin:0}
 </style>
 </head>
 <body>
@@ -846,6 +848,8 @@ const MIND_CASO = {
  banca:"Quando si perde denaro viene voglia di reagire subito: conserva i documenti, non firmare nuove proposte e fai prima un quadro completo."
 };
 const MIND_TUT = "Una pratica online sembra semplice, ma tocca soldi e dati personali: prenditi il tempo che serve, senza fretta.";
+const RISK_TXT = "Oltre a quelli indicati possono esserci altri rischi, legati alla tua situazione personale: famiglia, redditi, patrimonio, impegni già presi, scadenze in corso. Vanno valutati caso per caso, alla luce della tua situazione. Per questo è opportuno consultare, senza impegno, il tuo professionista di fiducia.";
+const riskBox = id => `<h3 class="orh"${id?` id="${id}"`:''}>🔎 Altri rischi da valutare</h3><div class="orisk"><p>${esc(RISK_TXT)}</p><button class="btn alt" type="button" data-go="incarico">Chiedi un parere senza impegno</button></div>`;
 const mindBox = intro => `<div class="mind"><b class="mh">🧭 Prima di partire: come porsi</b>
   <p>${esc(intro)}</p>
   <p>Prima di prendere decisioni, condividere dati o assumere impegni, prenditi il tempo per avere <b>tutta la documentazione, tutti i dati e tutti gli elementi</b> che servono per una scelta consapevole. Se è difficile, fatti aiutare da una persona di fiducia oppure, quando ci sono aspetti tecnici, dal professionista di fiducia.</p>
@@ -857,7 +861,7 @@ const TUTSEC = TUTS.filter(t=>TUTDATA[t[0]]);
 TUTSEC.forEach(t=>TABS.push(['tut-'+t[0], 'Tutorial '+String(t[0]).padStart(2,'0')]));
 document.getElementById('tutPages').innerHTML = TUTSEC.map((t,k)=>{ const n=t[0], d=TUTDATA[n], nn=String(n).padStart(2,'0');
   const same = TUTSEC.filter(x=>x[1]===t[1]); const nx = same[same.indexOf(t)+1];
-  const parts = [['tp-serve','Prima di iniziare'],['tp-passi','Passo passo'], d.arch?['tp-arch','Dove archiviarlo']:null, ['tp-att','Attenzione'], d.links.length?['tp-link','Link ufficiali']:null, ['tp-pro','Ti aiuta il commercialista']].filter(Boolean);
+  const parts = [['tp-serve','Prima di iniziare'],['tp-passi','Passo passo'], d.arch?['tp-arch','Dove archiviarlo']:null, ['tp-att','Attenzione'], d.links.length?['tp-link','Link ufficiali']:null, ['tp-pro','Ti aiuta il commercialista'],['tp-risk','Altri rischi']].filter(Boolean);
   return `<section class="sec tutp" id="s-tut-${n}" role="tabpanel">
   <p class="crumb"><button type="button" data-go="tutorial">Tutorial</button> › ${esc(TUT_AREA[t[1]]||'')}</p>
   <h2><span class="tn">${nn}</span> ${esc(t[2])}</h2>
@@ -873,6 +877,7 @@ document.getElementById('tutPages').innerHTML = TUTSEC.map((t,k)=>{ const n=t[0]
   <h3 id="tp-att-${n}">⚠️ Attenzione</h3>${tutCard('wa', d.att, esc)}
   ${d.links.length?`<h3 id="tp-link-${n}">🔗 Link ufficiali</h3>${tutCard('lk', d.links, ([l,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener"><b>${esc(l)} ↗</b></a><span>${esc(u.replace(/^https?:\/\/(www\.)?/,'').split('/')[0])}</span>`)}`:''}
   <h3 id="tp-pro-${n}">🤝 Come può aiutarti il commercialista</h3>${tutCard('ok', d.pros, esc)}
+  ${riskBox('tp-risk-'+n)}
   <p class="hint">Chiedere informazioni o un preventivo non impegna: scrivi o chiama dalla barra «Ti serve aiuto?» in basso.</p>
   <div class="tnav">${nx?`<button type="button" class="btn" data-go="tut-${nx[0]}">Tutorial successivo: ${esc(nx[2])} ›</button>`:''}${AREA_NAME[t[1]]?`<button type="button" class="btn alt" data-go="${t[1]}">Vai all'area ${esc(AREA_NAME[t[1]])}</button>`:''}<button type="button" class="btn alt" data-go="tutorial">‹ Tutti i tutorial</button></div>
 </section>`; }).join('');
@@ -927,6 +932,7 @@ document.getElementById('areas').insertAdjacentHTML('beforeend', `
   <ul>${c.pro.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
   ${c.resp?`<div class="resp"><b>Perché affidarsi a un professionista che se ne assume la responsabilità</b><p>${esc(c.resp)}</p><p class="rg">Con l'incarico scritto il commercialista risponde personalmente del proprio lavoro: è iscritto all'Albo, segue il codice deontologico e la formazione obbligatoria ed è coperto da polizza di responsabilità civile professionale. Chi si arrangia da solo, o si affida a chi non risponde di nulla, sopporta da sé le conseguenze degli errori.</p></div>`:''}
   <p class="integ"><b>Un solo punto di riferimento.</b> Quando una situazione tocca più aree, il commercialista mette insieme fisco, previdenza, finanza e immobili, individua le priorità e coordina gli altri professionisti necessari (notaio, avvocato, tecnico, banca), così non devi farlo tu.</p>
+  ${riskBox()}
   <p class="acts"><button class="btn" type="button" data-go="incarico">Chiedi un preventivo senza impegno</button><button class="btn alt" type="button" data-go="casi">Tutte le casistiche</button></p>
   <p class="f">Chiedere informazioni o un preventivo non ti impegna. L'eventuale incarico decorre solo dalla conferma scritta del cliente e del professionista, che da quel momento se ne assume la responsabilità.</p>${profLine()}
 </section>`).join(''));
