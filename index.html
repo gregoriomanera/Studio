@@ -431,7 +431,7 @@ ol.cond li{margin:6px 0;text-align:justify}
 
 <section class="sec" id="s-tutorial" role="tabpanel">
   <h2>Tutorial</h2>
-  <p class="lead">Guide passo passo in PDF per ogni area e ogni attività, facili da leggere anche sul telefono: indice cliccabile e segnalibri per andare subito alla sezione che ti serve. I video arriveranno accanto a ciascuna guida.</p>
+  <p class="lead">Guide passo passo per ogni area e ogni attività, pensate per il telefono: si aprono qui nell'app, con l'indice che ti porta subito alla sezione che ti serve. Ogni guida si scarica anche in PDF (📄), da conservare o stampare. I video arriveranno accanto a ciascuna guida.</p>
   <p><a class="btn alt" id="tutAll" target="_blank" rel="noopener">Apri la cartella dei tutorial su Drive</a></p>
   <div id="tutList"></div>
 </section>
@@ -750,9 +750,10 @@ const TUTS = [[1, "accesso", "Accedere con SPID o CIE ai servizi online", "1Ch_d
  [20, "app", "Sostenere Studio in Tasca su Patreon (2 € al mese)", "1JX9Kdy5ZiwkKa8xcZuXxpH_bfCAbNR0bOyBjCh-nXy4", ""]];
 const TUT_AREA = {accesso:'Per iniziare', fiscale:'Fiscale', previdenziale:'Previdenziale', complementare:'Previdenza complementare', finanziari:'Servizi finanziari', immobiliare:'Immobiliare', riscossione:'Riscossione e cartelle', app:"Usare l'app"};
 const TUT_PDF = {1:'01_ACC',2:'02_FIS1',3:'03_FIS2',4:'04_FIS3',5:'05_PRE1',6:'06_PRE2',7:'07_PRE3',8:'08_COM1',9:'09_COM2',10:'10_COM3',11:'11_FIN1',12:'12_FIN2',13:'13_FIN3',14:'14_IMM1',15:'15_IMM2',16:'16_IMM3',19:'19_APP3',20:'20_APP4',21:'21_IMM4',22:'22_RIS1'};
-const tutUrl = t => TUT_PDF[t[0]] ? `tutorial/${TUT_PDF[t[0]]}.pdf` : `https://docs.google.com/document/d/${t[3]}/view`;
-const tutItem = t => `<li><a href="${esc(tutUrl(t))}" target="_blank" rel="noopener"><b>${String(t[0]).padStart(2,'0')}</b> · ${esc(t[2])}</a>${t[4] ? ` <a class="vid" href="${esc(t[4])}" target="_blank" rel="noopener">▶ Video</a>` : ' <span class="soon">video in arrivo</span>'}</li>`;
-const tutBox = area => `<div class="tutbox"><b>Tutorial passo passo</b><ul>${TUTS.filter(t=>t[1]===area || (t[1]==='accesso')).map(tutItem).join('')}</ul><p class="pv" style="margin:4px 0 0">Si aprono in PDF, con indice e segnalibri per andare subito alla sezione che ti serve. <a href="#tutorial">Tutti i tutorial</a></p></div>`;
+const tutUrl = t => TUT_PDF[t[0]] ? `tutorial/${TUT_PDF[t[0]]}.html` : `https://docs.google.com/document/d/${t[3]}/view`;
+const tutAttr = t => TUT_PDF[t[0]] ? '' : ' target="_blank" rel="noopener"';
+const tutItem = t => `<li><a href="${esc(tutUrl(t))}"${tutAttr(t)}><b>${String(t[0]).padStart(2,'0')}</b> · ${esc(t[2])}</a>${TUT_PDF[t[0]] ? ` <a class="vid" href="tutorial/${TUT_PDF[t[0]]}.pdf" download>📄 PDF</a>` : ''}${t[4] ? ` <a class="vid" href="${esc(t[4])}" target="_blank" rel="noopener">▶ Video</a>` : ' <span class="soon">video in arrivo</span>'}</li>`;
+const tutBox = area => `<div class="tutbox"><b>Tutorial passo passo</b><ul>${TUTS.filter(t=>t[1]===area || (t[1]==='accesso')).map(tutItem).join('')}</ul><p class="pv" style="margin:4px 0 0">Si aprono qui nell'app, con l'indice per andare subito alla sezione che ti serve; 📄 PDF per scaricarli. <a href="#tutorial">Tutti i tutorial</a></p></div>`;
 const TABS = [['home','Home'],['tutorial','Tutorial'],...AREAS.map(a=>[a.id,a.name]),['incarico','Preventivo'],['archivio','Archivio Drive']];
 const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store = {get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -882,7 +883,7 @@ AREAS.forEach(a=>{
   (PRO[a.id]||[]).forEach(x=>IDX.push({t:x, s:'Servizio del commercialista · '+a.name, k:x, act:()=>{ go(a.id); setTimeout(()=>document.querySelector('[data-pro="'+a.id+'"]').click(),80); }, w:1}));
 });
 CASI.forEach(c=>IDX.push({t:c.ic+' '+c.n, s:'Casistica', k:[c.n,c.d,c.pro.join(' '),c.tu.join(' '),KW[c.id]||''].join(' '), act:()=>go('caso-'+c.id), w:2}));
-TUTS.forEach(t=>IDX.push({t:'Tutorial '+String(t[0]).padStart(2,'0')+' · '+t[2], s:'Guida passo passo in PDF', k:t[2]+' tutorial guida pdf', act:()=>{ const a=document.createElement('a'); a.href=tutUrl(t); a.target='_blank'; a.rel='noopener'; document.body.appendChild(a); a.click(); a.remove(); }, w:2}));
+TUTS.forEach(t=>IDX.push({t:'Tutorial '+String(t[0]).padStart(2,'0')+' · '+t[2], s:'Guida passo passo (anche in PDF)', k:t[2]+' tutorial guida pdf', act:()=>{ const a=document.createElement('a'); a.href=tutUrl(t); if(!TUT_PDF[t[0]]){a.target='_blank'; a.rel='noopener';} document.body.appendChild(a); a.click(); a.remove(); }, w:2}));
 [['Richiesta di preventivo','Gratuita e senza impegno','preventivo costo quanto costa prezzo tariffa incarico affidare pratica conferimento mandato pagamento paypal',()=>go('incarico')],
  ['Credenziali del professionista','Albo, Registro revisori, polizza, PEC','albo iscrizione revisore polizza pec credenziali verifica manera sede indirizzo',()=>document.querySelector('[data-prof]')?.click()],
  ['Contatti: WhatsApp, telefono, email','Barra «Ti serve aiuto?» in fondo','contatti whatsapp telefono email aiuto scrivere chiamare',()=>{ const m=document.getElementById('mbar'); m.classList.add('flash'); setTimeout(()=>m.classList.remove('flash'),1700); }],
@@ -1198,7 +1199,7 @@ function payButtons(){
 const PATREON = { url:'', price:'2 €', period:'al mese' }; // url: indirizzo della pagina Patreon, es. 'https://www.patreon.com/StudioInTasca'
 function renderSub(){
   $('paybar').hidden = true;
-  const free = ["Tutta l'app: aree, casistiche con rischi ed errori frequenti, ricerca","I 20 tutorial PDF passo passo","Contatti e richiesta di preventivo senza impegno"];
+  const free = ["Tutta l'app: aree, casistiche con rischi ed errori frequenti, ricerca","I 20 tutorial passo passo (anche in PDF)","Contatti e richiesta di preventivo senza impegno"];
   const plus = [["Circolari per categoria","segui solo quelle che ti interessano: dipendente, pensionato, proprietario di immobili, partita IVA, famiglia, risparmiatore"],
     ["Scadenze e novità del mese","un post al mese con le scadenze per i privati e cosa è cambiato"],
     ["Checklist e modelli","documenti per il 730, per la successione, controlli prima di comprare casa, fac-simile di richieste e reclami"],
