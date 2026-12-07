@@ -437,6 +437,32 @@ ol.cond li{margin:6px 0;text-align:justify}
 .orh{scroll-margin-top:120px}.orisk{border:1px solid light-dark(#f3d48a,#6b5320);border-left:5px solid #f0b429;background:light-dark(#fff7e6,#3a2f17);border-radius:0 12px 12px 0;padding:10px 14px;margin:6px 0 14px}
 .orisk p{margin:0 0 8px;text-align:justify;hyphens:auto;-webkit-hyphens:auto;line-height:1.5}.orisk .btn{margin:0}
 </style>
+<script>
+// Riconosce il dispositivo: android, ios (iPhone/iPad) o desktop (computer)
+window.DEV = (()=>{ const ua=navigator.userAgent;
+  if(/Android/i.test(ua)) return 'android';
+  if(/iPad|iPhone|iPod/.test(ua) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1)) return 'ios';
+  if(/Mobi|Tablet|Silk|KFAPWI/i.test(ua) || (matchMedia('(pointer:coarse)').matches && !matchMedia('(any-pointer:fine)').matches)) return 'android';
+  return 'desktop'; })();
+window.DEVW = {android:'telefono', ios:'iPhone', desktop:'computer'}[DEV];
+window.DLWHERE = {android:'nei <b>Download</b> del telefono (app <b>File</b>)', ios:'in <b>File</b> › Download', desktop:'nella cartella <b>Download</b> del computer'}[DEV];
+document.documentElement.dataset.dev = DEV;
+</script>
+<style>
+/* Computer: barra contatti centrata e più ariosa, effetti al passaggio del mouse */
+html[data-dev=desktop] .mbar{left:50%;right:auto;transform:translateX(-50%);width:min(1040px,100%);border-radius:14px 14px 0 0;overflow:hidden}
+html[data-dev=desktop] .dock .mbar{transform:none;width:auto;border-radius:0}
+html[data-dev=desktop] .mbar .mh{max-width:none !important;font-size:14px !important;padding:0 16px !important;white-space:nowrap}
+html[data-dev=desktop] .mbar a{transition:filter .15s}
+html[data-dev=desktop] .mbar a:hover{filter:brightness(.94);text-decoration:underline}
+html[data-dev=desktop] .btn:hover{filter:brightness(1.08)}
+html[data-dev=desktop] .tcard:hover,html[data-dev=desktop] .chip:hover{transform:translateY(-1px)}
+/* Android e iPhone: barra contatti più bassa, più spazio alla pagina */
+html[data-dev=android] .mbar a,html[data-dev=ios] .mbar a{min-height:42px !important}
+html[data-dev=android] .mbar a.em,html[data-dev=ios] .mbar a.em{min-height:34px !important}
+.ckmsg{text-align:left !important;hyphens:none !important;-webkit-hyphens:none !important}
+.copied{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:#0f6b5a;color:#fff;padding:10px 16px;border-radius:10px;font-weight:600;z-index:60;box-shadow:0 4px 16px rgba(0,0,0,.2)}
+</style>
 </head>
 <body>
 <header class="band"><div class="wrap">
@@ -547,7 +573,7 @@ ol.cond li{margin:6px 0;text-align:justify}
     <p class="rout"><small>Nuovo nome</small><span id="rOut">–</span></p>
     <button class="btn" type="button" id="rGo" disabled>⬇️ Salva il file rinominato</button>
     <p class="ckmsg" id="rMsg" aria-live="polite"></p>
-    <p class="hint">Il file resta sul tuo telefono: l'app non lo carica da nessuna parte. Il nome mette prima la data (anno-mese-giorno), così i file si mettono in ordine da soli.</p>
+    <p class="hint">Il file resta sul tuo dispositivo: l'app non lo carica da nessuna parte. Il nome mette prima la data (anno-mese-giorno), così i file si mettono in ordine da soli.</p>
   </div>
 
   <h3>3. Per quanto tempo conservarli</h3>
@@ -882,6 +908,16 @@ document.getElementById('tutPages').innerHTML = TUTSEC.map((t,k)=>{ const n=t[0]
 let DL = null;
 const dlInit = () => { try{ if(window.claude && claude.use) claude.use('downloads').then(d=>{ DL=d; }).catch(()=>{}); }catch(e){} };
 setTimeout(dlInit, 0); setTimeout(()=>{ if(!DL) dlInit(); }, 1500);
+// Sul computer non si può telefonare: un clic sul numero lo copia, per chiamare dal telefono
+function toast(t){ const d=document.createElement('div'); d.className='copied'; d.setAttribute('role','status'); d.innerHTML=t; document.body.appendChild(d); setTimeout(()=>d.remove(), 3500); }
+document.addEventListener('click', async e=>{
+  if(DEV!=='desktop') return;
+  const a=e.target.closest('a[href^="tel:"]'); if(!a) return;
+  e.preventDefault();
+  const num=CONTACT.telShow;
+  try{ await navigator.clipboard.writeText(num); toast('📋 Numero copiato: '+num+'<br><small>Chiamalo dal telefono, oppure scrivi su WhatsApp o per email.</small>'); }
+  catch(_){ toast('📞 Chiama dal telefono il <b>'+num+'</b>'); }
+}, true);
 // Prende il file vero (PDF o CSV) e controlla che non sia una pagina HTML
 const FILE_HOME = 'https://gregoriomanera.github.io/studio/';
 const MIME = {pdf:'application/pdf', csv:'text/csv;charset=utf-8'};
@@ -912,13 +948,13 @@ document.addEventListener('click', async e=>{
   const openLink = u => `<a href="${u}" target="_blank" rel="noopener">aprilo da qui</a>`;
   if(!f){ say(`Non riesco a scaricare il file adesso (serve la connessione): ${openLink(FILE_HOME + path)}.`); return; }
   if(DL){
-    try{ await DL.save({filename:fn, data:f.blob}); say('✅ File scaricato: lo trovi nei Download.'); }
+    try{ await DL.save({filename:fn, data:f.blob}); say(`✅ File scaricato: lo trovi ${DLWHERE}.`); }
     catch(err){ if(err && err.code==='declined'){ say(''); return; } say(`Lo scaricamento qui non è disponibile: ${openLink(f.url)} e salvalo o stampalo da lì.`); }
     return; }
   const u = URL.createObjectURL(f.blob);
   const t = document.createElement('a'); t.href = u; t.download = fn; t.rel = 'noopener'; document.body.appendChild(t); t.click(); t.remove();
   setTimeout(()=>URL.revokeObjectURL(u), 60000);
-  say(`✅ File scaricato (${fn}): lo trovi nei Download. Non lo vedi? ${openLink(f.url)}.`);
+  say(`✅ File scaricato (${fn}): lo trovi ${DLWHERE}. Non lo vedi? ${openLink(f.url)}.`);
 }, true);
 document.addEventListener('click', e=>{ const b=e.target.closest('[data-jump]'); if(!b) return; const t=document.getElementById(b.dataset.jump); if(t) window.scrollTo({top:t.getBoundingClientRect().top+window.scrollY-125, behavior:'smooth'}); });
 TABS.push(['casi','Casistiche'], ...CASI.map(c=>['caso-'+c.id, c.n]));
@@ -1118,7 +1154,7 @@ function setArea(){}
       const f = new File([file], name, {type: file.type || 'application/octet-stream'});
       if(ios && navigator.canShare && navigator.canShare({files:[f]})){ await navigator.share({files:[f]}); say('✅ Scegli «Salva in File» per conservarlo con il nuovo nome.'); return; }
       const u = URL.createObjectURL(f), a = document.createElement('a'); a.href=u; a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u), 60000);
-      say('✅ File salvato con il nuovo nome: lo trovi nei Download.');
+      say(`✅ File salvato con il nuovo nome: lo trovi ${DLWHERE}.`);
     }catch(err){ if(err && (err.name==='AbortError' || err.code==='declined')) { say(''); return; } say('Non è stato possibile salvarlo qui. Copia il nome qui sopra e rinomina il file a mano.'); }
   });
 }
@@ -1323,7 +1359,8 @@ async function saveFile(name, blob, msgId){
   const iosOther=ios && /CriOS|FxiOS|EdgiOS|OPiOS/.test(ua);
   let ev=null;
   addEventListener('beforeinstallprompt', e=>{ e.preventDefault(); ev=e; box.hidden=false; });
-  addEventListener('appinstalled', ()=>{ help.hidden=false; help.innerHTML='✅ Fatto! Trovi <b>Studio in Tasca</b> tra le app del telefono.'; btn.hidden=true; });
+  btn.textContent = DEV==='desktop' ? '💻 Installa l\'app sul computer' : '📲 Installa l\'app sul '+DEVW;
+  addEventListener('appinstalled', ()=>{ help.hidden=false; help.innerHTML='✅ Fatto! Trovi <b>Studio in Tasca</b> tra le app del '+DEVW+'.'; btn.hidden=true; });
   if(ios || android) box.hidden=false;
   const link=location.href.split('#')[0].split('?')[0];
   const copyBtn='<br><button type="button" class="btn alt" id="instCopy" style="margin-top:8px">📋 Copia il link</button>';
@@ -1332,6 +1369,7 @@ async function saveFile(name, blob, msgId){
     help.hidden=false;
     if(inApp) help.innerHTML = 'Stai guardando la pagina dentro un\'altra app (WhatsApp, Gmail, Facebook…), da cui non si può installare. Tocca <b>⋮</b> o <b>…</b> in alto e scegli <b>«Apri in '+(ios?'Safari':'Chrome')+'»</b>, oppure copia il link e incollalo in '+(ios?'Safari':'Chrome')+'. Poi premi di nuovo questo pulsante.'+copyBtn;
     else if(ios) help.innerHTML = (iosOther?'Su iPhone conviene usare <b>Safari</b>: copia il link e aprilo lì. ':'')+'Tocca <b>Condividi</b> (il quadrato con la freccia in su, in basso o in alto) → scorri e scegli <b>«Aggiungi alla schermata Home»</b> → <b>Aggiungi</b>. L\'icona comparirà tra le tue app.'+(iosOther?copyBtn:'');
+    else if(DEV==='desktop') help.innerHTML = 'Sul computer, con <b>Chrome</b> o <b>Edge</b>: clicca l\'icona <b>Installa</b> (un piccolo schermo con la freccia) a destra nella barra degli indirizzi, oppure menu <b>⋮</b> › <b>«Trasmetti, salva e condividi»</b> › <b>«Installa pagina come app»</b>. Con Safari su Mac: menu <b>File</b> › <b>«Aggiungi al Dock»</b>.';
     else if(samsung) help.innerHTML = 'Su Samsung Internet: tocca il menu <b>≡</b> in basso → <b>«Aggiungi pagina a»</b> → <b>«Schermata Home»</b>.';
     else help.innerHTML = 'Su Android: tocca il menu <b>⋮</b> di Chrome in alto a destra → <b>«Installa app»</b> (o <b>«Aggiungi a schermata Home»</b> → <b>Installa</b>). Non si scarica un file: l\'icona <b>Studio in Tasca</b> compare direttamente tra le app.';
     const c=document.getElementById('instCopy');
