@@ -425,6 +425,8 @@ ol.cond li{margin:6px 0;text-align:justify}
 .tc .fn{font-family:ui-monospace,monospace;font-size:13px;word-break:break-all}
 .tnav{display:flex;flex-direction:column;gap:8px;margin:18px 0 6px}.tnav .btn{margin:0;justify-content:center;text-align:center;white-space:normal}
 @media(min-width:601px){.jump{top:70px}.ckb{width:auto}}
+.mind{border:1px solid var(--line);border-left:5px solid #7c6fd6;border-radius:0 12px 12px 0;background:light-dark(#f5f3ff,#24213a);padding:10px 14px;margin:12px 0 14px;font-size:15px;line-height:1.5}
+.mind summary{list-style:none;cursor:pointer}.mind summary::-webkit-details-marker{display:none}.mind .mh{display:block;font-size:16px;margin-bottom:2px}.mind .mi{display:block;text-align:justify;hyphens:auto;-webkit-hyphens:auto}.mind .mm{display:inline-block;margin-top:4px;color:var(--aqd);font-weight:600;font-size:14px;text-decoration:underline}.mind[open] .mm{display:none}.mind p,.mind li{text-align:justify;hyphens:auto;-webkit-hyphens:auto;margin:4px 0}.mind ul{margin:6px 0;padding-left:1.1em}.mind .mf{font-weight:600}
 </style>
 </head>
 <body>
@@ -881,6 +883,28 @@ const CASI = [
   pro:["Analisi dei costi e dei contratti","Reclamo e ricorso ad ABF o ACF","Recupero fiscale delle minusvalenze"], err:["Rivolgersi all'Arbitro Bancario Finanziario o all'Arbitro per le Controversie Finanziarie senza aver prima inviato un reclamo scritto, o farlo oltre i 12 mesi dal reclamo.", "Firmare il questionario sul profilo di rischio senza leggerlo: un profilo falsato indebolisce le contestazioni future.", "Non conservare contratti, rendiconti ed estratti conto.", "Lasciar scadere le minusvalenze, compensabili solo entro i 4 anni successivi.", "Aspettare troppo: i diritti si prescrivono, in genere in 10 anni."], resp:"Contro banche e intermediari conta la documentazione, che va letta da chi non ha interessi in conflitto. Il professionista analizza costi e contratti, prepara reclamo e ricorso e risponde della propria valutazione."}
 ];
 if(SUPPORT_ON) TABS.push(['sostieni','Sostieni']);
+// Il «setting mentale»: due righe per partire col piede giusto
+const MIND_CASO = {
+ successione:"È un momento di lutto: le scadenze ci sono (12 mesi per la dichiarazione di successione), ma nei primi giorni non serve decidere tutto. Prima metti in fila i documenti, poi le scelte.",
+ acquisto:"Spesso è la spesa più grande della vita e l'entusiasmo spinge a firmare in fretta: nessuna proposta d'acquisto va firmata prima dei controlli.",
+ vendita:"Il prezzo conta, ma contano anche tasse e tempi: decidi a mente fredda, non sotto la pressione di un'offerta «da accettare entro domani».",
+ immobili:"Con l'inquilino il rapporto è anche personale: tieni separati rapporto e regole, e metti tutto per iscritto.",
+ contenzioso:"Un atto del Fisco spaventa, ma ha termini precisi (di norma 60 giorni): leggerlo con calma e farlo vedere subito vale più di una risposta d'impulso.",
+ credito:"Un finanziamento si chiede per un progetto, non per un'urgenza: valuta la rata sul reddito di tutti i mesi, non solo dei mesi buoni.",
+ debiti:"Le difficoltà economiche pesano sulla serenità e spesso si tengono nascoste: affrontarle presto aumenta le soluzioni, aspettare le riduce.",
+ pensione:"È una scelta che vale per tutta la vita: confronta date e importi prima di decidere, senza farti guidare dal «lo fanno tutti».",
+ famiglia:"Le scadenze dei bonus si rincorrono: tieni un unico elenco dei documenti di famiglia e decidete insieme chi se ne occupa.",
+ separazione:"Emozioni e soldi si intrecciano: tieni le decisioni economiche separate dalla discussione personale e metti gli accordi per iscritto.",
+ lavori:"Impresa, tecnico e bonus devono stare insieme: non firmare preventivi o cessioni del credito sull'onda di un'offerta a tempo.",
+ attivita:"L'entusiasmo è il motore, i numeri sono il freno: verifica costi, contributi e tasse del primo anno prima di aprire.",
+ banca:"Quando si perde denaro viene voglia di reagire subito: conserva i documenti, non firmare nuove proposte e fai prima un quadro completo."
+};
+const MIND_TUT = "Una pratica online sembra semplice, ma tocca soldi e dati personali: prenditi il tempo che serve, senza fretta.";
+const mindBox = (intro, open) => `<details class="mind"${open?' open':''}><summary><b class="mh">🧭 Prima di partire: come porsi</b><span class="mi">${esc(intro)}</span><span class="mm">Leggi i 3 accorgimenti ›</span></summary>
+  <ul><li><b>Chi coinvolgere.</b> Un familiare o una persona di fiducia aiuta, ma ogni parere in più allunga le decisioni: scegli prima chi e per cosa.</li>
+  <li><b>Cosa condividere.</b> Niente dati, codici o documenti d'impulso, né a voce né in chat: prima verifica chi te li chiede e perché.</li>
+  <li><b>Se sale lo stress.</b> Un passo alla volta, con le pause che servono: i problemi si risolvono meglio a mente lucida.</li></ul>
+  <p class="mf">Se ti senti in difficoltà non restare solo: un professionista che conosce la materia può aiutarti a mettere ordine e accompagnarti nel percorso. Chiedere non ti impegna.</p></details>`;
 // Tutorial dentro l'app: una pagina per guida, con checklist PDF da stampare
 const tutCard = (cls, items, fn) => `<ul class="tc ${cls}">${items.map(x=>`<li>${fn(x)}</li>`).join('')}</ul>`;
 const tSplit = x => { const m = x.match(/^([^:;()]{3,60}):\s+(.*)$/); return m ? `<b>${esc(m[1])}</b><span>${esc(m[2])}</span>` : esc(x); };
@@ -893,6 +917,7 @@ document.getElementById('tutPages').innerHTML = TUTSEC.map((t,k)=>{ const n=t[0]
   <p class="crumb"><button type="button" data-go="tutorial">Tutorial</button> › ${esc(TUT_AREA[t[1]]||'')}</p>
   <h2><span class="tn">${nn}</span> ${esc(t[2])}</h2>
   <p class="lead">${esc(d.scopo)}</p>
+  ${mindBox(MIND_TUT)}
   <a class="btn ckb" href="${tutPdf(n)}" target="_blank" rel="noopener" data-fn="Checklist_${TUT_PDF[n]}.pdf">🖨️ Scarica la checklist da stampare</a>
   <p class="ckmsg" aria-live="polite"></p>
   <p class="hint">La checklist riassume i passaggi da spuntare. È uno strumento informativo, non una consulenza: per il tuo caso senti il Dott. Manera.</p>
@@ -945,6 +970,7 @@ document.getElementById('areas').insertAdjacentHTML('beforeend', `
 <section class="sec caso" id="s-caso-${c.id}" role="tabpanel">
   <h2>${c.ic} ${esc(c.n)}</h2>
   <p class="lead">${esc(c.d)}</p>
+  ${mindBox(MIND_CASO[c.id] || MIND_TUT, true)}
   <h3>Aree coinvolte</h3>
   <div class="ar">${c.aree.map(a=>`<button type="button" data-go="${a}">${esc(AREA_NAME[a])} →</button>`).join('')}</div>
   <h3>Cosa puoi fare tu</h3>
