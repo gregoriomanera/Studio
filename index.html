@@ -386,6 +386,12 @@ body:not([data-tab=home]) header.band{position:sticky;top:0;z-index:25;box-shado
 .caso ul.risk{list-style:none;padding:0;margin:8px 0 14px}.caso ul.risk li{position:relative;background:#fff7e6;border-left:4px solid #f0b429;border-radius:0 10px 10px 0;padding:9px 12px 9px 14px;margin:0 0 8px;color:#3b2a00;line-height:1.45;font-size:.95em}
 @media (prefers-color-scheme:dark){.caso ul.risk li{background:#2e2611;color:#f3e3bd}}
 .caso .resp{border:2px solid var(--y);background:var(--aql);border-radius:14px;padding:12px 16px;margin:14px 0}.caso .resp b{display:block;color:var(--aqd);font-size:1.05em;margin-bottom:4px}.caso .resp p{margin:6px 0}.caso .resp .rg{font-size:.92em;color:var(--mut)}
+.trial.sup{background:#fff;border-color:var(--y);font-weight:700}.trial.sup i{display:none}
+.supg{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}.supc{border:1px solid var(--line);border-radius:12px;padding:10px 14px}.supc.plus{border:2px solid var(--y);background:var(--aql)}
+.supc h3{margin:2px 0 6px;font-size:16px}.supc ul{margin:0;padding-left:18px}.supc li{margin:5px 0}.supc small{color:var(--mut)}
+.supnote{border-left:4px solid var(--aqd);background:var(--con2);padding:10px 12px;border-radius:0 10px 10px 0}
+ol.cond li{margin:6px 0;text-align:justify}
+@media(max-width:600px){.supg{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -400,7 +406,7 @@ body:not([data-tab=home]) header.band{position:sticky;top:0;z-index:25;box-shado
   <p class="lead">Il punto di partenza unico: scegli l'area che ti interessa e arrivi subito al servizio giusto, con le guide passo passo e il professionista a portata di mano.</p>
   <span class="free">A cura del Dott. Gregorio Manera, Dottore Commercialista e Revisore Legale in Verona.<span class="ver">✔ Albo dei Dottori Commercialisti e degli Esperti Contabili di Verona, sez. A, n. <b>592A</b> dal 09/03/1992 · <a href="https://verona.commercialisti.it/albo/ricerca-professionista/" target="_blank" rel="noopener">verifica sull'Albo</a><br>✔ Registro dei Revisori Legali (MEF) n. <b>65067</b> · <a href="https://www.revisionelegale.mef.gov.it/" target="_blank" rel="noopener">verifica nel Registro</a></span><span class="ni">Informazioni e preventivi sono senza impegno: l'incarico decorre solo dalla conferma scritta del cliente e del professionista.</span></span>
   <div class="inst" id="instBox" hidden><button class="btn" type="button" id="instBtn">📲 Installa l'app sul telefono</button><p class="hint" id="instHelp" hidden></p></div>
-  <div><button class="trial" type="button" id="trialPill"><i></i><span id="trialTxt">Prova gratuita</span></button></div>
+  <div><button class="trial sup" type="button" id="trialPill"><i></i><span id="trialTxt">💚 Sostieni Studio in Tasca · 2 € al mese</span></button></div>
 </div></header>
 
 
@@ -526,7 +532,7 @@ body:not([data-tab=home]) header.band{position:sticky;top:0;z-index:25;box-shado
 </div></main>
 
 <div class="ov" id="subOv" hidden><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="subT">
-  <h2 id="subT">Abbonamento al servizio informativo di studio</h2>
+  <h2 id="subT">💚 Sostieni Studio in Tasca</h2>
   <div id="subBody"></div>
   <p style="margin-top:18px"><button class="btn alt" type="button" id="subClose">Chiudi</button></p>
 </div></div>
@@ -742,7 +748,7 @@ const TUTS = [[1, "accesso", "Accedere con SPID o CIE ai servizi online", "1Ch_d
  [21, "immobiliare", "Regolarità urbanistica e accesso al fascicolo del fabbricato", "1ByrjBOwdZrB0s9_egL_oW3a_fOd3dbzDCOEP_lWJr14", ""],
  [22, "riscossione", "Cartelle e rate: l'area riservata di Agenzia delle entrate-Riscossione", "18vUtXQAxaTvW7t--vk8clOXdVSzq1pu2BJPw5Mxmu70", ""],
  [19, "app", "Organizzare Google Drive con le cartelle e la regola dei nomi", "1GScdcDhibtP5pEESiYfQj2Gk1dLgO8Dal3nh3kXNhfk", ""],
- [20, "app", "Prova gratuita, abbonamento e circolari per categoria", "1JX9Kdy5ZiwkKa8xcZuXxpH_bfCAbNR0bOyBjCh-nXy4", ""]];
+ [20, "app", "Sostenere Studio in Tasca su Patreon (2 € al mese)", "1JX9Kdy5ZiwkKa8xcZuXxpH_bfCAbNR0bOyBjCh-nXy4", ""]];
 const TUT_AREA = {accesso:'Per iniziare', fiscale:'Fiscale', previdenziale:'Previdenziale', complementare:'Previdenza complementare', finanziari:'Servizi finanziari', immobiliare:'Immobiliare', riscossione:'Riscossione e cartelle', app:"Usare l'app"};
 const TUT_PDF = {1:'01_ACC',2:'02_FIS1',3:'03_FIS2',4:'04_FIS3',5:'05_PRE1',6:'06_PRE2',7:'07_PRE3',8:'08_COM1',9:'09_COM2',10:'10_COM3',11:'11_FIN1',12:'12_FIN2',13:'13_FIN3',14:'14_IMM1',15:'15_IMM2',16:'16_IMM3',19:'19_APP3',20:'20_APP4',21:'21_IMM4',22:'22_RIS1'};
 const tutUrl = t => TUT_PDF[t[0]] ? `tutorial/${TUT_PDF[t[0]]}.pdf` : `https://docs.google.com/document/d/${t[3]}/view`;
@@ -765,7 +771,7 @@ const HUB = [
  ['tutorial','📄','Tutorial','guide passo passo'],
  ['incarico','✍️','Richiedi un preventivo','gratis e senza impegno'],
  ['archivio','☁️','Archivio Drive','regola dei nomi'],
- ['sub','⭐','Abbonamento','circolari e accesso']];
+ ['sub','💚','Sostieni','2 € al mese su Patreon']];
 document.getElementById('homeCards').innerHTML = HUB.map(([id,ic,n,d])=>`<button type="button" class="hubb" ${id==='sub'?'data-sub':`data-go="${id}"`}><span class="ic" aria-hidden="true">${ic}</span><b>${esc(n)}</b><small>${esc(d)}</small></button>`).join('');
 
 document.getElementById('areas').innerHTML = AREAS.map(a=>`
@@ -884,7 +890,7 @@ TUTS.forEach(t=>IDX.push({t:'Tutorial '+String(t[0]).padStart(2,'0')+' · '+t[2]
  ['Tutti i tutorial','Guide passo passo','tutorial guide video',()=>go('tutorial')],
  ['Tutte le casistiche','Situazioni che toccano più aree','casistiche casi situazioni',()=>go('casi')],
  ['Archivio Drive','Cartelle e regola dei nomi dei file','archivio drive cartelle nomi file documenti',()=>go('archivio')],
- ['Abbonamento e circolari','Prova gratuita, prezzo, circolari per categoria','abbonamento circolari prova gratuita prezzo paypal pagare',()=>document.querySelector('.hubb[data-sub]')?.click()],
+ ['Sostieni Studio in Tasca','2 € al mese su Patreon: circolari, scadenze, checklist','sostegno sostieni patreon abbonamento circolari scadenze checklist pagare 2 euro',()=>document.querySelector('.hubb[data-sub]')?.click()],
  ['Privacy e dati','Dove restano i tuoi dati','privacy dati gdpr cancella',()=>{ go('home'); setTimeout(()=>{const p=document.querySelector('.priv'); if(p){p.scrollIntoView({block:'center'}); p.classList.add('flash');}},80);}]
 ].forEach(([t,sub,k,act])=>IDX.push({t, s:sub, k:t+' '+k, act, w:2}));
 IDX.forEach(x=>{ x.nk=norm(x.k+' '+x.t); x.nt=norm(x.t); });
@@ -1190,30 +1196,41 @@ function payButtons(){
    + `<a class="btn ${HAS_PP?'alt':''}" href="https://wa.me/${esc(CONTACT.wa)}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${HAS_PP?'Scrivi su WhatsApp':'Attiva via WhatsApp'}</a>`
    + `<button class="btn alt" type="button" data-paid>Ho pagato</button>`;
 }
+const PATREON = { url:'', price:'2 €', period:'al mese' }; // url: indirizzo della pagina Patreon, es. 'https://www.patreon.com/StudioInTasca'
 function renderSub(){
-  const st = subState();
-  $('trialPill').classList.toggle('end', st.ended);
-  $('trialTxt').textContent = st.paid ? `Abbonamento attivo fino al ${fmt(st.pu)}` : st.ended ? 'Prova gratuita terminata' : `Prova gratuita: ${st.left} ${st.left===1?'giorno':'giorni'} rimasti`;
-  const pb = $('paybar');
-  if(st.ended){
-    pb.hidden = false;
-    pb.innerHTML = `<b>Il periodo di prova gratuito di ${SUB.trialDays} giorni è terminato</b><p>Puoi continuare a usare Studio in Tasca: con l'abbonamento annuale al servizio informativo dello studio del Dott. Gregorio Manera, a ${esc(SUB.price)} ${SUB.period}. Comprende:</p><ul class="inc"><li><b>Servizio informativo personalizzato:</b> circolari e aggiornamenti su fisco, previdenza, finanza e casa, scelti in base alla tua situazione e inviati via email o WhatsApp.</li><li><b>Accesso completo all'app Studio in Tasca</b> su smartphone e computer.</li></ul><p class="hint">Lo studio emette regolare fattura.</p><div class="circ" data-circ></div><div data-pay>${payButtons()}</div>`;
-  } else pb.hidden = true;
-  const pct = Math.min(100, Math.round(st.used / SUB.trialDays * 100));
-  $('subBody').innerHTML = st.paid
-   ? `<p>Grazie! L'abbonamento risulta attivo su questo dispositivo fino al <b>${fmt(st.pu)}</b>.</p><p class="hint">Alla scadenza ti ricorderemo il rinnovo di ${esc(SUB.price)} ${SUB.period}.</p><div class="circ" data-circ></div><p><a class="btn alt" href="https://wa.me/${esc(CONTACT.wa)}?text=${encodeURIComponent('Buongiorno Dott. Manera, aggiorno le categorie per le circolari: ' + (catLabels().join(', ')||'nessuna') + '.')}" target="_blank" rel="noopener" data-catupd>Invia categorie allo studio</a></p>`
-   : `<div class="days">${st.left}<small>${st.left===1?'giorno':'giorni'} di prova gratuita rimasti</small></div>
-      <div class="meter" aria-hidden="true"><span style="width:${pct}%"></span></div>
-      <p>La prova è iniziata il ${fmt(startD)} e termina il ${fmt(new Date(startD.getTime()+SUB.trialDays*DAY))}. Dopo, puoi continuare con l'abbonamento annuale al servizio informativo di studio:</p>
-      <div class="price">${esc(SUB.price)} ${SUB.period}</div>
-      <p style="margin:6px 0 0">Abbonamento annuale allo studio del Dott. Gregorio Manera, Dottore Commercialista e Revisore Legale in Verona. Comprende:</p><ul class="inc"><li><b>Servizio informativo personalizzato:</b> circolari e aggiornamenti su fisco, previdenza, finanza e casa, scelti in base alla tua situazione e inviati via email o WhatsApp.</li><li><b>Accesso completo all'app Studio in Tasca</b> su smartphone e computer.</li></ul>
-      <p class="hint" style="margin-top:0">Lo studio emette regolare fattura. Per ricevere le circolari comunicherai allo studio il recapito che preferisci: l'app non lo raccoglie.</p>
-      <p class="hint">${SUB.paypal ? "Paghi con PayPal, senza registrazioni nell'app. Nella causale indica nome e cognome. Dopo il pagamento premi «Ho pagato»." : SUB.paypalEmail ? `Paghi con PayPal, senza registrazioni nell'app: premi «Paga ${esc(SUB.price)} con PayPal», accedi al tuo PayPal e invia ${esc(SUB.price)} a <b>${esc(SUB.paypalEmail)}</b>. Nella nota indica nome e cognome. Dopo il pagamento premi «Ho pagato».` : "Per attivare l'abbonamento scrivi su WhatsApp: riceverai le istruzioni per il pagamento. Dopo il pagamento premi «Ho pagato»."}</p>
-      <div class="circ" data-circ></div>
-      <p data-pay>${payButtons()}</p>`;
-  renderCat();
+  $('paybar').hidden = true;
+  const free = ["Tutta l'app: aree, casistiche con rischi ed errori frequenti, ricerca","I 20 tutorial PDF passo passo","Contatti e richiesta di preventivo senza impegno"];
+  const plus = [["Circolari per categoria","segui solo quelle che ti interessano: dipendente, pensionato, proprietario di immobili, partita IVA, famiglia, risparmiatore"],
+    ["Scadenze e novità del mese","un post al mese con le scadenze per i privati e cosa è cambiato"],
+    ["Checklist e modelli","documenti per il 730, per la successione, controlli prima di comprare casa, fac-simile di richieste e reclami"],
+    ["Domande e risposte del mese","risposte generali, in forma anonima, a domande scelte tra quelle dei sostenitori"],
+    ["Video in anteprima","i nuovi video tutorial prima di tutti, più qualche video extra"],
+    ["Voto sui prossimi contenuti","scegli tu i prossimi tutorial e casistiche"]];
+  const btn = PATREON.url
+    ? `<a class="btn" href="${esc(PATREON.url)}" target="_blank" rel="noopener">💚 Sostieni su Patreon · ${esc(PATREON.price)} ${PATREON.period}</a>`
+    : `<a class="btn" href="https://wa.me/${esc(CONTACT.wa)}?text=${encodeURIComponent('Buongiorno Dott. Manera, vorrei sostenere Studio in Tasca: mi avvisa quando la pagina Patreon è attiva?')}" target="_blank" rel="noopener">La pagina Patreon è in arrivo: avvisami</a>`;
+  $('subBody').innerHTML = `
+    <p class="lead" style="margin-top:0">Studio in Tasca <b>resta gratuito</b>. Con <b>${esc(PATREON.price)} ${PATREON.period}</b> su Patreon aiuti a tenerlo aggiornato e ricevi qualcosa in più.</p>
+    <div class="supg">
+      <div class="supc"><h3>Gratis per tutti</h3><ul>${free.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+      <div class="supc plus"><h3>In più per i sostenitori</h3><ul>${plus.map(([t,d])=>`<li><b>${esc(t)}</b><br><small>${esc(d)}</small></li>`).join('')}</ul></div>
+    </div>
+    <p class="acts" style="margin:12px 0">${btn}</p>
+    <p class="hint">Il pagamento avviene su Patreon, con carta o PayPal, e si rinnova ogni mese. Puoi disdire quando vuoi da Patreon («Iscrizioni» → «Annulla»): l'accesso resta fino alla fine del mese pagato. L'app non raccoglie nessun dato.</p>
+    <p class="supnote"><b>Importante:</b> il sostegno finanzia contenuti informativi generali e <b>non costituisce incarico professionale</b>. Per il tuo caso specifico chiedi un preventivo: è gratuito e senza impegno, e l'eventuale incarico decorre solo dalla conferma scritta del cliente e del professionista.</p>
+    <details class="adv"><summary>Condizioni del sostegno</summary>
+      <ol class="cond">
+        <li><b>Cos'è.</b> Un contributo volontario di ${esc(PATREON.price)} ${PATREON.period} al progetto Studio in Tasca del Dott. Gregorio Manera, Dottore Commercialista e Revisore Legale in Verona, che dà accesso ai contenuti riservati ai sostenitori pubblicati su Patreon.</li>
+        <li><b>Cosa comprende.</b> Contenuti informativi di carattere generale: circolari, scadenze e novità, checklist e modelli, risposte a domande generali, video. Non comprende consulenza sul caso personale, né sconti o precedenze sulle prestazioni professionali.</li>
+        <li><b>Pagamento e rinnovo.</b> Gestiti da Patreon, che applica le proprie condizioni e, dove dovuta, l'IVA. Il sostegno si rinnova automaticamente ogni mese fino alla disdetta.</li>
+        <li><b>Disdetta.</b> In qualsiasi momento, senza costi, dal proprio account Patreon. L'accesso resta attivo fino alla fine del periodo già pagato.</li>
+        <li><b>Recesso.</b> Trattandosi di contenuti digitali resi disponibili subito, il diritto di recesso di 14 giorni si perde con il consenso espresso all'accesso immediato, come previsto dal Codice del consumo.</li>
+        <li><b>Natura dei contenuti.</b> I contenuti sono generali e aggiornati alla data di pubblicazione: non sostituiscono la consulenza professionale e non costituiscono incarico. Per il proprio caso è necessario un preventivo e un incarico scritto.</li>
+        <li><b>Dati personali.</b> I dati dei sostenitori sono trattati da Patreon per la gestione del pagamento e dallo studio solo per inviare i contenuti, come descritto nell'informativa <a href="https://docs.google.com/document/d/1tCX9qUh1WIACFQMeDKVT9g3KJIB7875NK7gin99Y2_k/view" target="_blank" rel="noopener">Dati e privacy</a>.</li>
+      </ol>
+    </details>`;
 }
-const openSub = ()=>{ renderSub(); $('subOv').hidden = false; $('subClose').focus(); };
+const openSub = ()=>{ renderSub(); $('subOv').hidden = false; $('subClose').focus({preventScroll:true}); const d=$('subOv').querySelector('.dlg'); if(d) d.scrollTop=0; };
 $('trialPill').addEventListener('click', openSub);
 document.addEventListener('click', e=>{ if(e.target.closest('[data-sub]')) openSub(); });
 $('subClose').addEventListener('click',()=>{ $('subOv').hidden = true; });
