@@ -410,7 +410,7 @@ ol.cond li{margin:6px 0;text-align:justify}
 .tutp h2{display:flex;gap:10px;align-items:flex-start;line-height:1.25}.tutp h2 .tn{margin-top:2px}
 .tutp p,.tc li{text-align:justify;hyphens:auto;-webkit-hyphens:auto;line-height:1.5}
 .crumb{font-size:14px;color:var(--mut);margin:0 0 6px}.crumb button{font:inherit;color:var(--aqd);background:none;border:0;padding:6px 0;text-decoration:underline;cursor:pointer}
-.ckb{width:100%;justify-content:center;font-size:16px;min-height:50px}
+.ckmsg{margin:6px 0 0;font-size:15px;font-weight:600;color:var(--aqd)}.ckmsg:empty{display:none}.ckb{width:100%;justify-content:center;font-size:16px;min-height:50px}
 .jump{display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px;margin:6px 0 4px;scrollbar-width:none;position:sticky;top:60px;z-index:5;background:var(--bg)}.jump::-webkit-scrollbar{display:none}
 .jump button{flex:none;font:inherit;font-size:14px;font-weight:600;border:1px solid var(--line);background:var(--con);color:var(--ink);border-radius:999px;padding:7px 12px;min-height:38px;cursor:pointer}
 .tutp h3{scroll-margin-top:120px;margin-top:22px}
@@ -893,7 +893,8 @@ document.getElementById('tutPages').innerHTML = TUTSEC.map((t,k)=>{ const n=t[0]
   <p class="crumb"><button type="button" data-go="tutorial">Tutorial</button> › ${esc(TUT_AREA[t[1]]||'')}</p>
   <h2><span class="tn">${nn}</span> ${esc(t[2])}</h2>
   <p class="lead">${esc(d.scopo)}</p>
-  <a class="btn ckb" href="${tutPdf(n)}" download>🖨️ Scarica la checklist da stampare</a>
+  <a class="btn ckb" href="${tutPdf(n)}" target="_blank" rel="noopener" data-fn="Checklist_${TUT_PDF[n]}.pdf">🖨️ Scarica la checklist da stampare</a>
+  <p class="ckmsg" aria-live="polite"></p>
   <p class="hint">La checklist riassume i passaggi da spuntare. È uno strumento informativo, non una consulenza: per il tuo caso senti il Dott. Manera.</p>
   <nav class="jump" aria-label="Vai alla sezione">${parts.map(([id,l])=>`<button type="button" data-jump="${id}-${n}">${esc(l)}</button>`).join('')}</nav>
   <h3 id="tp-serve-${n}">✅ Prima di iniziare</h3>${tutCard('ck', d.serve, tSplit)}
@@ -905,6 +906,30 @@ document.getElementById('tutPages').innerHTML = TUTSEC.map((t,k)=>{ const n=t[0]
   <p class="hint">Chiedere informazioni o un preventivo non impegna: scrivi o chiama dalla barra «Ti serve aiuto?» in basso.</p>
   <div class="tnav">${nx?`<button type="button" class="btn" data-go="tut-${nx[0]}">Tutorial successivo: ${esc(nx[2])} ›</button>`:''}${AREA_NAME[t[1]]?`<button type="button" class="btn alt" data-go="${t[1]}">Vai all'area ${esc(AREA_NAME[t[1]])}</button>`:''}<button type="button" class="btn alt" data-go="tutorial">‹ Tutti i tutorial</button></div>
 </section>`; }).join('');
+// Scarico della checklist: funziona nell'anteprima di Claude, su Android e su iPhone
+let DL = null;
+const dlInit = () => { try{ if(window.claude && claude.use) claude.use('downloads').then(d=>{ DL=d; }).catch(()=>{}); }catch(e){} };
+setTimeout(dlInit, 0); setTimeout(()=>{ if(!DL) dlInit(); }, 1500);
+document.addEventListener('click', async e=>{
+  const a = e.target.closest('a.ckb'); if(!a) return;
+  const url = a.getAttribute('href'), fn = a.dataset.fn || url.split('/').pop();
+  const msg = a.parentElement.querySelector('.ckmsg');
+  const say = t => { if(msg) msg.innerHTML = t; };
+  const openLink = `<a href="${url}" target="_blank" rel="noopener">apri la checklist</a>`;
+  const ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
+  if(DL){ e.preventDefault(); say('Preparo la checklist…');
+    try{ const b = await (await fetch(url)).blob(); await DL.save({filename:fn, data:b}); say('✅ Checklist scaricata: la trovi nei Download del telefono.'); }
+    catch(err){ const c = err && err.code; if(c==='declined'){ say(''); return; } say(`Lo scaricamento qui non è disponibile: ${openLink} e salvala o stampala da lì.`); }
+    return; }
+  if(ios){ say('Si apre la checklist: tocca <b>Condividi</b> (il quadrato con la freccia) e scegli <b>Salva in File</b> o <b>Stampa</b>.'); return; }
+  e.preventDefault(); say('Scarico la checklist…');
+  try{ const b = await (await fetch(url)).blob(); if(!b.size) throw 0;
+    const u = URL.createObjectURL(new Blob([b], {type:'application/pdf'}));
+    const t = document.createElement('a'); t.href = u; t.download = fn; t.rel = 'noopener'; document.body.appendChild(t); t.click(); t.remove();
+    setTimeout(()=>URL.revokeObjectURL(u), 60000);
+    say(`✅ Checklist scaricata: la trovi nei Download del telefono. Non la vedi? ${openLink}.`); }
+  catch(err){ window.open(url, '_blank', 'noopener'); say(`Se non si è aperta, ${openLink}.`); }
+}, true);
 document.addEventListener('click', e=>{ const b=e.target.closest('[data-jump]'); if(!b) return; const t=document.getElementById(b.dataset.jump); if(t) window.scrollTo({top:t.getBoundingClientRect().top+window.scrollY-125, behavior:'smooth'}); });
 TABS.push(['casi','Casistiche'], ...CASI.map(c=>['caso-'+c.id, c.n]));
 
