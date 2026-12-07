@@ -469,6 +469,10 @@ ol.cond li{margin:6px 0;text-align:justify}
     <p id="iPay"></p>
   </details>
 </section>
+<section class="sec" id="s-sostieni" role="tabpanel">
+  <h2>💚 Sostieni Studio in Tasca</h2>
+  <div id="subBody"></div>
+</section>
 
 <section class="sec" id="s-archivio" role="tabpanel">
   <h2>Archivio Drive</h2>
@@ -531,11 +535,6 @@ ol.cond li{margin:6px 0;text-align:justify}
 
 </div></main>
 
-<div class="ov" id="subOv" hidden><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="subT">
-  <h2 id="subT">💚 Sostieni Studio in Tasca</h2>
-  <div id="subBody"></div>
-  <p style="margin-top:18px"><button class="btn alt" type="button" id="subClose">Chiudi</button></p>
-</div></div>
 <div class="dock">
   <nav class="mbar" id="mbar" aria-label="Ti serve aiuto? Contatta il professionista"></nav>
 </div>
@@ -771,7 +770,7 @@ const HUB = [
  ['tutorial','📄','Tutorial','guide passo passo'],
  ['incarico','✍️','Richiedi un preventivo','gratis e senza impegno'],
  ['archivio','☁️','Archivio Drive','regola dei nomi'],
- ['sub','💚','Sostieni','2 € al mese su Patreon']];
+ ['sostieni','💚','Sostieni','2 € al mese su Patreon']];
 document.getElementById('homeCards').innerHTML = HUB.map(([id,ic,n,d])=>`<button type="button" class="hubb" ${id==='sub'?'data-sub':`data-go="${id}"`}><span class="ic" aria-hidden="true">${ic}</span><b>${esc(n)}</b><small>${esc(d)}</small></button>`).join('');
 
 document.getElementById('areas').innerHTML = AREAS.map(a=>`
@@ -841,7 +840,7 @@ const CASI = [
   tu:["Raccogli contratti, estratti conto e rendiconti.","Invia un reclamo scritto all'intermediario."],
   pro:["Analisi dei costi e dei contratti","Reclamo e ricorso ad ABF o ACF","Recupero fiscale delle minusvalenze"], err:["Rivolgersi all'Arbitro Bancario Finanziario o all'Arbitro per le Controversie Finanziarie senza aver prima inviato un reclamo scritto, o farlo oltre i 12 mesi dal reclamo.", "Firmare il questionario sul profilo di rischio senza leggerlo: un profilo falsato indebolisce le contestazioni future.", "Non conservare contratti, rendiconti ed estratti conto.", "Lasciar scadere le minusvalenze, compensabili solo entro i 4 anni successivi.", "Aspettare troppo: i diritti si prescrivono, in genere in 10 anni."], resp:"Contro banche e intermediari conta la documentazione, che va letta da chi non ha interessi in conflitto. Il professionista analizza costi e contratti, prepara reclamo e ricorso e risponde della propria valutazione."}
 ];
-TABS.push(['casi','Casistiche'], ...CASI.map(c=>['caso-'+c.id, c.n]));
+TABS.push(['sostieni','Sostieni'],['casi','Casistiche'], ...CASI.map(c=>['caso-'+c.id, c.n]));
 
 document.getElementById('homeCasi').innerHTML = CASI.map(c=>`<button type="button" class="chip" data-go="caso-${c.id}"><span aria-hidden="true">${c.ic}</span> ${esc(c.n)}</button>`).join('') + `<button type="button" class="chip all" data-go="casi">Tutte le casistiche ›</button>`;
 const tutLink = n => { const t = TUTS.find(x=>x[0]===n); return t ? `<li><a href="https://docs.google.com/document/d/${esc(t[3])}/view" target="_blank" rel="noopener">Tutorial ${String(n).padStart(2,'0')} · ${esc(t[2])}</a></li>` : ''; };
@@ -890,7 +889,7 @@ TUTS.forEach(t=>IDX.push({t:'Tutorial '+String(t[0]).padStart(2,'0')+' · '+t[2]
  ['Tutti i tutorial','Guide passo passo','tutorial guide video',()=>go('tutorial')],
  ['Tutte le casistiche','Situazioni che toccano più aree','casistiche casi situazioni',()=>go('casi')],
  ['Archivio Drive','Cartelle e regola dei nomi dei file','archivio drive cartelle nomi file documenti',()=>go('archivio')],
- ['Sostieni Studio in Tasca','2 € al mese su Patreon: circolari, scadenze, checklist','sostegno sostieni patreon abbonamento circolari scadenze checklist pagare 2 euro',()=>document.querySelector('.hubb[data-sub]')?.click()],
+ ['Sostieni Studio in Tasca','2 € al mese su Patreon: circolari, scadenze, checklist','sostegno sostieni patreon abbonamento circolari scadenze checklist pagare 2 euro',()=>go('sostieni')],
  ['Privacy e dati','Dove restano i tuoi dati','privacy dati gdpr cancella',()=>{ go('home'); setTimeout(()=>{const p=document.querySelector('.priv'); if(p){p.scrollIntoView({block:'center'}); p.classList.add('flash');}},80);}]
 ].forEach(([t,sub,k,act])=>IDX.push({t, s:sub, k:t+' '+k, act, w:2}));
 IDX.forEach(x=>{ x.nk=norm(x.k+' '+x.t); x.nt=norm(x.t); });
@@ -1230,12 +1229,8 @@ function renderSub(){
       </ol>
     </details>`;
 }
-const openSub = ()=>{ renderSub(); $('subOv').hidden = false; $('subClose').focus({preventScroll:true}); const d=$('subOv').querySelector('.dlg'); if(d) d.scrollTop=0; };
-$('trialPill').addEventListener('click', openSub);
-document.addEventListener('click', e=>{ if(e.target.closest('[data-sub]')) openSub(); });
-$('subClose').addEventListener('click',()=>{ $('subOv').hidden = true; });
-$('subOv').addEventListener('click', e=>{ if(e.target.id==='subOv') $('subOv').hidden = true; });
-document.addEventListener('keydown', e=>{ if(e.key==='Escape') $('subOv').hidden = true; });
+$('trialPill').addEventListener('click', ()=>go('sostieni'));
+document.addEventListener('click', e=>{ if(e.target.closest('[data-sub]')) go('sostieni'); });
 document.addEventListener('click', e=>{
   if(!e.target.closest('[data-paid]')) return;
   const d = today0(); d.setFullYear(d.getFullYear()+1); store.set('caf-paid', iso(d)); renderSub();
