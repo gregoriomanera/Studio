@@ -846,11 +846,10 @@ const MIND_CASO = {
  banca:"Quando si perde denaro viene voglia di reagire subito: conserva i documenti, non firmare nuove proposte e fai prima un quadro completo."
 };
 const MIND_TUT = "Una pratica online sembra semplice, ma tocca soldi e dati personali: prenditi il tempo che serve, senza fretta.";
-const mindBox = (intro, open) => `<details class="mind"${open?' open':''}><summary><b class="mh">🧭 Prima di partire: come porsi</b><span class="mi">${esc(intro)}</span><span class="mm">Leggi i 3 accorgimenti ›</span></summary>
-  <ul><li><b>Chi coinvolgere.</b> Un familiare o una persona di fiducia aiuta, ma ogni parere in più allunga le decisioni: scegli prima chi e per cosa.</li>
-  <li><b>Cosa condividere.</b> Niente dati, codici o documenti d'impulso, né a voce né in chat: prima verifica chi te li chiede e perché.</li>
-  <li><b>Se sale lo stress.</b> Un passo alla volta, con le pause che servono: i problemi si risolvono meglio a mente lucida.</li></ul>
-  <p class="mf">Se ti senti in difficoltà non restare solo: un professionista che conosce la materia può aiutarti a mettere ordine e accompagnarti nel percorso. Chiedere non ti impegna.</p></details>`;
+const mindBox = intro => `<div class="mind"><b class="mh">🧭 Prima di partire: come porsi</b>
+  <p>${esc(intro)}</p>
+  <p>Prima di prendere decisioni, condividere dati o assumere impegni, prenditi il tempo per avere <b>tutta la documentazione, tutti i dati e tutti gli elementi</b> che servono per una scelta consapevole. Se è difficile, fatti aiutare da una persona di fiducia oppure, quando ci sono aspetti tecnici, dal professionista di fiducia.</p>
+  <p class="mf">Se ti senti in difficoltà non restare solo: un professionista che conosce la materia può aiutarti a mettere ordine e accompagnarti nel percorso. Chiedere non ti impegna.</p></div>`;
 // Tutorial dentro l'app: una pagina per guida, con checklist PDF da stampare
 const tutCard = (cls, items, fn) => `<ul class="tc ${cls}">${items.map(x=>`<li>${fn(x)}</li>`).join('')}</ul>`;
 const tSplit = x => { const m = x.match(/^([^:;()]{3,60}):\s+(.*)$/); return m ? `<b>${esc(m[1])}</b><span>${esc(m[2])}</span>` : esc(x); };
@@ -916,7 +915,7 @@ document.getElementById('areas').insertAdjacentHTML('beforeend', `
 <section class="sec caso" id="s-caso-${c.id}" role="tabpanel">
   <h2>${c.ic} ${esc(c.n)}</h2>
   <p class="lead">${esc(c.d)}</p>
-  ${mindBox(MIND_CASO[c.id] || MIND_TUT, true)}
+  ${mindBox(MIND_CASO[c.id] || MIND_TUT)}
   <h3>Aree coinvolte</h3>
   <div class="ar">${c.aree.map(a=>`<button type="button" data-go="${a}">${esc(AREA_NAME[a])} →</button>`).join('')}</div>
   <h3>Cosa puoi fare tu</h3>
