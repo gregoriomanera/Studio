@@ -370,6 +370,11 @@ body:not([data-tab=home]) header .inst{display:none}
 .cbchips .chip:hover{border-color:var(--y)}.cbchips .chip.all{background:var(--aqd);color:#fff;border-color:var(--aqd);font-weight:700}
 .orarea{display:flex;align-items:center;gap:10px;margin:16px 0 4px;color:var(--mut);font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}.orarea::before,.orarea::after{content:"";flex:1;height:1px;background:var(--line)}
 @media(max-width:600px){.cbmore{display:none}.cbhead{padding-bottom:8px}.cbhead b{font-size:16px}.cbhead small{font-size:13px}.cbhead .ic{font-size:26px}.cbchips .chip{font-size:13.5px}}
+.back{display:none;align-items:center;gap:2px;border:1px solid var(--line);background:var(--bg);color:var(--aqd);font:inherit;font-weight:700;font-size:15px;border-radius:999px;padding:6px 14px 6px 10px;min-height:40px;cursor:pointer;white-space:nowrap}
+.back:hover{border-color:var(--y)}
+body:not([data-tab=home]) header .back{display:inline-flex}
+@media(min-width:601px){body:not([data-tab=home]) header .back{margin-bottom:8px}}
+@media(max-width:600px){body:not([data-tab=home]) header .wrap{justify-content:flex-start}.back{font-size:14px;min-height:38px;padding:5px 12px 5px 8px}body:not([data-tab=home]) header h1{overflow:hidden;text-overflow:ellipsis}}
 </style>
 </head>
 <body>
@@ -378,6 +383,7 @@ body:not([data-tab=home]) header .inst{display:none}
     <button type="button" class="sbtn" id="sOpen" aria-label="Cerca nel sito" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
     <div class="sbox"><label for="q" class="sr">Cerca nel sito</label><input id="q" type="search" placeholder="Cerca: 730, cartelle, successione…" autocomplete="off" enterkeyhint="search" aria-controls="qres"><button type="button" class="sx" id="sClose" aria-label="Chiudi ricerca">✕</button><ul id="qres" role="listbox"></ul></div>
   </div>
+  <button type="button" class="back" id="backBtn" aria-label="Torna alla pagina precedente">‹ Indietro</button>
   <h1>Studio in Tasca</h1>
   <p class="tagline">Fisco, INPS, previdenza, risparmio e casa: a portata di mano.</p>
   <p class="lead">Il punto di partenza unico: scegli l'area che ti interessa e arrivi subito al servizio giusto, con le guide passo passo e il professionista a portata di mano.</p>
@@ -887,8 +893,9 @@ q.addEventListener('keydown',e=>{
   else if(e.key==='Escape'){ q.value=''; close(); }
 });
 res.addEventListener('click',e=>{ const b=e.target.closest('[data-qi]'); if(!b) return; e.stopImmediatePropagation(); pick(+b.dataset.qi); });
-document.getElementById('sOpen').addEventListener('click',e=>{ e.stopImmediatePropagation(); box.classList.add('open'); document.getElementById('sOpen').setAttribute('aria-expanded','true'); setTimeout(()=>q.focus(),30); });
-document.getElementById('sClose').addEventListener('click',e=>{ e.stopImmediatePropagation(); q.value=''; close(); });
+document.addEventListener('sit-closesearch',()=>{ if(box.classList.contains('open')){ q.value=''; close(); } });
+document.getElementById('sOpen').addEventListener('click',e=>{ e.stopImmediatePropagation(); if(window.innerWidth<=600){ try{ navDepth++; history.pushState({id:document.body.dataset.tab, srch:1, d:navDepth}, '', location.hash); }catch(_){} } box.classList.add('open'); document.getElementById('sOpen').setAttribute('aria-expanded','true'); setTimeout(()=>q.focus(),30); });
+document.getElementById('sClose').addEventListener('click',e=>{ e.stopImmediatePropagation(); q.value=''; close(); if(history.state && history.state.srch) history.back(); });
 document.addEventListener('click',e=>{ if(!e.target.closest('#srch')) { res.innerHTML=''; if(window.innerWidth>600) close(); } });
 q.addEventListener('focus',render);
 }
@@ -938,10 +945,28 @@ function show(id){
     mb.innerHTML = `<div class="mh">Ti serve aiuto?</div><a class="wa" href="https://wa.me/${esc(CONTACT.wa)}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">💬 WhatsApp</a><a href="tel:${esc(CONTACT.tel)}">📞 Telefono</a><a href="mailto:${esc(CONTACT.email)}?subject=${encodeURIComponent('Studio in Tasca – richiesta di aiuto')}&body=${encodeURIComponent(msg)}">✉️ Email</a>`;
   }
 }
+// Cronologia: ogni pagina è un passo, così «indietro» (tasto del telefono o pulsante) torna alla pagina precedente
+let navDepth = 0;
+try{ history.scrollRestoration = 'manual'; }catch(e){}
 function go(id){
-  if(location.hash !== '#'+id){ try{ history.replaceState(null,'','#'+id); }catch(e){} }
+  if(!TABS.some(t=>t[0]===id)) id='home';
+  const cur = document.body.dataset.tab, st = history.state || {};
+  if(cur === id && !st.srch){ window.scrollTo({top:0}); return; }
+  try{
+    if(st.srch){ history.replaceState({id, y:0, d:navDepth}, '', '#'+id); }
+    else { history.replaceState({id:cur, y:window.scrollY, d:navDepth}, '', location.hash || '#'+cur); navDepth++; history.pushState({id, y:0, d:navDepth}, '', '#'+id); }
+  }catch(e){}
   show(id); window.scrollTo({top:0});
 }
+function goBack(){ if(navDepth>0) history.back(); else go('home'); }
+window.addEventListener('popstate', e=>{
+  const st = e.state || {}; navDepth = st.d || 0;
+  if(st.srch) return;
+  document.dispatchEvent(new Event('sit-closesearch'));
+  show(st.id || location.hash.slice(1));
+  const y = st.y || 0; requestAnimationFrame(()=>requestAnimationFrame(()=>window.scrollTo({top:y})));
+});
+document.getElementById('backBtn').addEventListener('click', e=>{ e.stopImmediatePropagation(); goBack(); });
 document.addEventListener('click', async e=>{
   const cp = e.target.closest('[data-copy]');
   if(cp){ try{ await navigator.clipboard.writeText(cp.dataset.copy); cp.textContent='Copiato'; }catch(err){ cp.textContent='Copia non consentita'; } setTimeout(()=>cp.textContent='Copia indirizzo',1800); return; }
@@ -950,7 +975,7 @@ document.addEventListener('click', async e=>{
   const a = e.target.closest('a[href^="#"]');
   if(a){ e.preventDefault(); go(a.getAttribute('href').slice(1)); }
 });
-window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
+window.addEventListener('hashchange',()=>{ if(!history.state || history.state.id!==location.hash.slice(1)) show(location.hash.slice(1)); });
 
 // Generatore
 const $ = id => document.getElementById(id);
@@ -1221,7 +1246,9 @@ async function saveFile(name, blob, msgId){
   }
 }
 
-show(location.hash.slice(1));
+(()=>{ const h=location.hash.slice(1); const id=TABS.some(t=>t[0]===h)?h:'home';
+  try{ if(id!=='home'){ history.replaceState({id:'home',y:0,d:0},'','#home'); history.pushState({id,y:0,d:1},'','#'+id); navDepth=1; } else history.replaceState({id:'home',y:0,d:0},'',location.hash||'#home'); }catch(e){}
+  show(id); })();
 }
 </script>
 <script>{const L=()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}};L();new MutationObserver(L).observe(document,{childList:true,subtree:true})}
