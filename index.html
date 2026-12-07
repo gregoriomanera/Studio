@@ -375,6 +375,14 @@ body:not([data-tab=home]) header .inst{display:none}
 body:not([data-tab=home]) header .back{display:inline-flex}
 @media(min-width:601px){body:not([data-tab=home]) header .back{margin-bottom:8px}}
 @media(max-width:600px){body:not([data-tab=home]) header .wrap{justify-content:flex-start}.back{font-size:14px;min-height:38px;padding:5px 12px 5px 8px}body:not([data-tab=home]) header h1{overflow:hidden;text-overflow:ellipsis}}
+.navb{display:none;gap:6px;flex:0 0 auto}
+body:not([data-tab=home]) header .navb{display:inline-flex}
+body:not([data-tab=home]) header.band{position:sticky;top:0;z-index:25;box-shadow:0 2px 10px rgba(0,0,0,.10)}
+.homeb span[aria-hidden]{font-size:18px;line-height:1}
+@media(min-width:601px){body:not([data-tab=home]) header .navb{margin-bottom:8px}body:not([data-tab=home]) header .back{margin-bottom:0}}
+@media(max-width:600px){.homeb .ht{display:none}.homeb{padding:5px 11px}body:not([data-tab=home]) header h1{min-width:0;flex:1}}
+@media(max-width:380px){body:not([data-tab=home]) header h1{font-size:15px}}
+@media(min-width:601px){body:not([data-tab=home]) header.band{padding-top:12px;padding-bottom:12px}body:not([data-tab=home]) header .wrap{display:flex;align-items:center;gap:14px;min-height:44px}body:not([data-tab=home]) header .navb{margin:0}body:not([data-tab=home]) header h1{margin:0;font-size:20px}body:not([data-tab=home]) header .trial{display:none}}
 </style>
 </head>
 <body>
@@ -383,7 +391,7 @@ body:not([data-tab=home]) header .back{display:inline-flex}
     <button type="button" class="sbtn" id="sOpen" aria-label="Cerca nel sito" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
     <div class="sbox"><label for="q" class="sr">Cerca nel sito</label><input id="q" type="search" placeholder="Cerca: 730, cartelle, successione…" autocomplete="off" enterkeyhint="search" aria-controls="qres"><button type="button" class="sx" id="sClose" aria-label="Chiudi ricerca">✕</button><ul id="qres" role="listbox"></ul></div>
   </div>
-  <button type="button" class="back" id="backBtn" aria-label="Torna alla pagina precedente">‹ Indietro</button>
+  <div class="navb"><button type="button" class="back" id="backBtn" aria-label="Torna alla pagina precedente">‹ Indietro</button><button type="button" class="back homeb" data-go="home" aria-label="Vai alla Home"><span aria-hidden="true">⌂</span><span class="ht"> Home</span></button></div>
   <h1>Studio in Tasca</h1>
   <p class="tagline">Fisco, INPS, previdenza, risparmio e casa: a portata di mano.</p>
   <p class="lead">Il punto di partenza unico: scegli l'area che ti interessa e arrivi subito al servizio giusto, con le guide passo passo e il professionista a portata di mano.</p>
@@ -405,7 +413,7 @@ body:not([data-tab=home]) header .back{display:inline-flex}
   </div>
   <p class="orarea"><span>oppure scegli un'area</span></p>
   <div class="hub" id="homeCards"></div>
-  <p class="hint">Le stesse aree e casistiche sono sempre nelle righe in basso.</p>
+  <p class="hint">Le stesse aree sono sempre nella riga in basso.</p>
   <div class="priv"><b>I tuoi dati restano sul tuo dispositivo:</b> nulla viene raccolto o inviato. <a href="https://docs.google.com/document/d/1tCX9qUh1WIACFQMeDKVT9g3KJIB7875NK7gin99Y2_k/view" target="_blank" rel="noopener">Dati e privacy</a> · <button class="lnk" type="button" id="wipe">Cancella i dati salvati su questo dispositivo</button> <span class="pv" id="wipeMsg" aria-live="polite"></span></div>
   <div class="prof" id="profHome"></div>
   <div class="note"><b>Cosa ti serve per accedere:</b> CIE (Carta d'Identità Elettronica) con PIN e app CieID sullo smartphone, oppure SPID di livello 2. Per i servizi INPS e Agenzia delle Entrate bastano entrambi.</div>
@@ -414,7 +422,7 @@ body:not([data-tab=home]) header .back{display:inline-flex}
 
 <section class="sec" id="s-tutorial" role="tabpanel">
   <h2>Tutorial</h2>
-  <p class="lead">Guide testuali passo passo per ogni area e ogni attività, su Google Docs in sola lettura. I video arriveranno accanto a ciascuna guida.</p>
+  <p class="lead">Guide passo passo in PDF per ogni area e ogni attività, facili da leggere anche sul telefono: indice cliccabile e segnalibri per andare subito alla sezione che ti serve. I video arriveranno accanto a ciascuna guida.</p>
   <p><a class="btn alt" id="tutAll" target="_blank" rel="noopener">Apri la cartella dei tutorial su Drive</a></p>
   <div id="tutList"></div>
 </section>
@@ -520,7 +528,6 @@ body:not([data-tab=home]) header .back{display:inline-flex}
   <p style="margin-top:18px"><button class="btn alt" type="button" id="subClose">Chiudi</button></p>
 </div></div>
 <div class="dock">
-  <nav class="areas casi-nav" aria-label="Casistiche"><div class="dk"><span class="lg">Casistiche ›</span><span class="sh">Casi</span></div><div class="row"><button type="button" class="sc" data-sc="-1" aria-label="Scorri a sinistra">‹</button><div class="tabs" id="casiBar"></div><button type="button" class="sc" data-sc="1" aria-label="Scorri a destra">›</button></div></nav>
   <nav class="areas" aria-label="Aree di interesse"><div class="dk"><span class="lg">Aree di interesse ›</span><span class="sh">Aree</span></div><div class="row"><button type="button" class="sc" data-sc="-1" aria-label="Scorri a sinistra">‹</button><div class="tabs" role="tablist" id="tabs"></div><button type="button" class="sc" data-sc="1" aria-label="Scorri a destra">›</button></div></nav>
   <nav class="mbar" id="mbar" aria-label="Ti serve aiuto? Contatta il professionista"></nav>
 </div>
@@ -735,8 +742,10 @@ const TUTS = [[1, "accesso", "Accedere con SPID o CIE ai servizi online", "1Ch_d
  [19, "app", "Organizzare Google Drive con le cartelle e la regola dei nomi", "1GScdcDhibtP5pEESiYfQj2Gk1dLgO8Dal3nh3kXNhfk", ""],
  [20, "app", "Prova gratuita, abbonamento e circolari per categoria", "1JX9Kdy5ZiwkKa8xcZuXxpH_bfCAbNR0bOyBjCh-nXy4", ""]];
 const TUT_AREA = {accesso:'Per iniziare', fiscale:'Fiscale', previdenziale:'Previdenziale', complementare:'Previdenza complementare', finanziari:'Servizi finanziari', immobiliare:'Immobiliare', riscossione:'Riscossione e cartelle', app:"Usare l'app"};
-const tutItem = t => `<li><a href="https://docs.google.com/document/d/${esc(t[3])}/view" target="_blank" rel="noopener"><b>${String(t[0]).padStart(2,'0')}</b> · ${esc(t[2])}</a>${t[4] ? ` <a class="vid" href="${esc(t[4])}" target="_blank" rel="noopener">▶ Video</a>` : ' <span class="soon">video in arrivo</span>'}</li>`;
-const tutBox = area => `<div class="tutbox"><b>Tutorial passo passo</b><ul>${TUTS.filter(t=>t[1]===area || (t[1]==='accesso')).map(tutItem).join('')}</ul><p class="pv" style="margin:4px 0 0">Si aprono su Google Docs in sola lettura. <a href="#tutorial">Tutti i tutorial</a></p></div>`;
+const TUT_PDF = {1:'01_ACC',2:'02_FIS1',3:'03_FIS2',4:'04_FIS3',5:'05_PRE1',6:'06_PRE2',7:'07_PRE3',8:'08_COM1',9:'09_COM2',10:'10_COM3',11:'11_FIN1',12:'12_FIN2',13:'13_FIN3',14:'14_IMM1',15:'15_IMM2',16:'16_IMM3',19:'19_APP3',20:'20_APP4',21:'21_IMM4',22:'22_RIS1'};
+const tutUrl = t => TUT_PDF[t[0]] ? `tutorial/${TUT_PDF[t[0]]}.pdf` : `https://docs.google.com/document/d/${t[3]}/view`;
+const tutItem = t => `<li><a href="${esc(tutUrl(t))}" target="_blank" rel="noopener"><b>${String(t[0]).padStart(2,'0')}</b> · ${esc(t[2])}</a>${t[4] ? ` <a class="vid" href="${esc(t[4])}" target="_blank" rel="noopener">▶ Video</a>` : ' <span class="soon">video in arrivo</span>'}</li>`;
+const tutBox = area => `<div class="tutbox"><b>Tutorial passo passo</b><ul>${TUTS.filter(t=>t[1]===area || (t[1]==='accesso')).map(tutItem).join('')}</ul><p class="pv" style="margin:4px 0 0">Si aprono in PDF, con indice e segnalibri per andare subito alla sezione che ti serve. <a href="#tutorial">Tutti i tutorial</a></p></div>`;
 const TABS = [['home','Home'],['tutorial','Tutorial'],...AREAS.map(a=>[a.id,a.name]),['incarico','Preventivo'],['archivio','Archivio Drive']];
 const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store = {get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -828,7 +837,7 @@ TABS.push(['casi','Casistiche'], ...CASI.map(c=>['caso-'+c.id, c.n]));
 
 document.getElementById('homeCasi').innerHTML = CASI.map(c=>`<button type="button" class="chip" data-go="caso-${c.id}"><span aria-hidden="true">${c.ic}</span> ${esc(c.n)}</button>`).join('') + `<button type="button" class="chip all" data-go="casi">Tutte le casistiche ›</button>`;
 const tutLink = n => { const t = TUTS.find(x=>x[0]===n); return t ? `<li><a href="https://docs.google.com/document/d/${esc(t[3])}/view" target="_blank" rel="noopener">Tutorial ${String(n).padStart(2,'0')} · ${esc(t[2])}</a></li>` : ''; };
-document.getElementById('casiBar').innerHTML = CASI.map(c=>`<button type="button" role="tab" id="t-caso-${c.id}" data-tab="caso-${c.id}">${c.ic} ${esc(c.n)}</button>`).join('');
+if(document.getElementById('casiBar')) document.getElementById('casiBar').innerHTML = CASI.map(c=>`<button type="button" role="tab" id="t-caso-${c.id}" data-tab="caso-${c.id}">${c.ic} ${esc(c.n)}</button>`).join('');
 document.getElementById('areas').insertAdjacentHTML('beforeend', `
 <section class="sec" id="s-casi" role="tabpanel">
   <h2>Casistiche</h2>
@@ -863,7 +872,7 @@ AREAS.forEach(a=>{
   (PRO[a.id]||[]).forEach(x=>IDX.push({t:x, s:'Servizio del commercialista · '+a.name, k:x, act:()=>{ go(a.id); setTimeout(()=>document.querySelector('[data-pro="'+a.id+'"]').click(),80); }, w:1}));
 });
 CASI.forEach(c=>IDX.push({t:c.ic+' '+c.n, s:'Casistica', k:[c.n,c.d,c.pro.join(' '),c.tu.join(' '),KW[c.id]||''].join(' '), act:()=>go('caso-'+c.id), w:2}));
-TUTS.forEach(t=>IDX.push({t:'Tutorial '+String(t[0]).padStart(2,'0')+' · '+t[2], s:'Guida passo passo (si apre su Google Docs)', k:t[2]+' tutorial guida', act:()=>window.open('https://docs.google.com/document/d/'+t[3]+'/view','_blank','noopener'), w:2}));
+TUTS.forEach(t=>IDX.push({t:'Tutorial '+String(t[0]).padStart(2,'0')+' · '+t[2], s:'Guida passo passo in PDF', k:t[2]+' tutorial guida pdf', act:()=>{ const a=document.createElement('a'); a.href=tutUrl(t); a.target='_blank'; a.rel='noopener'; document.body.appendChild(a); a.click(); a.remove(); }, w:2}));
 [['Richiesta di preventivo','Gratuita e senza impegno','preventivo costo quanto costa prezzo tariffa incarico affidare pratica conferimento mandato pagamento paypal',()=>go('incarico')],
  ['Credenziali del professionista','Albo, Registro revisori, polizza, PEC','albo iscrizione revisore polizza pec credenziali verifica manera sede indirizzo',()=>document.querySelector('[data-prof]')?.click()],
  ['Contatti: WhatsApp, telefono, email','Barra «Ti serve aiuto?» in fondo','contatti whatsapp telefono email aiuto scrivere chiamare',()=>{ const m=document.getElementById('mbar'); m.classList.add('flash'); setTimeout(()=>m.classList.remove('flash'),1700); }],
