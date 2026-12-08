@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-<meta name="app-version" content="2026-12-08-19">
+<meta name="app-version" content="2026-12-08-20">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#e6f8f2">
@@ -502,6 +502,7 @@ html[data-dev=android] .mbar a.em,html[data-dev=ios] .mbar a.em{min-height:34px 
 .ainote ul.ai3 li.ok b{color:var(--aqd)}
 .ainote details ul{margin:4px 0 2px;padding-left:1.2em}.ainote li{margin:6px 0;line-height:1.45}
 .verb .ckb{margin:4px 0 0}
+.acts.nxt{margin-top:22px}
 @media(max-width:600px){.ainote{padding:12px 12px;font-size:15px}.ainote .ah{font-size:17px}.ainote ul.ai3 li{font-size:16px}}
 .totop{position:fixed;right:14px;bottom:calc(var(--dockh,64px) + 14px);z-index:40;font:inherit;font-weight:700;font-size:15px;border:1px solid var(--aqd);background:var(--aqd);color:#fff;border-radius:999px;padding:10px 16px;min-height:46px;box-shadow:0 4px 14px rgba(0,0,0,.18);cursor:pointer;opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s}
 .totop.show{opacity:1;transform:none}
@@ -874,7 +875,7 @@ const HUB = [
 if(!SUPPORT_ON) HUB.splice(HUB.findIndex(h=>h[0]==='sostieni'),1);
 document.getElementById('homeCards').innerHTML = HUB.map(([id,ic,n,d])=>`<button type="button" class="hubb" ${id==='sub'?'data-sub':`data-go="${id}"`}><span class="ic" aria-hidden="true">${ic}</span><b>${esc(n)}</b><small>${esc(d)}</small></button>`).join('');
 
-document.getElementById('areas').innerHTML = AREAS.map(a=>`
+document.getElementById('areas').innerHTML = AREAS.map((a,i)=>`
 <section class="sec" id="s-${a.id}" role="tabpanel">
   <h2>${esc(a.name)}</h2>
   <p class="lead">${esc(a.intro)}</p>
@@ -883,6 +884,7 @@ document.getElementById('areas').innerHTML = AREAS.map(a=>`
   <div class="grid">${a.links.map(([t,u,d])=>`<a class="card lk" href="${esc(u)}" target="_blank" rel="noopener"><b>${esc(t)} ↗</b><p>${esc(d||'')}</p></a>`).join('')}</div>
   ${tutBox(a.id)}
   <div id="pro-${a.id}" tabindex="-1">${proBox(a.id)}</div>
+  ${(()=>{ const nx=AREAS[(i+1)%AREAS.length]; return `<p class="acts nxt"><button class="btn alt" type="button" data-go="${nx.id}">Area successiva: ${esc(nx.name)} ›</button><button class="btn alt" type="button" data-go="casi">Parti dalla tua situazione: le casistiche</button></p>`; })()}
 </section>`).join('');
 document.addEventListener('click', e=>{ const b = e.target.closest('[data-pro]'); if(!b) return; e.stopImmediatePropagation(); const t = document.getElementById('pro-'+b.dataset.pro); t.focus({preventScroll:true}); window.scrollTo({top: t.getBoundingClientRect().top + window.scrollY - 70, behavior:'smooth'}); });
 
@@ -1065,7 +1067,7 @@ document.getElementById('areas').insertAdjacentHTML('beforeend', `
   <h2>Casistiche</h2>
   <p class="lead">Le situazioni della vita raramente stanno in un'area sola. Scegli la tua: vedi quali aree sono coinvolte, cosa puoi fare da solo e come il commercialista tiene insieme tutto.</p>
   <div class="grid casi-grid">${CASI.map(c=>`<button type="button" class="card" data-go="caso-${c.id}"><b>${c.ic} ${esc(c.n)}</b><p>${esc(c.d)}</p><small>${c.aree.map(a=>esc(AREA_NAME[a])).join(' · ')}</small></button>`).join('')}</div>
-</section>` + CASI.map(c=>`
+</section>` + CASI.map((c,i)=>`
 <section class="sec caso" id="s-caso-${c.id}" role="tabpanel">
   <h2>${c.ic} ${esc(c.n)}</h2>
   <p class="lead">${esc(c.d)}</p>
@@ -1084,7 +1086,7 @@ document.getElementById('areas').insertAdjacentHTML('beforeend', `
   ${c.resp?`<div class="resp"><b>Perché affidarsi a un professionista che se ne assume la responsabilità</b><p>${esc(c.resp)}</p><p class="rg">Con l'incarico scritto il commercialista risponde personalmente del proprio lavoro: è iscritto all'Albo, segue il codice deontologico e la formazione obbligatoria ed è coperto da polizza di responsabilità civile professionale. Chi si arrangia da solo, o si affida a chi non risponde di nulla, sopporta da sé le conseguenze degli errori.</p></div>`:''}
   <p class="integ"><b>Un solo punto di riferimento.</b> Quando una situazione tocca più aree, il commercialista mette insieme fisco, previdenza, finanza e immobili, individua le priorità e coordina gli altri professionisti necessari (notaio, avvocato, tecnico, banca), così non devi farlo tu.</p>
   ${riskBox()}
-  <p class="acts" id="cf-prev-${c.id}"><button class="btn" type="button" data-go="incarico">📩 Chiedi un preventivo senza impegno</button><button class="btn alt" type="button" data-go="casi">Tutte le casistiche</button></p>
+  <p class="acts" id="cf-prev-${c.id}"><button class="btn" type="button" data-go="incarico">📩 Chiedi un preventivo senza impegno</button><button class="btn alt" type="button" data-go="caso-${CASI[(i+1)%CASI.length].id}">Successiva: ${CASI[(i+1)%CASI.length].ic} ${esc(CASI[(i+1)%CASI.length].n)} ›</button><button class="btn alt" type="button" data-go="casi">Tutte le casistiche</button></p>
   <p class="f">Chiedere informazioni o un preventivo <b class="kg">non ti impegna</b>. Il preventivo ti fa conoscere il <b class="kg">progetto di prestazione</b> e la protezione che ti offre: oltre ai vantaggi economici, la <b class="kg">serenità di essere assistito da uno specialista qualificato</b>. Confronta tutto questo con il costo, per prendere una <b class="kg">decisione serena, consapevole e informata</b>. L'eventuale incarico decorre solo dalla <b class="kg">conferma scritta</b> del cliente e del professionista, che da quel momento se ne assume la responsabilità.</p>${profLine()}
 </section>`).join(''));
 
@@ -1170,6 +1172,15 @@ document.querySelectorAll('.dock .row').forEach(row=>{
  document.addEventListener('click',e=>{if(e.target.closest('[data-tab]:not(body),[data-go]'))document.body.classList.remove('dock-min');},true);
 }
 
+// Quando apri un elenco, la pagina scorre quanto basta per mostrarlo (sotto le barre fisse, sopra «Ti serve aiuto?»)
+function visBounds(){ let top=0; const hd=document.querySelector('header'); if(hd) top=Math.max(0,hd.getBoundingClientRect().bottom);
+  const j=document.querySelector('.sec.on .jump'); if(j){ const r=j.getBoundingClientRect(); if(r.top<=top+4 && r.bottom>top) top=r.bottom; }
+  let bot=innerHeight; const d=document.querySelector('.dock'); if(d){ const r=d.getBoundingClientRect(); if(r.height && r.top<innerHeight) bot=r.top; }
+  return [top,bot]; }
+function reveal(el, head){ requestAnimationFrame(()=>requestAnimationFrame(()=>{ const r=el.getBoundingClientRect(), h=(head||el).getBoundingClientRect(), [top,bot]=visBounds();
+  if(r.bottom <= bot-8) return; const d=Math.min(r.bottom-(bot-16), h.top-(top+10)); if(d>4) window.scrollBy({top:d, behavior:'smooth'}); })); }
+{ let byUser=0; document.addEventListener('click',e=>{ if(e.target.closest('summary')) byUser=Date.now(); },true);
+  document.addEventListener('toggle',e=>{ const d=e.target; if(d.tagName!=='DETAILS' || !d.open || Date.now()-byUser>1500) return; reveal(d, d.querySelector('summary')); },true); }
 // Fila di pulsanti «Vai a»: sfuma a destra finché c'è altro da scorrere
 {const f=j=>j.classList.toggle('more', j.scrollLeft+j.clientWidth < j.scrollWidth-4);
  document.querySelectorAll('.jump').forEach(j=>{ j.addEventListener('scroll',()=>f(j),{passive:true}); });
