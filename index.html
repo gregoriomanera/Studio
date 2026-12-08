@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-<meta name="app-version" content="2026-12-08-25">
+<meta name="app-version" content="2026-12-08-26">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#e6f8f2">
@@ -460,6 +460,18 @@ ol.cond li{margin:6px 0;text-align:justify}
 .orh{scroll-margin-top:120px}.orisk{border:1px solid light-dark(#f3d48a,#6b5320);border-left:5px solid #f0b429;background:light-dark(#fff7e6,#3a2f17);border-radius:0 12px 12px 0;padding:10px 14px;margin:6px 0 14px}
 .orisk p{margin:0 0 8px;text-align:justify;hyphens:auto;-webkit-hyphens:auto;line-height:1.5}.orisk .btn{margin:0}
 
+details.more{margin:8px 0 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);max-width:820px}
+details.more>summary{padding:10px 12px;min-height:44px;font-weight:700;color:var(--aqd);font-size:15px;line-height:1.3}
+details.more>.mb{padding:0 12px 10px}
+details.more>.mb>ul{margin-top:0}
+details.more>.mb>p:first-child{margin-top:0}
+details.more.resp{border:2px solid var(--y);background:var(--aql);border-radius:14px;margin:14px 0}
+details.more.resp .rg{font-size:.92em;color:var(--mut)}
+details.more.mm{margin:6px 0 0;background:transparent}
+details.more.mf{margin-top:4px}
+/* Sul sito pubblicato: riga libera sotto la barra in basso, dove si posiziona il riquadro «Powered by Netlify» senza coprire i contatti */
+html.hostpad .dock::after{content:'';display:block;height:calc(40px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}
+html.hostpad .mbar{padding-bottom:0}
 /* Frecce di approfondimento: cerchio pieno ben visibile in tutta l'app */
 details:not(.ainote):not(.betainfo)>summary{list-style:none;display:flex;align-items:center;gap:10px;cursor:pointer}
 details:not(.ainote):not(.betainfo)>summary::-webkit-details-marker{display:none}
@@ -468,6 +480,7 @@ details:not(.ainote):not(.betainfo)[open]>summary::after{transform:rotate(180deg
 details:not(.ainote):not(.betainfo)>summary:hover::after,details:not(.ainote):not(.betainfo)>summary:focus-visible::after{background-color:#0b5e4d}
 .ainote>summary:hover::after,.ainote>summary:focus-visible::after{background-color:#6252c4}
 </style>
+<script>if(!/(^|\.)(claude\.ai|claudeusercontent\.com|claude\.site)$|^(localhost|127\.0\.0\.1)$/.test(location.hostname)) document.documentElement.classList.add('hostpad');</script>
 <script>
 // Riconosce il dispositivo: android, ios (iPhone/iPad) o desktop (computer)
 window.DEV = (()=>{ const ua=navigator.userAgent;
@@ -545,7 +558,7 @@ header .inst{margin-top:10px}header .inst .btn{min-height:40px;padding:6px 14px;
 .acts.nxt{margin-top:22px}
 @media(max-width:600px){.ainote{padding:9px 12px;font-size:15px}.ainote .ah{font-size:15.5px}.ainote>summary small{font-size:13px}.ainote ul.ai3 li{font-size:16px}}
 .vms{display:none}
-.bs{display:none}@media(min-width:601px){.betainfo .bl{display:none}.betainfo .bs{display:inline}body[data-tab=home] header .tagline{display:inline-block;margin:0 8px 6px 0;vertical-align:middle;font-size:16.5px !important}body[data-tab=home] header .betainfo{display:inline-block;vertical-align:middle;margin:0 0 6px}body[data-tab=home] header .betainfo[open]{display:block}}
+.bs{display:none}@media(min-width:601px){body[data-tab=home] header .free{font-size:15.5px !important;padding:8px 14px !important}html.hostpad .dock::after{height:32px}.betainfo .bl{display:none}.betainfo .bs{display:inline}body[data-tab=home] header .tagline{display:inline-block;margin:0 8px 6px 0;vertical-align:middle;font-size:16.5px !important}body[data-tab=home] header .betainfo{display:inline-block;vertical-align:middle;margin:0 0 6px}body[data-tab=home] header .betainfo[open]{display:block}}
 @media(max-width:600px){.ainote>summary small{display:none}.vml{display:none}.vms{display:inline}header .free .vmob{font-size:13.5px}.betainfo>summary{font-size:14px;min-height:32px}}
 .totop{position:fixed;right:14px;bottom:calc(var(--dockh,64px) + 14px);z-index:40;font:inherit;font-weight:700;font-size:15px;border:1px solid var(--aqd);background:var(--aqd);color:#fff;border-radius:999px;padding:10px 16px;min-height:46px;box-shadow:0 4px 14px rgba(0,0,0,.18);cursor:pointer;opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s}
 .totop.show{opacity:1;transform:none}
@@ -723,11 +736,13 @@ html.pwa .ubtn.spin span{display:inline-block;animation:uspin 1s linear infinite
   <ul class="tc ok">
     <li><b>Crittografia</b><span>File cifrati durante l'invio e sul server. Meglio se la crittografia è end-to-end («a conoscenza zero»): la chiave ce l'hai solo tu e nemmeno il fornitore può leggere i file.</span></li>
     <li><b>Conforme al GDPR</b><span>Il fornitore dichiara di trattare i dati secondo il Regolamento UE 2016/679, con server nell'Unione Europea o garanzie adeguate se i dati escono dall'UE.</span></li>
+  </ul>
+  <details class="more"><summary>Vedi le altre 4 caratteristiche da controllare</summary><div class="mb"><ul class="tc ok">
     <li><b>Accesso protetto</b><span>Password robusta e diversa da tutte le altre, verifica in due passaggi con codice o app sul telefono.</span></li>
     <li><b>Condivisione controllata</b><span>Condividi solo il singolo file o la singola cartella, con scadenza se possibile, e togli l'accesso quando non serve più. Mai link aperti a chiunque.</span></li>
     <li><b>Copia di sicurezza</b><span>Una seconda copia, per esempio su un disco esterno cifrato, per non perdere tutto.</span></li>
     <li><b>Versioni e cestino</b><span>Per recuperare un file cancellato o modificato per errore.</span></li>
-  </ul>
+  </ul></div></details>
   <ul class="tc wa">
     <li>I servizi cloud gratuiti di uso comune proteggono i file, ma la chiave la tiene il fornitore. Per documenti sanitari, di identità o molto riservati scegli un servizio con crittografia end-to-end, oppure cifra il file prima di caricarlo.</li>
     <li>Non mandare documenti d'identità o sanitari via chat o email non protetta: per scambiarli con il professionista concordate insieme un canale sicuro.</li>
@@ -865,9 +880,13 @@ const contactRow = id => {
   return `<div class="ct">${wa}<a class="ml" href="tel:${esc(CONTACT.tel)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>Chiama</a><a class="ml" href="mailto:${esc(CONTACT.email)}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(msg)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Scrivi una email</a><button class="cp" type="button" data-copy="${esc(CONTACT.email)}">Copia indirizzo</button></div>
   <div class="addr">Email: ${esc(CONTACT.email)} · Telefono: <a href="tel:${esc(CONTACT.tel)}">${esc(CONTACT.telShow)}</a>${CONTACT.wa ? ` · WhatsApp: ${esc(CONTACT.waShow)}` : ''}</div>`;
 };
+// Riquadri «approfondisci»: il testo essenziale resta visibile, il resto si apre solo se serve
+const moreBox = (sum, html, cls='') => `<details class="more${cls?' '+cls:''}"><summary>${sum}</summary><div class="mb">${html}</div></details>`;
+const firstN = (items, n, mk, sumFn) => items.length <= n+1 ? mk(items) : mk(items.slice(0,n)) + moreBox(sumFn(items.length-n), mk(items.slice(n)));
+const PREV_MORE = () => moreBox('Come funziona il preventivo e quando nasce l\'incarico', `<p>Il preventivo ti fa conoscere il <b class="kg">progetto di prestazione</b> e la protezione che ti offre: oltre ai vantaggi economici, la <b class="kg">serenità di essere assistito da uno specialista qualificato</b>. Confronta tutto questo con il costo, per prendere una <b class="kg">decisione serena, consapevole e informata</b>. L'eventuale incarico decorre solo dalla <b class="kg">conferma scritta</b> del cliente e del professionista, che da quel momento se ne assume la responsabilità.</p>`, 'mf');
 const proBox = id => `<aside class="pro" aria-label="Consulenza e assistenza"><b class="h">Servizi del commercialista</b>
-  <ul>${PRO[id].map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
-  <p class="f">Chiedere informazioni o un preventivo <b class="kg">non ti impegna</b>. Il preventivo ti fa conoscere il <b class="kg">progetto di prestazione</b> e la protezione che ti offre: oltre ai vantaggi economici, la <b class="kg">serenità di essere assistito da uno specialista qualificato</b>. Confronta tutto questo con il costo, per prendere una <b class="kg">decisione serena, consapevole e informata</b>. L'eventuale incarico decorre solo dalla <b class="kg">conferma scritta</b> del cliente e del professionista, che da quel momento se ne assume la responsabilità. <a href="#incarico">Chiedi un preventivo</a> o usa la barra «Ti serve aiuto?».</p>${profLine()}</aside>`;
+  ${firstN(PRO[id], 3, a=>`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`, k=>`Vedi tutti i servizi (altri ${k})`)}
+  <p class="f">Chiedere informazioni o un preventivo <b class="kg">non ti impegna</b>. <a href="#incarico">Chiedi un preventivo</a> o usa la barra «Ti serve aiuto?».</p>${PREV_MORE()}${profLine()}</aside>`;
 // [numero, area, titolo, id Google Doc, link video (da aggiungere dopo la registrazione con OBS)]
 const TUTS = [[1, "accesso", "Accedere con SPID o CIE ai servizi online", "1Ch_dsAKoI2NuHHbj-simdLYaJ3Xo-c34h-9vEbGDp1E", ""],
  [2, "fiscale", "Scaricare e controllare la dichiarazione precompilata", "1QGlN7VivBKuQObaaY_d9ZaqsBsOp57AFP3TLq8iP0xw", ""],
@@ -1026,8 +1045,8 @@ const RISK_TXT = "Oltre a quelli indicati possono esserci altri rischi, legati a
 const riskBox = id => `<h3 class="orh"${id?` id="${id}"`:''}>🔎 Altri rischi da valutare</h3><div class="orisk"><p>${esc(RISK_TXT)}</p><button class="btn alt" type="button" data-go="incarico">Chiedi un parere senza impegno</button></div>`;
 const mindBox = intro => `<div class="mind"><b class="mh">🧭 Prima di partire: come porsi</b>
   <p>${esc(intro)}</p>
-  <p>Prima di prendere decisioni, condividere dati o assumere impegni, prenditi il tempo per avere <b>tutta la documentazione, tutti i dati e tutti gli elementi</b> che servono per una scelta consapevole. Se è difficile, fatti aiutare da una persona di fiducia oppure, quando ci sono aspetti tecnici, dal professionista di fiducia.</p>
-  <p class="mf">Se ti senti in difficoltà non restare solo: un professionista che conosce la materia può aiutarti a mettere ordine e accompagnarti nel percorso. Chiedere non ti impegna.</p></div>`;
+  ${moreBox('Come prepararti prima di decidere', `<p>Prima di prendere decisioni, condividere dati o assumere impegni, prenditi il tempo per avere <b>tutta la documentazione, tutti i dati e tutti gli elementi</b> che servono per una scelta consapevole. Se è difficile, fatti aiutare da una persona di fiducia oppure, quando ci sono aspetti tecnici, dal professionista di fiducia.</p>
+  <p class="mf">Se ti senti in difficoltà non restare solo: un professionista che conosce la materia può aiutarti a mettere ordine e accompagnarti nel percorso. Chiedere non ti impegna.</p>`, 'mm')}</div>`;
 // Tutorial dentro l'app: una pagina per guida, con checklist PDF da stampare
 const tutCard = (cls, items, fn) => `<ul class="tc ${cls}">${items.map(x=>`<li>${fn(x)}</li>`).join('')}</ul>`;
 const tSplit = x => { const m = x.match(/^([^:;()]{3,60}):\s+(.*)$/); return m ? `<b>${esc(m[1])}</b><span>${esc(m[2])}</span>` : esc(x); };
@@ -1050,9 +1069,9 @@ document.getElementById('tutPages').innerHTML = TUTSEC.map((t,k)=>{ const n=t[0]
   ${d.arch?`<h3 id="tp-arch-${n}">📁 Dove archiviarlo</h3><p>Cartella di Google Drive <b>${esc(d.arch[0])}</b>; nome del file: data, cognome, sigla.</p>${tutCard('fi', d.arch[1], ([sg,ds])=>`<b>${esc(ds)}</b><span class="fn">${esc(d.arch[0])}_20260315_Rossi_${esc(sg)}.pdf</span>`)}`:''}
   <h3 id="tp-att-${n}">⚠️ Attenzione</h3>${tutCard('wa', d.att, esc)}
   ${d.links.length?`<h3 id="tp-link-${n}">🔗 Link ufficiali</h3>${tutCard('lk', d.links, ([l,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener"><b>${esc(l)} ↗</b></a><span>${esc(u.replace(/^https?:\/\/(www\.)?/,'').split('/')[0])}</span>`)}`:''}
-  <h3 id="tp-pro-${n}">🤝 Come può aiutarti il commercialista</h3>${tutCard('ok', d.pros, esc)}
+  <h3 id="tp-pro-${n}">🤝 Come può aiutarti il commercialista</h3>${firstN(d.pros, 3, a=>tutCard('ok', a, esc), k=>`Vedi le altre ${k} attività`)}
   ${riskBox('tp-risk-'+n)}
-  <p class="hint">Chiedere informazioni o un preventivo <b class="kg">non impegna</b>: scrivi o chiama dalla barra «Ti serve aiuto?» in basso. Il preventivo ti fa conoscere il <b class="kg">progetto di prestazione</b> e la protezione che ti offre: oltre ai vantaggi economici, la <b class="kg">serenità di essere assistito da uno specialista qualificato</b>. Confronta tutto questo con il costo, per prendere una <b class="kg">decisione serena, consapevole e informata</b>.</p>
+  <p class="hint">Chiedere informazioni o un preventivo <b class="kg">non impegna</b>: scrivi o chiama dalla barra «Ti serve aiuto?» in basso.</p>${PREV_MORE()}
   <div class="tnav">${nx?`<button type="button" class="btn" data-go="tut-${nx[0]}">Tutorial successivo: ${esc(nx[2])} ›</button>`:''}${AREA_NAME[t[1]]?`<button type="button" class="btn alt" data-go="${t[1]}">Vai all'area ${esc(AREA_NAME[t[1]])}</button>`:''}<button type="button" class="btn alt" data-go="tutorial">‹ Tutti i tutorial</button></div>
 </section>`; }).join('');
 // Scarico della checklist: funziona nell'anteprima di Claude, su Android e su iPhone
@@ -1134,14 +1153,14 @@ document.getElementById('areas').insertAdjacentHTML('beforeend', `
   ${verBox(c.id)}
   ${c.tut.some(n=>TUTS.some(x=>x[0]===n)) ? `<h3 id="cf-tut-${c.id}">📘 Tutorial utili</h3><ul class="tutl">${c.tut.map(tutLink).join('')}</ul>` : ''}
   <h3 id="cf-err-${c.id}">⚠️ Errori frequenti e rischi</h3>
-  <ul class="risk">${(c.err||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+  ${firstN(c.err||[], 2, a=>`<ul class="risk">${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`, k=>`Vedi gli altri ${k} errori da evitare`)}
   <h3 id="cf-pro-${c.id}">🤝 Come ti aiuta il commercialista</h3>
   <ul class="prol">${c.pro.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
-  ${c.resp?`<div class="resp"><b>Perché affidarsi a un professionista che se ne assume la responsabilità</b><p>${esc(c.resp)}</p><p class="rg">Con l'incarico scritto il commercialista risponde personalmente del proprio lavoro: è iscritto all'Albo, segue il codice deontologico e la formazione obbligatoria ed è coperto da polizza di responsabilità civile professionale. Chi si arrangia da solo, o si affida a chi non risponde di nulla, sopporta da sé le conseguenze degli errori.</p></div>`:''}
+  ${c.resp?`<details class="more resp"><summary>Perché affidarsi a un professionista che se ne assume la responsabilità</summary><div class="mb"><p>${esc(c.resp)}</p><p class="rg">Con l'incarico scritto il commercialista risponde personalmente del proprio lavoro: è iscritto all'Albo, segue il codice deontologico e la formazione obbligatoria ed è coperto da polizza di responsabilità civile professionale. Chi si arrangia da solo, o si affida a chi non risponde di nulla, sopporta da sé le conseguenze degli errori.</p></div></details>`:''}
   <p class="integ"><b>Un solo punto di riferimento.</b> Quando una situazione tocca più aree, il commercialista mette insieme fisco, previdenza, finanza e immobili, individua le priorità e coordina gli altri professionisti necessari (notaio, avvocato, tecnico, banca), così non devi farlo tu.</p>
   ${riskBox()}
   <p class="acts" id="cf-prev-${c.id}"><button class="btn" type="button" data-go="incarico">📩 Chiedi un preventivo senza impegno</button><button class="btn alt" type="button" data-go="caso-${CASI[(i+1)%CASI.length].id}">Successiva: ${CASI[(i+1)%CASI.length].ic} ${esc(CASI[(i+1)%CASI.length].n)} ›</button><button class="btn alt" type="button" data-go="casi">Tutte le casistiche</button></p>
-  <p class="f">Chiedere informazioni o un preventivo <b class="kg">non ti impegna</b>. Il preventivo ti fa conoscere il <b class="kg">progetto di prestazione</b> e la protezione che ti offre: oltre ai vantaggi economici, la <b class="kg">serenità di essere assistito da uno specialista qualificato</b>. Confronta tutto questo con il costo, per prendere una <b class="kg">decisione serena, consapevole e informata</b>. L'eventuale incarico decorre solo dalla <b class="kg">conferma scritta</b> del cliente e del professionista, che da quel momento se ne assume la responsabilità.</p>${profLine()}
+  <p class="f">Chiedere informazioni o un preventivo <b class="kg">non ti impegna</b>.</p>${PREV_MORE()}${profLine()}
 </section>`).join(''));
 
 
