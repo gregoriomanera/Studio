@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-<meta name="app-version" content="2026-12-08-21">
+<meta name="app-version" content="2026-12-08-22">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#e6f8f2">
@@ -36,6 +36,15 @@ header{background:var(--con)}
 .tagline{margin:-4px 0 10px;font-size:18px;font-weight:600;color:var(--aqd)}
 h1{font-size:clamp(30px,4.4vw,44px);line-height:1.12;margin:0 0 14px;font-weight:600;letter-spacing:-.01em;text-wrap:balance}
 .beta{display:inline-block;vertical-align:middle;margin-left:10px;padding:3px 10px;border-radius:999px;background:var(--aqd);color:var(--bg);font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;line-height:1.4;white-space:nowrap}
+.beta{border:0;cursor:pointer;font-family:inherit;line-height:1.3}
+.betainfo{margin:2px 0 4px;max-width:820px}
+.betainfo>summary{display:inline-flex;align-items:center;gap:6px;cursor:pointer;list-style:none;font-size:14.5px;font-weight:700;color:var(--aqd);min-height:34px;padding:2px 12px;border:1px solid var(--aqd);border-radius:999px;background:var(--bg)}
+.betainfo>summary::-webkit-details-marker{display:none}
+.betainfo>summary::after{content:'›';font-size:18px;line-height:1;transition:transform .2s}
+.betainfo[open]>summary::after{transform:rotate(90deg)}
+.betainfo .bi{margin-top:8px;background:var(--bg);border:1px dashed var(--aqd);border-radius:12px;padding:10px 14px;font-size:15.5px;line-height:1.5}
+.betainfo .bi p{margin:4px 0}.betainfo .bi ul{margin:6px 0;padding-left:1.2em}.betainfo .bi li{margin:5px 0}
+body:not([data-tab=home]) header .betainfo{display:none}
 .betanote{margin:14px 0 0;padding:12px 14px;border:1px dashed var(--aqd);border-radius:12px;background:var(--aql);font-size:15.5px}
 .betanote b{color:var(--aqd)}
 h2{font-size:28px;line-height:1.2;margin:0 0 12px;font-weight:600;color:var(--aqd)}
@@ -518,6 +527,9 @@ header .inst{margin-top:10px}header .inst .btn{min-height:40px;padding:6px 14px;
 .verb .ckb{margin:4px 0 0}
 .acts.nxt{margin-top:22px}
 @media(max-width:600px){.ainote{padding:9px 12px;font-size:15px}.ainote .ah{font-size:15.5px}.ainote>summary small{font-size:13px}.ainote ul.ai3 li{font-size:16px}}
+.vms{display:none}
+.bs{display:none}@media(min-width:601px){.betainfo .bl{display:none}.betainfo .bs{display:inline}body[data-tab=home] header .tagline{display:inline-block;margin:0 8px 6px 0;vertical-align:middle;font-size:16.5px !important}body[data-tab=home] header .betainfo{display:inline-block;vertical-align:middle;margin:0 0 6px}body[data-tab=home] header .betainfo[open]{display:block}}
+@media(max-width:600px){.ainote>summary small{display:none}.vml{display:none}.vms{display:inline}header .free .vmob{font-size:13.5px}.betainfo>summary{font-size:14px;min-height:32px}}
 .totop{position:fixed;right:14px;bottom:calc(var(--dockh,64px) + 14px);z-index:40;font:inherit;font-weight:700;font-size:15px;border:1px solid var(--aqd);background:var(--aqd);color:#fff;border-radius:999px;padding:10px 16px;min-height:46px;box-shadow:0 4px 14px rgba(0,0,0,.18);cursor:pointer;opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s}
 .totop.show{opacity:1;transform:none}
 @media(max-width:600px){
@@ -548,10 +560,21 @@ html.pwa .ubtn.spin span{display:inline-block;animation:uspin 1s linear infinite
     <div class="sbox"><label for="q" class="sr">Cerca nel sito</label><input id="q" type="search" placeholder="Cerca: 730, cartelle, successione…" autocomplete="off" enterkeyhint="search" aria-controls="qres"><button type="button" class="sx" id="sClose" aria-label="Chiudi ricerca">✕</button><ul id="qres" role="listbox"></ul></div>
   </div>
   <div class="navb"><button type="button" class="back" id="backBtn" aria-label="Torna alla pagina precedente">‹ Indietro</button><button type="button" class="back homeb" data-go="home" aria-label="Vai alla Home"><span aria-hidden="true">⌂</span><span class="ht"> Home</span></button></div>
-  <h1><span class="brand">Studio in Tasca<span class="beta">beta</span><a class="betafb" href="https://wa.me/393939575178?text=Buongiorno%20Dott.%20Manera%2C%20ho%20una%20segnalazione%20/%20un%20suggerimento%20su%20Studio%20in%20Tasca%3A%20" target="_blank" rel="noopener">💬 Segnalazioni<span class="bfl"> e suggerimenti</span>: WhatsApp <b>+39 393 957 5178</b></a></span><span class="where" id="where"></span></h1>
+  <h1><span class="brand">Studio in Tasca<button type="button" class="beta" data-betainfo aria-label="Versione beta: cosa significa" title="Cosa significa beta?">beta</button><a class="betafb" href="https://wa.me/393939575178?text=Buongiorno%20Dott.%20Manera%2C%20ho%20una%20segnalazione%20/%20un%20suggerimento%20su%20Studio%20in%20Tasca%3A%20" target="_blank" rel="noopener">💬 Segnalazioni<span class="bfl"> e suggerimenti</span>: WhatsApp <b>+39 393 957 5178</b></a></span><span class="where" id="where"></span></h1>
   <p class="tagline">Fisco, INPS, previdenza, risparmio e casa: a portata di mano.</p>
+  <details class="betainfo" id="betaInfo"><summary><span>ℹ️ <span class="bl">Versione beta</span><span class="bs">Beta</span>: cosa significa?</span></summary><div class="bi">
+    <p>«Beta» vuol dire che l'app è <b>in prova</b>, prima della versione definitiva.</p>
+    <ul>
+      <li><b>Si usa già normalmente:</b> sezioni, tutorial e checklist sono completi.</li>
+      <li><b>Viene controllata e migliorata spesso:</b> testi, passaggi e link sono in verifica e possono cambiare.</li>
+      <li><b>Qualche link può non funzionare</b> perché i siti ufficiali cambiano menu e indirizzi.</li>
+      <li><b>Restano informazioni generali, non una consulenza:</b> per il tuo caso serve la verifica di un professionista iscritto all'Albo, con incarico scritto.</li>
+      <li><b>Tienila aggiornata:</b> usa «Controlla aggiornamenti» per avere sempre l'ultima versione.</li>
+    </ul>
+    <p>Hai trovato un errore o hai un'idea? Scrivi su <a href="https://wa.me/393939575178?text=Buongiorno%20Dott.%20Manera%2C%20ho%20una%20segnalazione%20/%20un%20suggerimento%20su%20Studio%20in%20Tasca%3A%20" target="_blank" rel="noopener">WhatsApp al <b>+39 393 957 5178</b></a>: ogni segnalazione aiuta a migliorarla.</p>
+  </div></details>
   <p class="lead">Il punto di partenza unico: scegli l'area che ti interessa e arrivi subito al servizio giusto, con le guide passo passo e il professionista a portata di mano.</p>
-  <span class="free">A cura del Dott. Gregorio Manera, Dottore Commercialista e Revisore Legale in Verona.<span class="ver">✔ Albo dei Dottori Commercialisti e degli Esperti Contabili di Verona, sez. A, n. <b>592A</b> dal 09/03/1992 · <a href="https://verona.commercialisti.it/albo/ricerca-professionista/" target="_blank" rel="noopener">verifica sull'Albo</a><br>✔ Registro dei Revisori Legali (MEF) n. <b>65067</b> dal 13/06/1995 · <a href="https://revisionelegale.rgs.mef.gov.it/area-pubblica/Menu/Revisori-legali-e-Societa-di-Revisione-Legale/Registro-revisori-legali" target="_blank" rel="noopener">verifica nel Registro</a></span><button type="button" class="lnk vmob" data-cred>✔ Iscritto all'Albo e al Registro dei Revisori · vedi le credenziali</button><span class="ni">Informazioni e preventivi sono senza impegno: l'incarico decorre solo dalla conferma scritta del cliente e del professionista.</span></span>
+  <span class="free">A cura del Dott. Gregorio Manera, Dottore Commercialista e Revisore Legale in Verona.<span class="ver">✔ Albo dei Dottori Commercialisti e degli Esperti Contabili di Verona, sez. A, n. <b>592A</b> dal 09/03/1992 · <a href="https://verona.commercialisti.it/albo/ricerca-professionista/" target="_blank" rel="noopener">verifica sull'Albo</a><br>✔ Registro dei Revisori Legali (MEF) n. <b>65067</b> dal 13/06/1995 · <a href="https://revisionelegale.rgs.mef.gov.it/area-pubblica/Menu/Revisori-legali-e-Societa-di-Revisione-Legale/Registro-revisori-legali" target="_blank" rel="noopener">verifica nel Registro</a></span><button type="button" class="lnk vmob" data-cred>✔ Iscritto all'Albo e al Registro dei Revisori<span class="vml"> · vedi le credenziali</span><span class="vms"> · credenziali</span></button><span class="ni">Informazioni e preventivi sono senza impegno: l'incarico decorre solo dalla conferma scritta del cliente e del professionista.</span></span>
   <div class="inst" id="instBox" hidden><button class="btn" type="button" id="instBtn">📲 Installa l'app sul telefono</button><p class="hint" id="instHelp" hidden></p></div>
   <div id="supWrap"><button class="trial sup" type="button" id="trialPill"><i></i><span id="trialTxt">💚 Sostieni Studio in Tasca · 2 € al mese</span></button></div>
 </div></header>
@@ -589,7 +612,6 @@ html.pwa .ubtn.spin span{display:inline-block;animation:uspin 1s linear infinite
   <div class="prof" id="profHome"></div>
   <div class="note"><b>Cosa ti serve per accedere:</b> CIE (Carta d'Identità Elettronica) con PIN e app CieID sullo smartphone, oppure SPID di livello 2. Per i servizi INPS e Agenzia delle Entrate bastano entrambi.</div>
   <div class="note">Questa guida è informativa e non sostituisce la consulenza professionale. Per dubbi sul tuo caso scrivi o chiama dalla barra in basso: chiedere non ti impegna.</div>
-  <p class="betanote"><b>Versione beta (in prova).</b> L'app è completa e utilizzabile, ma è ancora in fase di collaudo: testi, passaggi e link vengono controllati e aggiornati. Se trovi un errore, un passaggio che non torna o un link che non funziona, scrivilo su <a href="https://wa.me/393939575178?text=Buongiorno%20Dott.%20Manera%2C%20ho%20una%20segnalazione%20/%20un%20suggerimento%20su%20Studio%20in%20Tasca%3A%20" target="_blank" rel="noopener">WhatsApp al <b>+39 393 957 5178</b></a>: ogni segnalazione e ogni suggerimento servono a migliorarla.</p>
 </section>
 
 <section class="sec" id="s-tutorial" role="tabpanel">
@@ -1126,6 +1148,7 @@ TUTS.forEach(t=>IDX.push({t:'Tutorial '+String(t[0]).padStart(2,'0')+' · '+t[2]
  ['Archivio documenti','Registro dei documenti e cloud sicuro','archivio documenti registro database conservare quanto tempo cloud sicuro crittografia gdpr privacy',()=>go('archivio')],
  ['Sostieni Studio in Tasca','2 € al mese su Patreon: circolari, scadenze, checklist','sostegno sostieni patreon abbonamento circolari scadenze checklist pagare 2 euro',()=>go('sostieni')],
  ['Aggiornamenti','Controlla se c\'è una nuova versione','aggiornamenti aggiorna versione nuova update',()=>{ go('home'); setTimeout(()=>{const u=document.getElementById('updBox'); if(u){u.scrollIntoView({block:'center'}); u.querySelector('[data-upd]').click();}},80);}],
+ ['Versione beta: cosa significa','App in prova: come segnalare errori e suggerimenti','beta prova versione segnalazioni segnala errore suggerimenti',()=>document.querySelector('[data-betainfo]').click()],
  ['Privacy e dati','Dove restano i tuoi dati','privacy dati gdpr',()=>{ go('home'); setTimeout(()=>{const p=document.querySelector('.priv'); if(p){p.scrollIntoView({block:'center'}); p.classList.add('flash');}},80);}]
 ].filter(([t])=>SUPPORT_ON || t!=='Sostieni Studio in Tasca') // senza Patreon attivo la voce porterebbe a una sezione che non esiste
  .forEach(([t,sub,k,act])=>IDX.push({t, s:sub, k:t+' '+k, act, w:2}));
@@ -1186,6 +1209,8 @@ document.querySelectorAll('.dock .row').forEach(row=>{
  document.addEventListener('click',e=>{if(e.target.closest('[data-tab]:not(body),[data-go]'))document.body.classList.remove('dock-min');},true);
 }
 
+// Il bollino «beta» apre la spiegazione in alto
+document.addEventListener('click',e=>{ if(!e.target.closest('[data-betainfo]')) return; const d=document.getElementById('betaInfo'); if(!d) return; if(document.body.dataset.tab!=='home') go('home'); setTimeout(()=>{ d.open=true; d.scrollIntoView({block:'nearest',behavior:'smooth'}); reveal(d, d.querySelector('summary')); },60); });
 // Quando apri un elenco, la pagina scorre quanto basta per mostrarlo (sotto le barre fisse, sopra «Ti serve aiuto?»)
 function visBounds(){ let top=0; const hd=document.querySelector('header'); if(hd) top=Math.max(0,hd.getBoundingClientRect().bottom);
   const j=document.querySelector('.sec.on .jump'); if(j){ const r=j.getBoundingClientRect(); if(r.top<=top+4 && r.bottom>top) top=r.bottom; }
