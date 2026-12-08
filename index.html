@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-<meta name="app-version" content="2026-12-08-11">
+<meta name="app-version" content="2026-12-08-13">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#e6f8f2">
@@ -452,6 +452,7 @@ window.DEV = (()=>{ const ua=navigator.userAgent;
 window.DEVW = {android:'telefono', ios:'iPhone', desktop:'computer'}[DEV];
 window.DLWHERE = {android:'nei <b>Download</b> del telefono (app <b>File</b>)', ios:'in <b>File</b> › Download', desktop:'nella cartella <b>Download</b> del computer'}[DEV];
 document.documentElement.dataset.dev = DEV;
+if(matchMedia('(display-mode: standalone)').matches || navigator.standalone || /[?&]pwa=1/.test(location.search)) document.documentElement.classList.add('pwa');
 </script>
 <style>
 /* Computer: barra contatti centrata e più ariosa, effetti al passaggio del mouse */
@@ -478,6 +479,14 @@ html[data-dev=android] .mbar a.em,html[data-dev=ios] .mbar a.em{min-height:34px 
 .vg summary::-webkit-details-marker{display:none}.vg summary::before{content:'▸ ';}.vg[open] summary::before{content:'▾ ';}
 .vend{margin:12px 0 0;padding:10px 12px;border-left:4px solid var(--aqd);background:var(--bg);border-radius:8px}
 .kg{color:var(--aqd);font-weight:700}
+.ubtn{display:none}
+.betafb{display:inline-block;vertical-align:middle;margin-left:10px;padding:3px 10px;border-radius:999px;border:1px solid var(--aqd);color:var(--aqd);font-size:13.5px;font-weight:600;line-height:1.4;text-decoration:none;letter-spacing:0}
+.betafb:hover{background:var(--aql)}
+@media(max-width:600px){.betafb{display:table;margin:8px 0 0;font-size:13px}.betafb .bfl{display:none}}
+html.pwa .srch{display:flex;align-items:center;gap:6px}
+html.pwa .ubtn{display:flex;align-items:center;justify-content:center;flex:0 0 auto;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;padding:0;font-size:18px}
+@media(max-width:600px){html.pwa .ubtn{width:38px;height:38px;font-size:16px}}
+html.pwa .ubtn.spin span{display:inline-block;animation:uspin 1s linear infinite}@keyframes uspin{to{transform:rotate(360deg)}}
 .prevv{margin:10px 0 16px;padding:12px 14px;border-left:4px solid var(--aqd);background:var(--aql);border-radius:8px;text-align:justify;hyphens:auto}
 .copied{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:#0f6b5a;color:#fff;padding:10px 16px;border-radius:10px;font-weight:600;z-index:60;box-shadow:0 4px 16px rgba(0,0,0,.2)}
 </style>
@@ -485,11 +494,12 @@ html[data-dev=android] .mbar a.em,html[data-dev=ios] .mbar a.em{min-height:34px 
 <body>
 <header class="band"><div class="wrap">
   <div class="srch" role="search" id="srch">
+    <button type="button" class="ubtn" data-upd aria-label="Controlla aggiornamenti" title="Controlla aggiornamenti"><span aria-hidden="true">🔄</span></button>
     <button type="button" class="sbtn" id="sOpen" aria-label="Cerca nel sito" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
     <div class="sbox"><label for="q" class="sr">Cerca nel sito</label><input id="q" type="search" placeholder="Cerca: 730, cartelle, successione…" autocomplete="off" enterkeyhint="search" aria-controls="qres"><button type="button" class="sx" id="sClose" aria-label="Chiudi ricerca">✕</button><ul id="qres" role="listbox"></ul></div>
   </div>
   <div class="navb"><button type="button" class="back" id="backBtn" aria-label="Torna alla pagina precedente">‹ Indietro</button><button type="button" class="back homeb" data-go="home" aria-label="Vai alla Home"><span aria-hidden="true">⌂</span><span class="ht"> Home</span></button></div>
-  <h1><span class="brand">Studio in Tasca<span class="beta">beta</span></span><span class="where" id="where"></span></h1>
+  <h1><span class="brand">Studio in Tasca<span class="beta">beta</span><a class="betafb" href="https://wa.me/393939575178?text=Buongiorno%20Dott.%20Manera%2C%20ho%20una%20segnalazione%20/%20un%20suggerimento%20su%20Studio%20in%20Tasca%3A%20" target="_blank" rel="noopener">💬 Segnalazioni<span class="bfl"> e suggerimenti</span>: WhatsApp <b>+39 393 957 5178</b></a></span><span class="where" id="where"></span></h1>
   <p class="tagline">Fisco, INPS, previdenza, risparmio e casa: a portata di mano.</p>
   <p class="lead">Il punto di partenza unico: scegli l'area che ti interessa e arrivi subito al servizio giusto, con le guide passo passo e il professionista a portata di mano.</p>
   <span class="free">A cura del Dott. Gregorio Manera, Dottore Commercialista e Revisore Legale in Verona.<span class="ver">✔ Albo dei Dottori Commercialisti e degli Esperti Contabili di Verona, sez. A, n. <b>592A</b> dal 09/03/1992 · <a href="https://verona.commercialisti.it/albo/ricerca-professionista/" target="_blank" rel="noopener">verifica sull'Albo</a><br>✔ Registro dei Revisori Legali (MEF) n. <b>65067</b> dal 13/06/1995 · <a href="https://revisionelegale.rgs.mef.gov.it/area-pubblica/Menu/Revisori-legali-e-Societa-di-Revisione-Legale/Registro-revisori-legali" target="_blank" rel="noopener">verifica nel Registro</a></span><span class="ni">Informazioni e preventivi sono senza impegno: l'incarico decorre solo dalla conferma scritta del cliente e del professionista.</span></span>
@@ -516,7 +526,7 @@ html[data-dev=android] .mbar a.em,html[data-dev=ios] .mbar a.em{min-height:34px 
   <div class="prof" id="profHome"></div>
   <div class="note"><b>Cosa ti serve per accedere:</b> CIE (Carta d'Identità Elettronica) con PIN e app CieID sullo smartphone, oppure SPID di livello 2. Per i servizi INPS e Agenzia delle Entrate bastano entrambi.</div>
   <div class="note">Questa guida è informativa e non sostituisce la consulenza professionale. Per dubbi sul tuo caso scrivi o chiama dalla barra in basso: chiedere non ti impegna.</div>
-  <p class="betanote"><b>Versione beta (in prova).</b> L'app è completa e utilizzabile, ma è ancora in fase di collaudo: testi, passaggi e link vengono controllati e aggiornati. Se trovi un errore, un passaggio che non torna o un link che non funziona, scrivilo dalla barra in basso: ogni segnalazione serve a sistemarla.</p>
+  <p class="betanote"><b>Versione beta (in prova).</b> L'app è completa e utilizzabile, ma è ancora in fase di collaudo: testi, passaggi e link vengono controllati e aggiornati. Se trovi un errore, un passaggio che non torna o un link che non funziona, scrivilo su <a href="https://wa.me/393939575178?text=Buongiorno%20Dott.%20Manera%2C%20ho%20una%20segnalazione%20/%20un%20suggerimento%20su%20Studio%20in%20Tasca%3A%20" target="_blank" rel="noopener">WhatsApp al <b>+39 393 957 5178</b></a>: ogni segnalazione e ogni suggerimento servono a migliorarla.</p>
 </section>
 
 <section class="sec" id="s-tutorial" role="tabpanel">
@@ -940,7 +950,7 @@ let DL = null;
 const dlInit = () => { try{ if(window.claude && claude.use) claude.use('downloads').then(d=>{ DL=d; }).catch(()=>{}); }catch(e){} };
 setTimeout(dlInit, 0); setTimeout(()=>{ if(!DL) dlInit(); }, 1500);
 // Sul computer non si può telefonare: un clic sul numero lo copia, per chiamare dal telefono
-function toast(t){ const d=document.createElement('div'); d.className='copied'; d.setAttribute('role','status'); d.innerHTML=t; document.body.appendChild(d); setTimeout(()=>d.remove(), 3500); }
+function toast(t){ document.querySelectorAll('.copied').forEach(x=>x.remove()); const d=document.createElement('div'); d.className='copied'; d.setAttribute('role','status'); d.innerHTML=t; document.body.appendChild(d); setTimeout(()=>d.remove(), 3500); }
 document.addEventListener('click', async e=>{
   if(DEV!=='desktop') return;
   const a=e.target.closest('a[href^="tel:"]'); if(!a) return;
@@ -1387,17 +1397,17 @@ async function saveFile(name, blob, msgId){
   }
   let last = 0;
   async function check(manual, msgEl){
-    const say = t => { if(msgEl) msgEl.innerHTML = t; };
+    const say = t => { if(msgEl) msgEl.innerHTML = t; else if(manual && typeof toast==='function') toast(t); };
     if(inIframe){ say('Qui stai vedendo l\'anteprima, che è sempre l\'ultima versione.'); return; }
     if(!navigator.onLine){ say('Sei offline: collegati a internet e riprova.'); return; }
-    say('Controllo…'); last = Date.now();
+    if(msgEl) msgEl.innerHTML='Controllo…'; last = Date.now();
     try{
       const v = await latest();
-      if(v && v !== CUR){ say(`🆕 C'è una nuova versione (${label(v)}). <button type="button" class="btn" id="updNow" style="margin-top:6px">Aggiorna ora</button>`); const n=document.getElementById('updNow'); if(n) n.onclick=apply; if(!manual) banner(v); }
+      if(v && v !== CUR){ say(`🆕 C'è una nuova versione (${label(v)}). <button type="button" class="btn" id="updNow" style="margin-top:6px">Aggiorna ora</button>`); const n=document.getElementById('updNow'); if(n) n.onclick=apply; if(!manual || !msgEl) banner(v); }
       else say(`✅ Hai già l'ultima versione (${label(CUR)}).`);
     }catch(_){ say('Non riesco a controllare adesso: riprova tra poco.'); }
   }
-  document.addEventListener('click', e => { const b=e.target.closest('[data-upd]'); if(!b) return; const box=b.closest('.upd'); check(true, box ? box.querySelector('.um') : document.getElementById('updMsg')); if(!box){ const u=document.getElementById('updBox'); if(u) u.scrollIntoView({block:'center'}); } });
+  document.addEventListener('click', async e => { const b=e.target.closest('[data-upd]'); if(!b) return; const box=b.closest('.upd'); b.classList.add('spin'); await check(true, box ? box.querySelector('.um') : null); b.classList.remove('spin'); });
   // automatico: poco dopo l'apertura e ogni volta che si torna sull'app (al massimo una volta ogni 30 minuti)
   setTimeout(()=>check(false, null), 4000);
   document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState==='visible' && Date.now()-last > 30*60*1000) check(false, null); });
