@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
+<meta name="app-version" content="2026-12-08-1">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#e6f8f2">
@@ -461,6 +462,12 @@ html[data-dev=desktop] .tcard:hover,html[data-dev=desktop] .chip:hover{transform
 html[data-dev=android] .mbar a,html[data-dev=ios] .mbar a{min-height:42px !important}
 html[data-dev=android] .mbar a.em,html[data-dev=ios] .mbar a.em{min-height:34px !important}
 .ckmsg{text-align:left !important;hyphens:none !important;-webkit-hyphens:none !important}
+.upd{margin:14px 0;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.upd .uv{font-size:14px;color:var(--mut,#555)}.upd .btn{margin:0}.upd .um{flex-basis:100%;margin:0;font-size:14px}
+#updBar{position:fixed;left:0;right:0;top:0;z-index:70;background:#0f6b5a;color:#fff;padding:10px 14px calc(10px);padding-top:calc(10px + env(safe-area-inset-top));display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 12px;font-weight:600;box-shadow:0 4px 16px rgba(0,0,0,.25)}
+#updBar button{border:0;border-radius:999px;padding:8px 16px;font:inherit;font-weight:700;cursor:pointer;background:#fff;color:#0f6b5a}
+#updBar button.no{background:transparent;color:#fff;text-decoration:underline;padding:8px 6px}
+.lnk.updf{color:inherit;text-decoration:underline;background:none;border:0;font:inherit;cursor:pointer;padding:0}
 .copied{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:#0f6b5a;color:#fff;padding:10px 16px;border-radius:10px;font-weight:600;z-index:60;box-shadow:0 4px 16px rgba(0,0,0,.2)}
 </style>
 </head>
@@ -494,6 +501,7 @@ html[data-dev=android] .mbar a.em,html[data-dev=ios] .mbar a.em{min-height:34px 
   <div class="hub" id="homeCards"></div>
   
   <div class="priv"><b>I tuoi dati restano sul tuo dispositivo:</b> nulla viene raccolto o inviato. <a href="https://docs.google.com/document/d/1tCX9qUh1WIACFQMeDKVT9g3KJIB7875NK7gin99Y2_k/view" target="_blank" rel="noopener">Dati e privacy</a> · <button class="lnk" type="button" id="wipe">Cancella i dati salvati su questo dispositivo</button> <span class="pv" id="wipeMsg" aria-live="polite"></span></div>
+  <div class="upd" id="updBox"><span class="uv">Versione dell'app: <b class="verTxt"></b></span><button class="btn alt" type="button" data-upd>🔄 Controlla aggiornamenti</button><p class="um" id="updMsg" aria-live="polite"></p></div>
   <div class="prof" id="profHome"></div>
   <div class="note"><b>Cosa ti serve per accedere:</b> CIE (Carta d'Identità Elettronica) con PIN e app CieID sullo smartphone, oppure SPID di livello 2. Per i servizi INPS e Agenzia delle Entrate bastano entrambi.</div>
   <div class="note">Questa guida è informativa e non sostituisce la consulenza professionale. Per dubbi sul tuo caso scrivi o chiama dalla barra in basso: chiedere non ti impegna.</div>
@@ -607,7 +615,7 @@ html[data-dev=android] .mbar a.em,html[data-dev=ios] .mbar a.em{min-height:34px 
 <div class="dock">
   <nav class="mbar" id="mbar" aria-label="Ti serve aiuto? Contatta il professionista"></nav>
 </div>
-<footer class="band"><div class="wrap">Studio in Tasca · Guida informativa a cura del Dott. Gregorio Manera, Dottore Commercialista e Revisore Legale in Verona. Nessun dato viene raccolto o inviato: tutto resta sul dispositivo dell'utente. I link portano ai siti ufficiali; i percorsi dei menu possono cambiare nel tempo.</div></footer>
+<footer class="band"><div class="wrap">Studio in Tasca · Guida informativa a cura del Dott. Gregorio Manera, Dottore Commercialista e Revisore Legale in Verona. Nessun dato viene raccolto o inviato: tutto resta sul dispositivo dell'utente. I link portano ai siti ufficiali; i percorsi dei menu possono cambiare nel tempo.<br>Versione <span class="verTxt"></span> · <button type="button" class="lnk updf" data-upd>Controlla aggiornamenti</button></div></footer>
 
 
 <script>
@@ -1009,6 +1017,7 @@ TUTS.forEach(t=>IDX.push({t:'Tutorial '+String(t[0]).padStart(2,'0')+' · '+t[2]
  ['Tutte le casistiche','Situazioni che toccano più aree','casistiche casi situazioni',()=>go('casi')],
  ['Archivio documenti','Registro dei documenti e cloud sicuro','archivio documenti registro database conservare quanto tempo cloud sicuro crittografia gdpr privacy',()=>go('archivio')],
  ['Sostieni Studio in Tasca','2 € al mese su Patreon: circolari, scadenze, checklist','sostegno sostieni patreon abbonamento circolari scadenze checklist pagare 2 euro',()=>go('sostieni')],
+ ['Aggiornamenti','Controlla se c\'è una nuova versione','aggiornamenti aggiorna versione nuova update',()=>{ go('home'); setTimeout(()=>{const u=document.getElementById('updBox'); if(u){u.scrollIntoView({block:'center'}); u.querySelector('[data-upd]').click();}},80);}],
  ['Privacy e dati','Dove restano i tuoi dati','privacy dati gdpr cancella',()=>{ go('home'); setTimeout(()=>{const p=document.querySelector('.priv'); if(p){p.scrollIntoView({block:'center'}); p.classList.add('flash');}},80);}]
 ].forEach(([t,sub,k,act])=>IDX.push({t, s:sub, k:t+' '+k, act, w:2}));
 IDX.forEach(x=>{ x.nk=norm(x.k+' '+x.t); x.nt=norm(x.t); });
@@ -1375,6 +1384,52 @@ async function saveFile(name, blob, msgId){
     const c=document.getElementById('instCopy');
     if(c) c.addEventListener('click', async ()=>{ try{ await navigator.clipboard.writeText(link); c.textContent='✅ Link copiato'; }catch(_){ prompt('Copia questo link:', link); } });
   });
+})();
+</script>
+<script>
+// Aggiornamenti: controllo automatico all'apertura e pulsante «Controlla aggiornamenti»
+(()=>{
+  const MESI=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
+  const CUR = (document.querySelector('meta[name="app-version"]')||{}).content || '';
+  const label = v => { const [y,m,d,n] = v.split('-'); return y&&m&&d ? `${+d} ${MESI[+m-1]} ${y}` + (n && n!=='1' ? ` (agg. ${n})` : '') : v; };
+  document.querySelectorAll('.verTxt').forEach(e => e.textContent = label(CUR));
+  let inIframe=false; try{ inIframe = window.self!==window.top; }catch(_){ inIframe=true; }
+  async function latest(){
+    const r = await fetch('index.html?check=' + Date.now(), {cache:'no-store'});
+    if(!r.ok) throw new Error('http');
+    const m = (await r.text()).match(/name="app-version" content="([^"]+)"/);
+    if(!m) throw new Error('nover'); return m[1];
+  }
+  async function apply(){
+    const bar=document.getElementById('updBar'); if(bar) bar.firstChild.textContent='Aggiorno…';
+    try{ const reg = navigator.serviceWorker && await navigator.serviceWorker.getRegistration(); if(reg) await reg.update(); }catch(_){}
+    setTimeout(()=>location.reload(), 400);
+  }
+  function banner(v){
+    if(document.getElementById('updBar') || sessionStorage.getItem('updLater')===v) return;
+    const b=document.createElement('div'); b.id='updBar'; b.setAttribute('role','status');
+    b.innerHTML = `<span>🆕 È disponibile una nuova versione di Studio in Tasca${v?' ('+label(v)+')':''}.</span><button type="button" class="go">Aggiorna ora</button><button type="button" class="no">Più tardi</button>`;
+    b.querySelector('.go').onclick = apply;
+    b.querySelector('.no').onclick = () => { sessionStorage.setItem('updLater', v||'1'); b.remove(); };
+    document.body.appendChild(b);
+  }
+  let last = 0;
+  async function check(manual, msgEl){
+    const say = t => { if(msgEl) msgEl.innerHTML = t; };
+    if(inIframe){ say('Qui stai vedendo l\'anteprima, che è sempre l\'ultima versione.'); return; }
+    if(!navigator.onLine){ say('Sei offline: collegati a internet e riprova.'); return; }
+    say('Controllo…'); last = Date.now();
+    try{
+      const v = await latest();
+      if(v && v !== CUR){ say(`🆕 C'è una nuova versione (${label(v)}). <button type="button" class="btn" id="updNow" style="margin-top:6px">Aggiorna ora</button>`); const n=document.getElementById('updNow'); if(n) n.onclick=apply; if(!manual) banner(v); }
+      else say(`✅ Hai già l'ultima versione (${label(CUR)}).`);
+    }catch(_){ say('Non riesco a controllare adesso: riprova tra poco.'); }
+  }
+  document.addEventListener('click', e => { const b=e.target.closest('[data-upd]'); if(!b) return; const box=b.closest('.upd'); check(true, box ? box.querySelector('.um') : document.getElementById('updMsg')); if(!box){ const u=document.getElementById('updBox'); if(u) u.scrollIntoView({block:'center'}); } });
+  // automatico: poco dopo l'apertura e ogni volta che si torna sull'app (al massimo una volta ogni 30 minuti)
+  setTimeout(()=>check(false, null), 4000);
+  document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState==='visible' && Date.now()-last > 30*60*1000) check(false, null); });
+  if('serviceWorker' in navigator && navigator.serviceWorker.controller){ navigator.serviceWorker.addEventListener('controllerchange', ()=>banner('')); }
 })();
 </script>
 </body>

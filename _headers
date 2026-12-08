@@ -1,0 +1,9 @@
+# Netlify: il telefono controlla sempre se ci sono pagina e service worker nuovi
+/
+  Cache-Control: no-cache
+/index.html
+  Cache-Control: no-cache
+/sw.js
+  Cache-Control: no-cache
+/manifest.webmanifest
+  Cache-Control: no-cache
