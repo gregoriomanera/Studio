@@ -1,0 +1,4 @@
+# Versione beta in prova: fuori dai motori di ricerca.
+# Quando l'app va pubblica, sostituire Disallow: / con Allow: /
+User-agent: *
+Disallow: /

@@ -1,7 +1,7 @@
 {
-  "name": "Studio in Tasca – Dott. Gregorio Manera",
+  "name": "Studio in Tasca (beta) – Dott. Gregorio Manera",
   "short_name": "Studio in Tasca",
-  "description": "Fisco, INPS, previdenza, risparmio e casa: guide, scadenze e il commercialista a portata di mano.",
+  "description": "Versione beta in prova. Fisco, INPS, previdenza, risparmio e casa: guide, scadenze e il commercialista a portata di mano.",
   "lang": "it",
   "id": "./",
   "start_url": "./?source=app",
