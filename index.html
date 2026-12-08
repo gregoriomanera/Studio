@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-<meta name="app-version" content="2026-12-08-15">
+<meta name="app-version" content="2026-12-08-16">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#e6f8f2">
@@ -476,7 +476,29 @@ html[data-dev=android] .mbar a.em,html[data-dev=ios] .mbar a.em{min-height:34px 
 .verb{margin:18px 0;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--aql)}
 .verb h3{margin-top:0}.verb>p{text-align:justify;hyphens:auto}
 .vg{border-top:1px solid var(--line);padding:6px 0}.vg summary{cursor:pointer;font-weight:700;padding:8px 0;color:var(--aqd);list-style:none}
-.vg summary::-webkit-details-marker{display:none}.vg summary::before{content:'▸ ';}.vg[open] summary::before{content:'▾ ';}
+.vg summary::-webkit-details-marker{display:none}
+.vg{border-top:0;padding:0;margin:8px 0}
+.vg summary{display:flex;align-items:center;gap:10px;min-height:48px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);line-height:1.3}
+.vg summary>span:first-child{flex:1}
+.vg summary::after{content:'›';font-size:22px;line-height:1;transition:transform .2s;flex:none}
+.vg[open] summary::after{transform:rotate(90deg)}
+.vg[open] summary{border-radius:12px 12px 0 0;border-bottom-color:transparent}
+.vg[open]>ul{border:1px solid var(--line);border-top:0;border-radius:0 0 12px 12px;background:var(--bg);margin:0;padding:6px 12px 10px}
+.vg .vn{flex:none;min-width:26px;height:26px;border-radius:13px;background:var(--aql);border:1px solid var(--line);color:var(--aqd);font-size:13px;display:inline-flex;align-items:center;justify-content:center;padding:0 6px}
+.verb{max-width:860px}
+.jump.more{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
+.vhint{font-size:14px;color:var(--mut);margin:4px 0 2px}
+.caso h3[id],.verb{scroll-margin-top:130px}
+.caso .jump button{font-size:14.5px}
+.vmob{display:none}
+.totop{position:fixed;right:14px;bottom:calc(var(--dockh,64px) + 14px);z-index:40;font:inherit;font-weight:700;font-size:15px;border:1px solid var(--aqd);background:var(--aqd);color:#fff;border-radius:999px;padding:10px 16px;min-height:46px;box-shadow:0 4px 14px rgba(0,0,0,.18);cursor:pointer;opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s}
+.totop.show{opacity:1;transform:none}
+@media(max-width:600px){
+ .free .ver,.free .ni{display:none}
+ .vmob{display:block;margin-top:6px;font-size:14px;text-align:left;min-height:36px}
+ .caso ol.tu li,.caso ul.prol li{margin:8px 0;line-height:1.5}
+ .totop{right:10px;padding:9px 14px}
+}
 .vend{margin:12px 0 0;padding:10px 12px;border-left:4px solid var(--aqd);background:var(--bg);border-radius:8px}
 .kg{color:var(--aqd);font-weight:700}
 .ubtn{display:none}
@@ -502,7 +524,7 @@ html.pwa .ubtn.spin span{display:inline-block;animation:uspin 1s linear infinite
   <h1><span class="brand">Studio in Tasca<span class="beta">beta</span><a class="betafb" href="https://wa.me/393939575178?text=Buongiorno%20Dott.%20Manera%2C%20ho%20una%20segnalazione%20/%20un%20suggerimento%20su%20Studio%20in%20Tasca%3A%20" target="_blank" rel="noopener">💬 Segnalazioni<span class="bfl"> e suggerimenti</span>: WhatsApp <b>+39 393 957 5178</b></a></span><span class="where" id="where"></span></h1>
   <p class="tagline">Fisco, INPS, previdenza, risparmio e casa: a portata di mano.</p>
   <p class="lead">Il punto di partenza unico: scegli l'area che ti interessa e arrivi subito al servizio giusto, con le guide passo passo e il professionista a portata di mano.</p>
-  <span class="free">A cura del Dott. Gregorio Manera, Dottore Commercialista e Revisore Legale in Verona.<span class="ver">✔ Albo dei Dottori Commercialisti e degli Esperti Contabili di Verona, sez. A, n. <b>592A</b> dal 09/03/1992 · <a href="https://verona.commercialisti.it/albo/ricerca-professionista/" target="_blank" rel="noopener">verifica sull'Albo</a><br>✔ Registro dei Revisori Legali (MEF) n. <b>65067</b> dal 13/06/1995 · <a href="https://revisionelegale.rgs.mef.gov.it/area-pubblica/Menu/Revisori-legali-e-Societa-di-Revisione-Legale/Registro-revisori-legali" target="_blank" rel="noopener">verifica nel Registro</a></span><span class="ni">Informazioni e preventivi sono senza impegno: l'incarico decorre solo dalla conferma scritta del cliente e del professionista.</span></span>
+  <span class="free">A cura del Dott. Gregorio Manera, Dottore Commercialista e Revisore Legale in Verona.<span class="ver">✔ Albo dei Dottori Commercialisti e degli Esperti Contabili di Verona, sez. A, n. <b>592A</b> dal 09/03/1992 · <a href="https://verona.commercialisti.it/albo/ricerca-professionista/" target="_blank" rel="noopener">verifica sull'Albo</a><br>✔ Registro dei Revisori Legali (MEF) n. <b>65067</b> dal 13/06/1995 · <a href="https://revisionelegale.rgs.mef.gov.it/area-pubblica/Menu/Revisori-legali-e-Societa-di-Revisione-Legale/Registro-revisori-legali" target="_blank" rel="noopener">verifica nel Registro</a></span><button type="button" class="lnk vmob" data-cred>✔ Iscritto all'Albo e al Registro dei Revisori · vedi le credenziali</button><span class="ni">Informazioni e preventivi sono senza impegno: l'incarico decorre solo dalla conferma scritta del cliente e del professionista.</span></span>
   <div class="inst" id="instBox" hidden><button class="btn" type="button" id="instBtn">📲 Installa l'app sul telefono</button><p class="hint" id="instHelp" hidden></p></div>
   <div id="supWrap"><button class="trial sup" type="button" id="trialPill"><i></i><span id="trialTxt">💚 Sostieni Studio in Tasca · 2 € al mese</span></button></div>
 </div></header>
@@ -634,6 +656,7 @@ html.pwa .ubtn.spin span{display:inline-block;animation:uspin 1s linear infinite
 </section>
 
 </div></main>
+<button type="button" class="totop" id="toTop" aria-label="Torna su" hidden>↑ Su</button>
 
 <div class="dock">
   <nav class="mbar" id="mbar" aria-label="Ti serve aiuto? Contatta il professionista"></nav>
@@ -1005,7 +1028,7 @@ const tutLink = n => { const t = TUTS.find(x=>x[0]===n); return t ? tutItem(t) :
 if(document.getElementById('casiBar')) document.getElementById('casiBar').innerHTML = CASI.map(c=>`<button type="button" role="tab" id="t-caso-${c.id}" data-tab="caso-${c.id}">${c.ic} ${esc(c.n)}</button>`).join('');
 function verBox(id){ const v=VER_CASO[id]; if(!v) return '';
   const li = x => { const i=x.indexOf(': '); return i>0 && i<60 ? `<li><b>${esc(x.slice(0,i))}</b><span>${esc(x.slice(i+2))}</span></li>` : `<li><span style="color:inherit;margin:0">${esc(x)}</span></li>`; };
-  return `<div class="verb" id="ver-${id}"><h3>${esc(v.t)}</h3><p>${esc(v.i)}</p>${v.g.map(([t,items],k)=>`<details class="vg"${k===0?' open':''}><summary>${esc(t)}</summary><ul class="tc ck">${items.map(li).join('')}</ul></details>`).join('')}<p class="vend"><b>${esc(v.end)}</b></p></div>`; }
+  return `<div class="verb" id="ver-${id}"><h3>${esc(v.t)}</h3><p>${esc(v.i)}</p><p class="vhint">Tocca o clicca un titolo per aprire l'elenco.</p>${v.g.map(([t,items])=>`<details class="vg"><summary><span>${esc(t)}</span><span class="vn" aria-label="${items.length} punti">${items.length}</span></summary><ul class="tc ck">${items.map(li).join('')}</ul></details>`).join('')}<p class="vend"><b>${esc(v.end)}</b></p></div>`; }
 document.getElementById('areas').insertAdjacentHTML('beforeend', `
 <section class="sec" id="s-casi" role="tabpanel">
   <h2>Casistiche</h2>
@@ -1015,21 +1038,22 @@ document.getElementById('areas').insertAdjacentHTML('beforeend', `
 <section class="sec caso" id="s-caso-${c.id}" role="tabpanel">
   <h2>${c.ic} ${esc(c.n)}</h2>
   <p class="lead">${esc(c.d)}</p>
+  <nav class="jump" aria-label="Vai alla sezione">${[['cf-tu','✅ Cosa fare'], VER_CASO[c.id]?['ver','🔍 Verifiche']:null, c.tut.some(n=>TUTS.some(x=>x[0]===n))?['cf-tut','📘 Tutorial']:null, ['cf-err','⚠️ Errori da evitare'], ['cf-pro','🤝 Come ti aiuta'], ['cf-prev','📩 Preventivo']].filter(Boolean).map(([k,l])=>`<button type="button" data-jump="${k}-${c.id}">${l}</button>`).join('')}</nav>
   ${mindBox(MIND_CASO[c.id] || MIND_TUT)}
   <h3>Aree coinvolte</h3>
   <div class="ar">${c.aree.map(a=>`<button type="button" data-go="${a}">${esc(AREA_NAME[a])} →</button>`).join('')}</div>
-  <h3>Cosa puoi fare tu</h3>
-  <ol>${c.tu.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>
+  <h3 id="cf-tu-${c.id}">✅ Cosa puoi fare tu</h3>
+  <ol class="tu">${c.tu.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>
   ${verBox(c.id)}
-  ${c.tut.some(n=>TUTS.some(x=>x[0]===n)) ? `<h3>Tutorial utili</h3><ul class="tutl">${c.tut.map(tutLink).join('')}</ul>` : ''}
-  <h3>⚠️ Errori frequenti e rischi</h3>
+  ${c.tut.some(n=>TUTS.some(x=>x[0]===n)) ? `<h3 id="cf-tut-${c.id}">📘 Tutorial utili</h3><ul class="tutl">${c.tut.map(tutLink).join('')}</ul>` : ''}
+  <h3 id="cf-err-${c.id}">⚠️ Errori frequenti e rischi</h3>
   <ul class="risk">${(c.err||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
-  <h3>Come ti aiuta il commercialista</h3>
-  <ul>${c.pro.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+  <h3 id="cf-pro-${c.id}">🤝 Come ti aiuta il commercialista</h3>
+  <ul class="prol">${c.pro.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
   ${c.resp?`<div class="resp"><b>Perché affidarsi a un professionista che se ne assume la responsabilità</b><p>${esc(c.resp)}</p><p class="rg">Con l'incarico scritto il commercialista risponde personalmente del proprio lavoro: è iscritto all'Albo, segue il codice deontologico e la formazione obbligatoria ed è coperto da polizza di responsabilità civile professionale. Chi si arrangia da solo, o si affida a chi non risponde di nulla, sopporta da sé le conseguenze degli errori.</p></div>`:''}
   <p class="integ"><b>Un solo punto di riferimento.</b> Quando una situazione tocca più aree, il commercialista mette insieme fisco, previdenza, finanza e immobili, individua le priorità e coordina gli altri professionisti necessari (notaio, avvocato, tecnico, banca), così non devi farlo tu.</p>
   ${riskBox()}
-  <p class="acts"><button class="btn" type="button" data-go="incarico">Chiedi un preventivo senza impegno</button><button class="btn alt" type="button" data-go="casi">Tutte le casistiche</button></p>
+  <p class="acts" id="cf-prev-${c.id}"><button class="btn" type="button" data-go="incarico">📩 Chiedi un preventivo senza impegno</button><button class="btn alt" type="button" data-go="casi">Tutte le casistiche</button></p>
   <p class="f">Chiedere informazioni o un preventivo <b class="kg">non ti impegna</b>. Il preventivo ti fa conoscere il <b class="kg">progetto di prestazione</b> e la protezione che ti offre: oltre ai vantaggi economici, la <b class="kg">serenità di essere assistito da uno specialista qualificato</b>. Confronta tutto questo con il costo, per prendere una <b class="kg">decisione serena, consapevole e informata</b>. L'eventuale incarico decorre solo dalla <b class="kg">conferma scritta</b> del cliente e del professionista, che da quel momento se ne assume la responsabilità.</p>${profLine()}
 </section>`).join(''));
 
@@ -1115,6 +1139,20 @@ document.querySelectorAll('.dock .row').forEach(row=>{
  document.addEventListener('click',e=>{if(e.target.closest('[data-tab]:not(body),[data-go]'))document.body.classList.remove('dock-min');},true);
 }
 
+// Fila di pulsanti «Vai a»: sfuma a destra finché c'è altro da scorrere
+{const f=j=>j.classList.toggle('more', j.scrollLeft+j.clientWidth < j.scrollWidth-4);
+ document.querySelectorAll('.jump').forEach(j=>{ j.addEventListener('scroll',()=>f(j),{passive:true}); });
+ const all=()=>document.querySelectorAll('.sec.on .jump').forEach(f);
+ window.addEventListener('resize',all); window.addEventListener('hashchange',()=>setTimeout(all,50)); setTimeout(all,300);
+ document.addEventListener('click',e=>{ if(e.target.closest('[data-go],[data-tab]')) setTimeout(all,80); });
+}
+// «Torna su» compare sulle pagine lunghe dopo un po' di scorrimento
+{const b=document.getElementById('toTop'); let on=false;
+ const upd=()=>{ const v=window.scrollY>window.innerHeight*1.2; if(v===on) return; on=v; if(v){ b.hidden=false; requestAnimationFrame(()=>b.classList.add('show')); } else { b.classList.remove('show'); setTimeout(()=>{ if(!on) b.hidden=true; },200); } };
+ window.addEventListener('scroll',upd,{passive:true});
+ b.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+}
+document.addEventListener('click',e=>{ if(!e.target.closest('[data-cred]')) return; const p=document.getElementById('profHome'); if(p){ if(document.body.dataset.tab!=='home') go('home'); setTimeout(()=>{ p.scrollIntoView({block:'start',behavior:'smooth'}); p.classList.add('flash'); setTimeout(()=>p.classList.remove('flash'),1700); },60); } });
 function show(id){
   if(!TABS.some(t=>t[0]===id)) id='home';
   document.querySelectorAll('.sec').forEach(s=>s.classList.toggle('on', s.id==='s-'+id));
