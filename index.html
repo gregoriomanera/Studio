@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-<meta name="app-version" content="2026-12-08-13">
+<meta name="app-version" content="2026-12-08-14">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#e6f8f2">
@@ -521,7 +521,7 @@ html.pwa .ubtn.spin span{display:inline-block;animation:uspin 1s linear infinite
   <p class="orarea"><span>oppure scegli un'area</span></p>
   <div class="hub" id="homeCards"></div>
   
-  <div class="priv"><b>I tuoi dati restano sul tuo dispositivo:</b> nulla viene raccolto o inviato. <a href="https://docs.google.com/document/d/1tCX9qUh1WIACFQMeDKVT9g3KJIB7875NK7gin99Y2_k/view" target="_blank" rel="noopener">Dati e privacy</a> · <button class="lnk" type="button" id="wipe">Cancella i dati salvati su questo dispositivo</button> <span class="pv" id="wipeMsg" aria-live="polite"></span></div>
+  <div class="priv"><b>I tuoi dati restano sul tuo dispositivo:</b> nulla viene raccolto o inviato. <a href="https://docs.google.com/document/d/1tCX9qUh1WIACFQMeDKVT9g3KJIB7875NK7gin99Y2_k/view" target="_blank" rel="noopener">Dati e privacy</a></div>
   <div class="upd" id="updBox"><span class="uv">Versione dell'app: <b class="verTxt"></b></span><button class="btn alt" type="button" data-upd>🔄 Controlla aggiornamenti</button><p class="um" id="updMsg" aria-live="polite"></p></div>
   <div class="prof" id="profHome"></div>
   <div class="note"><b>Cosa ti serve per accedere:</b> CIE (Carta d'Identità Elettronica) con PIN e app CieID sullo smartphone, oppure SPID di livello 2. Per i servizi INPS e Agenzia delle Entrate bastano entrambi.</div>
@@ -1055,7 +1055,7 @@ TUTS.forEach(t=>IDX.push({t:'Tutorial '+String(t[0]).padStart(2,'0')+' · '+t[2]
  ['Archivio documenti','Registro dei documenti e cloud sicuro','archivio documenti registro database conservare quanto tempo cloud sicuro crittografia gdpr privacy',()=>go('archivio')],
  ['Sostieni Studio in Tasca','2 € al mese su Patreon: circolari, scadenze, checklist','sostegno sostieni patreon abbonamento circolari scadenze checklist pagare 2 euro',()=>go('sostieni')],
  ['Aggiornamenti','Controlla se c\'è una nuova versione','aggiornamenti aggiorna versione nuova update',()=>{ go('home'); setTimeout(()=>{const u=document.getElementById('updBox'); if(u){u.scrollIntoView({block:'center'}); u.querySelector('[data-upd]').click();}},80);}],
- ['Privacy e dati','Dove restano i tuoi dati','privacy dati gdpr cancella',()=>{ go('home'); setTimeout(()=>{const p=document.querySelector('.priv'); if(p){p.scrollIntoView({block:'center'}); p.classList.add('flash');}},80);}]
+ ['Privacy e dati','Dove restano i tuoi dati','privacy dati gdpr',()=>{ go('home'); setTimeout(()=>{const p=document.querySelector('.priv'); if(p){p.scrollIntoView({block:'center'}); p.classList.add('flash');}},80);}]
 ].filter(([t])=>SUPPORT_ON || t!=='Sostieni Studio in Tasca') // senza Patreon attivo la voce porterebbe a una sezione che non esiste
  .forEach(([t,sub,k,act])=>IDX.push({t, s:sub, k:t+' '+k, act, w:2}));
 IDX.forEach(x=>{ x.nk=norm(x.k+' '+x.t); x.nt=norm(x.t); });
@@ -1204,13 +1204,6 @@ function setArea(){}
     }catch(err){ if(err && (err.name==='AbortError' || err.code==='declined')) { say(''); return; } say('Non è stato possibile salvarlo qui. Copia il nome qui sopra e rinomina il file a mano.'); }
   });
 }
-let wipeArmed = false;
-$('wipe').addEventListener('click',()=>{
-  if(!wipeArmed){ wipeArmed = true; $('wipe').textContent = 'Conferma: cancella tutto'; setTimeout(()=>{ wipeArmed=false; $('wipe').textContent='Cancella i dati salvati su questo dispositivo'; },4000); return; }
-  wipeArmed = false; ['caf-checks','caf-cognome','caf-pat','caf-cat','caf-use','caf-start','caf-paid'].forEach(k=>{ try{ localStorage.removeItem(k); }catch(e){} });
-  $('wipe').textContent = 'Cancella i dati salvati su questo dispositivo';
-  $('wipeMsg').textContent = 'Dati cancellati da questo dispositivo. Ricarica la pagina per ripartire da zero.';
-});
 
 // Il vecchio modello ad abbonamento (24 € l'anno con prova di 30 giorni) e' stato sostituito dal sostegno
 // volontario su Patreon: il codice che lo gestiva e' stato rimosso perche' non era piu' collegato a nulla.
