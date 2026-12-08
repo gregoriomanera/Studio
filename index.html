@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-<meta name="app-version" content="2026-12-08-20">
+<meta name="app-version" content="2026-12-08-21">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#e6f8f2">
@@ -490,11 +490,25 @@ html[data-dev=android] .mbar a.em,html[data-dev=ios] .mbar a.em{min-height:34px 
 .vhint{font-size:14px;color:var(--mut);margin:4px 0 2px}
 .caso h3[id],.verb{scroll-margin-top:130px}
 .caso .jump button{font-size:14.5px}
-.vmob{display:none}.free .vmob{color:#0f6b58}
-.ainote{border:1px solid var(--line);border-left:5px solid #7c6fd6;background:light-dark(#f5f3ff,#221f33);border-radius:0 12px 12px 0;padding:12px 16px;margin:6px 0 18px;max-width:820px}
-.ainote .ah{display:block;font-size:18px;line-height:1.3;margin-bottom:2px}.ainote p{margin:4px 0;line-height:1.5}
-.ainote summary{cursor:pointer;font-weight:700;color:var(--aqd);min-height:40px;display:flex;align-items:center;list-style:none}
-.ainote summary::-webkit-details-marker{display:none}.ainote summary::after{content:' ›';margin-left:6px;transition:transform .2s}.ainote details[open] summary::after{transform:rotate(90deg)}
+.vmob{display:block;margin-top:4px;font-size:14px;text-align:left;min-height:32px}.free .vmob{color:#0f6b58}
+header.band .lead,header.band .free .ver,header.band .free .ni{display:none}
+body[data-tab=home] header.band{padding-top:clamp(14px,2vw,24px);padding-bottom:clamp(14px,2vw,22px)}
+body[data-tab=home] header .free{margin-top:10px}
+body[data-tab=home] main.band{padding-top:clamp(14px,2vw,24px)}
+#s-home>h2{margin-top:4px}
+@media(min-width:601px){body[data-tab=home] header .free{max-width:none}#s-home>.hint{max-width:none}#s-home>h2{margin-bottom:4px}.casibox{margin-top:8px}.orarea{margin:12px 0 10px}}
+header .inst{margin-top:10px}header .inst .btn{min-height:40px;padding:6px 14px;font-size:14.5px}
+.ainote{border:1px solid var(--line);border-left:5px solid #7c6fd6;background:light-dark(#f5f3ff,#221f33);border-radius:0 12px 12px 0;padding:10px 14px;margin:0 0 14px;max-width:820px}
+.ainote .ah{display:block;font-size:17px;line-height:1.3;font-weight:700}.ainote p{margin:4px 0;line-height:1.5}
+.ainote>summary{display:block;cursor:pointer;list-style:none;position:relative;padding:2px 34px 2px 0}
+.ainote>summary::-webkit-details-marker{display:none}
+.ainote>summary::after{content:'›';position:absolute;right:4px;top:50%;margin-top:-14px;font-size:26px;line-height:1;color:var(--aqd);transition:transform .2s}
+.ainote[open]>summary::after{transform:rotate(90deg)}
+.ainote>summary small{display:block;color:var(--mut);font-size:14px;font-weight:400;margin-top:2px}
+.ainote[open]>summary small{display:none}
+.ainote .aib{margin-top:6px}
+.ainote .aid>summary{cursor:pointer;font-weight:700;color:var(--aqd);min-height:40px;display:flex;align-items:center;list-style:none}
+.ainote .aid>summary::-webkit-details-marker{display:none}.ainote .aid>summary::after{content:' ›';margin-left:6px;transition:transform .2s}.ainote .aid[open]>summary::after{transform:rotate(90deg)}
 .ainote ul.ai3{list-style:none;padding:0;margin:8px 0 4px;display:grid;gap:8px}
 .ainote ul.ai3 li{display:flex;gap:10px;align-items:flex-start;margin:0;font-size:16.5px;line-height:1.45;text-align:left}
 .ainote ul.ai3 li>span:first-child{flex:none;font-size:18px;line-height:1.3}
@@ -503,7 +517,7 @@ html[data-dev=android] .mbar a.em,html[data-dev=ios] .mbar a.em{min-height:34px 
 .ainote details ul{margin:4px 0 2px;padding-left:1.2em}.ainote li{margin:6px 0;line-height:1.45}
 .verb .ckb{margin:4px 0 0}
 .acts.nxt{margin-top:22px}
-@media(max-width:600px){.ainote{padding:12px 12px;font-size:15px}.ainote .ah{font-size:17px}.ainote ul.ai3 li{font-size:16px}}
+@media(max-width:600px){.ainote{padding:9px 12px;font-size:15px}.ainote .ah{font-size:15.5px}.ainote>summary small{font-size:13px}.ainote ul.ai3 li{font-size:16px}}
 .totop{position:fixed;right:14px;bottom:calc(var(--dockh,64px) + 14px);z-index:40;font:inherit;font-weight:700;font-size:15px;border:1px solid var(--aqd);background:var(--aqd);color:#fff;border-radius:999px;padding:10px 16px;min-height:46px;box-shadow:0 4px 14px rgba(0,0,0,.18);cursor:pointer;opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s}
 .totop.show{opacity:1;transform:none}
 @media(max-width:600px){
@@ -547,20 +561,20 @@ html.pwa .ubtn.spin span{display:inline-block;animation:uspin 1s linear infinite
 <div class="paybar" id="paybar" hidden></div>
 
 <section class="sec" id="s-home" role="tabpanel">
-  <div class="ainote"><b class="ah">🤖 Perché questa app e non una chat di intelligenza artificiale?</b>
+  <details class="ainote"><summary class="ahs"><span class="ah">🤖 Perché questa app e non una chat di intelligenza artificiale?</span><small>Informazioni curate da un professionista iscritto all'Albo. Apri per leggere.</small></summary><div class="aib">
     <ul class="ai3">
       <li><span aria-hidden="true">💬</span><span>ChatGPT, Claude, Gemini e simili sono <b>utili per farsi un'idea</b>.</span></li>
       <li><span aria-hidden="true">⚠️</span><span>Però rispondono in modo generico e <b>a volte sbagliano</b>, senza avvisarti.</span></li>
       <li class="ok"><span aria-hidden="true">✅</span><span>Qui le informazioni sono <b>curate da un professionista iscritto all'Albo</b> e collegate ai siti ufficiali.</span></li>
       <li><span aria-hidden="true">ℹ️</span><span>Restano però <b>informazioni generali, non una consulenza</b>: per il tuo caso serve sempre la verifica di un professionista iscritto all'Albo, che ne risponde solo con un <b>incarico scritto</b>.</span></li>
     </ul>
-    <details><summary>Scopri le differenze</summary><ul>
+    <details class="aid"><summary>Scopri le differenze</summary><ul>
       <li><b>Contenuti curati.</b> Testi, passaggi e checklist sono preparati dal Dott. Manera, iscritto all'Albo, sulla base di leggi, prassi e siti ufficiali.</li>
       <li><b>Link ufficiali e passaggi concreti.</b> Arrivi diretto al servizio giusto (Agenzia delle Entrate, INPS, Comune…), senza indirizzi o regole inventati.</li>
       <li><b>Regole italiane e aggiornate.</b> Una chat può usare informazioni vecchie o di altri Paesi; qui gli aggiornamenti arrivano con l'app.</li>
       <li><b>I tuoi dati restano a te.</b> Non devi raccontare redditi, debiti o salute a una chat: l'app non raccoglie nulla.</li>
       <li><b>Una persona vera quando serve.</b> Se il tuo caso ha qualche particolarità, scrivi o chiama dalla barra «Ti serve aiuto?». Chiedere non ti impegna.</li>
-    </ul></details></div>
+    </ul></details></div></details>
   <h2>Dove vuoi andare?</h2>
   <p class="hint" style="margin-top:0">Due modi per partire: <b>parti dalla tua situazione</b> con le casistiche, oppure <b>vai dritto all'area</b> che ti serve.</p>
   <div class="casibox">
