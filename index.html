@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-<meta name="app-version" content="2026-12-08-26">
+<meta name="app-version" content="2026-12-08-27">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#e6f8f2">
@@ -1558,8 +1558,11 @@ async function saveFile(name, blob, msgId){
   }
   document.addEventListener('click', async e => { const b=e.target.closest('[data-upd]'); if(!b) return; const box=b.closest('.upd'); b.classList.add('spin'); await check(true, box ? box.querySelector('.um') : null); b.classList.remove('spin'); });
   // automatico: poco dopo l'apertura e ogni volta che si torna sull'app (al massimo una volta ogni 30 minuti)
-  setTimeout(()=>check(false, null), 4000);
-  document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState==='visible' && Date.now()-last > 30*60*1000) check(false, null); });
+  // all'apertura: se la copia salvata è vecchia, l'app si aggiorna da sola (non c'è ancora nulla di compilato)
+  setTimeout(async ()=>{ if(inIframe || !navigator.onLine) return; last=Date.now(); try{ const v=await latest(); if(v && v!==CUR){ const busy=document.activeElement && /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName); if(!busy && !sessionStorage.getItem('autoUpd'+v)){ sessionStorage.setItem('autoUpd'+v,'1'); apply(); } else banner(v); } }catch(_){} }, 2500);
+  // quando torni sull'app (dopo 2 minuti) e ogni 10 minuti mentre è aperta
+  document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState==='visible' && Date.now()-last > 2*60*1000) check(false, null); });
+  setInterval(()=>{ if(document.visibilityState==='visible' && Date.now()-last > 10*60*1000) check(false, null); }, 60*1000);
   if('serviceWorker' in navigator && navigator.serviceWorker.controller){ navigator.serviceWorker.addEventListener('controllerchange', ()=>banner('')); }
 })();
 </script>
