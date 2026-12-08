@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-<meta name="app-version" content="2026-12-08-10">
+<meta name="app-version" content="2026-12-08-11">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#e6f8f2">
@@ -477,6 +477,7 @@ html[data-dev=android] .mbar a.em,html[data-dev=ios] .mbar a.em{min-height:34px 
 .vg{border-top:1px solid var(--line);padding:6px 0}.vg summary{cursor:pointer;font-weight:700;padding:8px 0;color:var(--aqd);list-style:none}
 .vg summary::-webkit-details-marker{display:none}.vg summary::before{content:'▸ ';}.vg[open] summary::before{content:'▾ ';}
 .vend{margin:12px 0 0;padding:10px 12px;border-left:4px solid var(--aqd);background:var(--bg);border-radius:8px}
+.kg{color:var(--aqd);font-weight:700}
 .prevv{margin:10px 0 16px;padding:12px 14px;border-left:4px solid var(--aqd);background:var(--aql);border-radius:8px;text-align:justify;hyphens:auto}
 .copied{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:#0f6b5a;color:#fff;padding:10px 16px;border-radius:10px;font-weight:600;z-index:60;box-shadow:0 4px 16px rgba(0,0,0,.2)}
 </style>
@@ -530,7 +531,7 @@ html[data-dev=android] .mbar a.em,html[data-dev=ios] .mbar a.em{min-height:34px 
 <section class="sec" id="s-incarico" role="tabpanel">
   <h2>Richiesta di preventivo</h2>
   <p class="lead">Descrivi di cosa hai bisogno: lo studio ti risponde con le informazioni utili e un <b>preventivo scritto</b> (cosa faremo, tempi, costi). La richiesta e il preventivo sono gratuiti e <b>non ti impegnano in alcun modo</b>.</p>
-  <p class="prevv">Il preventivo ti fa conoscere il <b>progetto di prestazione</b> e la protezione che ti offre: oltre ai vantaggi economici, la serenità di essere assistito da uno specialista qualificato. Confronta tutto questo con il costo, per prendere una <b>decisione serena, consapevole e informata</b>.</p>
+  <p class="prevv">Il preventivo ti fa conoscere il <b class="kg">progetto di prestazione</b> e la protezione che ti offre: oltre ai vantaggi economici, la <b class="kg">serenità di essere assistito da uno specialista qualificato</b>. Confronta tutto questo con il costo, per prendere una <b>decisione serena, consapevole e informata</b>.</p>
   <ol class="steps3">
     <li><b>Richiesta e informazioni</b><span>Gratuite e senza impegno. Non serve inviare documenti.</span></li>
     <li><b>Preventivo scritto</b><span>Ricevi la proposta con attività, tempi e costi. Puoi fare tutte le domande che vuoi.</span></li>
@@ -752,7 +753,7 @@ const contactRow = id => {
 };
 const proBox = id => `<aside class="pro" aria-label="Consulenza e assistenza"><b class="h">Servizi del commercialista</b>
   <ul>${PRO[id].map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
-  <p class="f">Chiedere informazioni o un preventivo non ti impegna. Il preventivo ti fa conoscere il progetto di prestazione e la protezione che ti offre: oltre ai vantaggi economici, la serenità di essere assistito da uno specialista qualificato. Confronta tutto questo con il costo, per prendere una decisione serena, consapevole e informata. L'eventuale incarico decorre solo dalla conferma scritta del cliente e del professionista, che da quel momento se ne assume la responsabilità. <a href="#incarico">Chiedi un preventivo</a> o usa la barra «Ti serve aiuto?».</p>${profLine()}</aside>`;
+  <p class="f">Chiedere informazioni o un preventivo <b class="kg">non ti impegna</b>. Il preventivo ti fa conoscere il <b class="kg">progetto di prestazione</b> e la protezione che ti offre: oltre ai vantaggi economici, la <b class="kg">serenità di essere assistito da uno specialista qualificato</b>. Confronta tutto questo con il costo, per prendere una <b class="kg">decisione serena, consapevole e informata</b>. L'eventuale incarico decorre solo dalla <b class="kg">conferma scritta</b> del cliente e del professionista, che da quel momento se ne assume la responsabilità. <a href="#incarico">Chiedi un preventivo</a> o usa la barra «Ti serve aiuto?».</p>${profLine()}</aside>`;
 // [numero, area, titolo, id Google Doc, link video (da aggiungere dopo la registrazione con OBS)]
 const TUTS = [[1, "accesso", "Accedere con SPID o CIE ai servizi online", "1Ch_dsAKoI2NuHHbj-simdLYaJ3Xo-c34h-9vEbGDp1E", ""],
  [2, "fiscale", "Scaricare e controllare la dichiarazione precompilata", "1QGlN7VivBKuQObaaY_d9ZaqsBsOp57AFP3TLq8iP0xw", ""],
@@ -931,7 +932,7 @@ document.getElementById('tutPages').innerHTML = TUTSEC.map((t,k)=>{ const n=t[0]
   ${d.links.length?`<h3 id="tp-link-${n}">🔗 Link ufficiali</h3>${tutCard('lk', d.links, ([l,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener"><b>${esc(l)} ↗</b></a><span>${esc(u.replace(/^https?:\/\/(www\.)?/,'').split('/')[0])}</span>`)}`:''}
   <h3 id="tp-pro-${n}">🤝 Come può aiutarti il commercialista</h3>${tutCard('ok', d.pros, esc)}
   ${riskBox('tp-risk-'+n)}
-  <p class="hint">Chiedere informazioni o un preventivo non impegna: scrivi o chiama dalla barra «Ti serve aiuto?» in basso. Il preventivo ti fa conoscere il progetto di prestazione e la protezione che ti offre: oltre ai vantaggi economici, la serenità di essere assistito da uno specialista qualificato. Confronta tutto questo con il costo, per prendere una decisione serena, consapevole e informata.</p>
+  <p class="hint">Chiedere informazioni o un preventivo <b class="kg">non impegna</b>: scrivi o chiama dalla barra «Ti serve aiuto?» in basso. Il preventivo ti fa conoscere il <b class="kg">progetto di prestazione</b> e la protezione che ti offre: oltre ai vantaggi economici, la <b class="kg">serenità di essere assistito da uno specialista qualificato</b>. Confronta tutto questo con il costo, per prendere una <b class="kg">decisione serena, consapevole e informata</b>.</p>
   <div class="tnav">${nx?`<button type="button" class="btn" data-go="tut-${nx[0]}">Tutorial successivo: ${esc(nx[2])} ›</button>`:''}${AREA_NAME[t[1]]?`<button type="button" class="btn alt" data-go="${t[1]}">Vai all'area ${esc(AREA_NAME[t[1]])}</button>`:''}<button type="button" class="btn alt" data-go="tutorial">‹ Tutti i tutorial</button></div>
 </section>`; }).join('');
 // Scarico della checklist: funziona nell'anteprima di Claude, su Android e su iPhone
@@ -1019,7 +1020,7 @@ document.getElementById('areas').insertAdjacentHTML('beforeend', `
   <p class="integ"><b>Un solo punto di riferimento.</b> Quando una situazione tocca più aree, il commercialista mette insieme fisco, previdenza, finanza e immobili, individua le priorità e coordina gli altri professionisti necessari (notaio, avvocato, tecnico, banca), così non devi farlo tu.</p>
   ${riskBox()}
   <p class="acts"><button class="btn" type="button" data-go="incarico">Chiedi un preventivo senza impegno</button><button class="btn alt" type="button" data-go="casi">Tutte le casistiche</button></p>
-  <p class="f">Chiedere informazioni o un preventivo non ti impegna. Il preventivo ti fa conoscere il progetto di prestazione e la protezione che ti offre: oltre ai vantaggi economici, la serenità di essere assistito da uno specialista qualificato. Confronta tutto questo con il costo, per prendere una decisione serena, consapevole e informata. L'eventuale incarico decorre solo dalla conferma scritta del cliente e del professionista, che da quel momento se ne assume la responsabilità.</p>${profLine()}
+  <p class="f">Chiedere informazioni o un preventivo <b class="kg">non ti impegna</b>. Il preventivo ti fa conoscere il <b class="kg">progetto di prestazione</b> e la protezione che ti offre: oltre ai vantaggi economici, la <b class="kg">serenità di essere assistito da uno specialista qualificato</b>. Confronta tutto questo con il costo, per prendere una <b class="kg">decisione serena, consapevole e informata</b>. L'eventuale incarico decorre solo dalla <b class="kg">conferma scritta</b> del cliente e del professionista, che da quel momento se ne assume la responsabilità.</p>${profLine()}
 </section>`).join(''));
 
 
